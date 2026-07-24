@@ -143,7 +143,7 @@ python scripts/run_bm25_eval.py `
 | 文件 | 说明 |
 |------|------|
 | `test_data/locomo_refined.json` | LoCoMo 对话 + QA |
-| `test_data/HaluMem-Medium.jsonl` | HaluMem Medium（体积大，**默认不上传**；请自行放到 `test_data/`） |
+| `test_data/HaluMem-Medium.jsonl` | HaluMem Medium |
 | `test_data/story_qa/results/trace*_final.json` | 小说交互 trace + QA |
 
 本地小说原始目录、`outputs/` 下实验产物默认不上传。
