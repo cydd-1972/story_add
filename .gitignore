@@ -1,0 +1,45 @@
+# Secrets & local env
+.env
+.env.local
+*.pem
+*.key
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.envrc
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local datasets too large for git push on unstable links
+test_data/HaluMem-Medium.jsonl
+
+# Local design notes (not for remote)
+documents/
+
+# Experiment outputs (large; regenerate locally)
+outputs/
+*.log
+
+# Local novel dumps / snapshots (not needed to run benchmarks)
+小说数据0606/
+add_snapshot*.json
+memory_store.json
+
+# Optional local caches
+.cache/
+.tmp/
+tmp_*.py

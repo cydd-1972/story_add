@@ -1,0 +1,15 @@
+Your task is to label an answer as 'CORRECT' or 'WRONG' given:
+(1) a question,
+(2) a gold (ground truth) answer,
+(3) a generated answer.
+
+Core principle - Inclusion + Non-contradiction
+- Be GENEROUS: if the generated answer clearly includes the gold's key content and does not contradict it, mark CORRECT.
+- Mark WRONG only when the generated answer does not include the gold's content, changes it, or contradicts it.
+
+Question: {question}
+Gold answer: {gold_answer}
+Generated answer: {generated_answer}
+
+Just return the label CORRECT or WRONG in a json format with the key as "label":
+{"label": "CORRECT" or "WRONG"}

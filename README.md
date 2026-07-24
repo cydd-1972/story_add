@@ -1,0 +1,151 @@
+# Story Add — Four-Bucket Memory Benchmark
+
+对话/小说长上下文记忆系统：按 **person / location / event / item** 四桶写入记忆，再以多种检索模式做问答与评分。
+
+核心流程：
+
+```text
+数据适配 → Add（写桶）→ Search（dense 向量 / sparse BM25）→ Answer → LLM Eval
+```
+
+## 目录结构
+
+| 路径 | 作用 |
+|------|------|
+| `memory_system/` | 核心库：适配器、写入、检索、评测 runner |
+| `memory_cli.py` | 命令行入口（`apply` / `benchmark`） |
+| `scripts/` | 常用实验脚本（LoCoMo / HaluMem / Story / BM25） |
+| `prompts/` | 四桶写入 prompt；`prompts/story/` 为小说专用 |
+| `test_data/` | 评测数据（LoCoMo、HaluMem、story_qa） |
+| `web/locomo_viewer/` | LoCoMo 结果简易可视化 |
+| `documents/` | 本地设计笔记（已 gitignore，不上传） |
+| `.env.example` | 环境变量模板（**复制为 `.env` 后填入自己的 Key**） |
+| `outputs/` | 本地实验结果（已 gitignore，不上传） |
+
+### `memory_system/` 模块
+
+| 文件 | 作用 |
+|------|------|
+| `benchmark_runner.py` | Add / Search / Answer / Eval 主流程 |
+| `source_adapters.py` | LoCoMo / HaluMem / Story / Novel 数据适配 |
+| `store.py` / `models.py` | 记忆存储与数据结构（parent–child + `source_ids`） |
+| `writers.py` / `prompts.py` | 四桶 Writer 与 prompt 拼装 |
+| `semantic.py` | Embedding 检索 |
+| `sparse.py` | BM25 sparse 检索 |
+| `v6_prompts.py` | Search / Answer / Eval 提示词 |
+| `env_config.py` | 从 `.env` 读取模型与检索配置 |
+| `llm_client.py` | OpenAI 兼容 Chat API 客户端 |
+| `metrics.py` | F1 / BLEU |
+| `time_utils.py` | 相对时间解析 |
+| `adapter.py` | 小说 `.readable.json` 加载 |
+
+### `scripts/` 脚本
+
+| 脚本 | 作用 |
+|------|------|
+| `run_single_conversation.py` | 跑单个 LoCoMo conversation（Add+QA） |
+| `rerun_qa_from_snapshot.py` | 复用已有 `add_snapshot` 只重跑 QA |
+| `run_halumem.py` | HaluMem 四模式评测 |
+| `run_story_smoke.py` | 小说 Story QA 四模式 |
+| `run_bm25_eval.py` | 基于已有 Add 快照重跑 dense/sparse 四模式 |
+| `run_locomo_4omini_add.py` | 用 gpt-4o-mini 只做写入（可改数据集） |
+| `build_eval_products.py` / `build_eval_products_sparse.py` | 汇总评测产物 |
+| `build_locomo_viewer_data.py` | 生成 `web/locomo_viewer/data.json` |
+
+## 环境准备
+
+需要 **Python 3.10+**（当前实现主要依赖标准库，无额外 pip 包）。
+
+```powershell
+cd story_add
+copy .env.example .env
+# 编辑 .env，填入 ADD / Search-Answer / Evaluator / Embedding 的 API Key
+```
+
+`.env` 关键变量说明见 `.env.example`。常用开关：
+
+| 变量 | 含义 |
+|------|------|
+| `V6_RETRIEVAL` | `dense` 或 `sparse`（BM25） |
+| `V6_SEARCH_TOP_K` | 记忆 top-k（默认 30） |
+| `V6_SEARCH_SOURCE_TOP_K` | 原文/session top-k |
+| `V6_SEARCH_SOURCE_UNIT` | `utterance` / `session` / `raw_session` |
+| `V6_ANSWER_INCLUDE_MEMORY` | Answer 是否带记忆摘要 |
+| `V6_*_CONCURRENCY` | Search / Answer / Eval 并发 |
+
+## 四种检索模式
+
+| 模式 | 含义 |
+|------|------|
+| `raw_session` | 不写桶；直接对 session 检索作答 |
+| `memory_only` | 只检索记忆 |
+| `mem_session` | 记忆定位 + 扩成 session，记忆与 session 都给 Answer |
+| `session_via_mem` | 用记忆定位 session，Answer 只看 session |
+
+## 怎么跑
+
+### 1) 通用 benchmark（CLI）
+
+```powershell
+python memory_cli.py benchmark `
+  --data-root test_data `
+  --output-dir outputs/benchmark `
+  --prompt-dir prompts `
+  --max-conversations 1 `
+  --max-units 2 `
+  --max-questions 5 `
+  --datasets locomo_refined.json
+```
+
+### 2) LoCoMo 单会话
+
+```powershell
+python scripts/run_single_conversation.py `
+  --conversation-index 0 `
+  --add-model claude-opus-4-7 `
+  --output-dir outputs/locomo_run
+```
+
+### 3) HaluMem（前两个 user 示例）
+
+```powershell
+python scripts/run_halumem.py `
+  --conversation-index 0 `
+  --max-conversations 1 `
+  --topk 30 `
+  --add-model claude-opus-4-7 `
+  --output-root outputs/halumem_user0
+```
+
+### 4) 小说 Story QA
+
+```powershell
+python scripts/run_story_smoke.py `
+  --output-root outputs/story_full `
+  --topk 30 `
+  --add-model claude-opus-4-7
+```
+
+### 5) 复用 Add 快照做 BM25 四模式
+
+先保证对应 job 的 `add_snapshot` 路径在 `scripts/run_bm25_eval.py` 的 `JOBS` 里配置好，再：
+
+```powershell
+python scripts/run_bm25_eval.py `
+  --retrieval sparse `
+  --jobs locomo_conv1,locomo_conv2 `
+  --output-root outputs/bm25_eval `
+  --topk 30
+```
+
+## 数据说明
+
+| 文件 | 说明 |
+|------|------|
+| `test_data/locomo_refined.json` | LoCoMo 对话 + QA |
+| `test_data/HaluMem-Medium.jsonl` | HaluMem Medium（体积大，**默认不上传**；请自行放到 `test_data/`） |
+| `test_data/story_qa/results/trace*_final.json` | 小说交互 trace + QA |
+
+本地小说原始目录、`outputs/` 下实验产物默认不上传。
+
+## 安全注意
