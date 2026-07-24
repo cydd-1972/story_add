@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoCoMo 对话查看器</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #171d25;
+      --panel-2: #1f2731;
+      --border: #2b3642;
+      --text: #e8edf2;
+      --muted: #93a1b3;
+      --accent: #ffb020;
+      --accent-soft: rgba(255, 176, 32, 0.18);
+      --accent-strong: #ff8c00;
+      --speaker-a: #4da3ff;
+      --speaker-b: #6ee7b7;
+      --evidence-ring: rgba(255, 176, 32, 0.55);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top, #18202a 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 20, 25, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 8px;
+      padding: 4px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .legend, .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .legend mark, .message-text mark {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.9fr);
+      gap: 18px;
+      padding: 18px 24px 28px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .dialogue-scroll, .qa-scroll {
+      max-height: calc(100vh - 180px);
+      overflow: auto;
+      padding: 16px;
+    }
+
+    .session-block + .session-block {
+      margin-top: 18px;
+    }
+
+    .session-title {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(31, 39, 49, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .message {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .message + .message { margin-top: 8px; }
+
+    .message:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .message.focused {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--evidence-ring);
+      background: rgba(255, 176, 32, 0.06);
+    }
+
+    .message-id {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-family: Consolas, monospace;
+      padding-top: 4px;
+    }
+
+    .message-body {
+      min-width: 0;
+    }
+
+    .speaker {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .speaker.a { color: var(--speaker-a); }
+    .speaker.b { color: var(--speaker-b); }
+
+    .message-text {
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .qa-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .qa-item + .qa-item { margin-top: 10px; }
+
+    .qa-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .qa-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .qa-index {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .qa-question {
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .qa-answer, .qa-evidence, .qa-keywords {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .qa-answer strong, .qa-evidence strong, .qa-keywords strong {
+      color: var(--text);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 24px;
+      text-align: center;
+    }
+
+    @media (max-width: 1080px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .dialogue-scroll, .qa-scroll {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LoCoMo 对话查看器</h1>
+    <p>展示前两个 conversation 的完整对话与 QA；与问答相关的关键词在正文中高亮显示。</p>
+    <div class="toolbar">
+      <div class="tabs" id="conversation-tabs"></div>
+      <div class="legend">高亮示例：<mark>LGBTQ</mark> <mark>adoption</mark> <mark>May 2023</mark></div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-header">
+        <h2 id="dialogue-title">对话内容</h2>
+        <span id="dialogue-meta"></span>
+      </div>
+      <div class="dialogue-scroll" id="dialogue"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-header">
+        <h2>问答列表</h2>
+        <span id="qa-meta"></span>
+      </div>
+      <div class="qa-scroll" id="qa-list"></div>
+    </aside>
+  </main>
+
+  <script>
+    const state = {
+      data: null,
+      activeConversation: 0,
+      activeQaId: null,
+    };
+
+    function escapeHtml(text) {
+      return text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function escapeRegExp(text) {
+      return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightKeywords(text, keywords) {
+      if (!keywords.length) {
+        return escapeHtml(text);
+      }
+
+      const sorted = [...keywords].sort((a, b) => b.length - a.length);
+      let parts = [{ text, highlighted: false }];
+
+      for (const keyword of sorted) {
+        const pattern = new RegExp(escapeRegExp(keyword), "gi");
+        const next = [];
+
+        for (const part of parts) {
+          if (part.highlighted) {
+            next.push(part);
+            continue;
+          }
+
+          let lastIndex = 0;
+          let match;
+          while ((match = pattern.exec(part.text)) !== null) {
+            if (match.index > lastIndex) {
+              next.push({ text: part.text.slice(lastIndex, match.index), highlighted: false });
+            }
+            next.push({ text: match[0], highlighted: true });
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < part.text.length) {
+            next.push({ text: part.text.slice(lastIndex), highlighted: false });
+          }
+        }
+
+        parts = next.length ? next : parts;
+      }
+
+      return parts
+        .map((part) => (part.highlighted ? `<mark>${escapeHtml(part.text)}</mark>` : escapeHtml(part.text)))
+        .join("");
+    }
+
+    function speakerClass(conversation, speaker) {
+      if (speaker === conversation.speaker_a) return "a";
+      if (speaker === conversation.speaker_b) return "b";
+      return "";
+    }
+
+    function renderConversationTabs() {
+      const container = document.getElementById("conversation-tabs");
+      container.innerHTML = state.data.conversations
+        .map((conversation, index) => {
+          const label = `${conversation.conversation_id} · ${conversation.speaker_a} / ${conversation.speaker_b}`;
+          return `<button class="tab ${index === state.activeConversation ? "active" : ""}" data-index="${index}">${label}</button>`;
+        })
+        .join("");
+
+      container.querySelectorAll(".tab").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.activeConversation = Number(button.dataset.index);
+          state.activeQaId = null;
+          render();
+        });
+      });
+    }
+
+    function renderStats(conversation) {
+      document.getElementById("stats").innerHTML = `
+        <span>${conversation.stats.session_count} sessions</span>
+        <span>${conversation.stats.message_count} messages</span>
+        <span>${conversation.stats.qa_count} QA</span>
+      `;
+      document.getElementById("dialogue-title").textContent = `对话内容 · ${conversation.conversation_id}`;
+      document.getElementById("dialogue-meta").textContent = `${conversation.speaker_a} ↔ ${conversation.speaker_b}`;
+      document.getElementById("qa-meta").textContent = `${conversation.qa.length} 题`;
+    }
+
+    function renderDialogue(conversation) {
+      const container = document.getElementById("dialogue");
+      const activeQa = conversation.qa.find((item) => item.id === state.activeQaId);
+      const activeEvidence = new Set(activeQa?.evidence || []);
+
+      container.innerHTML = conversation.sessions
+        .map((session) => {
+          const sessionLabel = session.date_time
+            ? `Session ${session.session_index} · ${session.date_time}`
+            : `Session ${session.session_index}`;
+
+          const messages = session.messages
+            .map((message) => {
+              const keywords = conversation.evidence_keywords[message.dia_id] || [];
+              const focused = activeEvidence.has(message.dia_id);
+              return `
+                <article class="message ${focused ? "focused" : ""}" id="msg-${message.dia_id}">
+                  <div class="message-id">${message.dia_id}</div>
+                  <div class="message-body">
+                    <div class="speaker ${speakerClass(conversation, message.speaker)}">${escapeHtml(message.speaker)}</div>
+                    <div class="message-text">${highlightKeywords(message.text, keywords)}</div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+
+          return `
+            <section class="session-block">
+              <div class="session-title">${escapeHtml(sessionLabel)}</div>
+              ${messages}
+            </section>
+          `;
+        })
+        .join("");
+    }
+
+    function renderQaList(conversation) {
+      const container = document.getElementById("qa-list");
+      container.innerHTML = conversation.qa
+        .map((item) => {
+          const keywords = item.keywords.slice(0, 8)
+            .map((keyword) => `<span class="chip">${escapeHtml(keyword)}</span>`)
+            .join("");
+
+          return `
+            <article class="qa-item ${state.activeQaId === item.id ? "active" : ""}" data-qa-id="${item.id}">
+              <div class="qa-index">Q${item.id}</div>
+              <div class="qa-question">${escapeHtml(item.question)}</div>
+              <div class="qa-answer"><strong>答案：</strong>${escapeHtml(item.answers.join(" ; "))}</div>
+              <div class="qa-evidence"><strong>Evidence：</strong>${escapeHtml(item.evidence.join(", "))}</div>
+              <div class="qa-keywords"><strong>关键词：</strong></div>
+              <div class="chip-row">${keywords}</div>
+            </article>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll(".qa-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          state.activeQaId = Number(item.dataset.qaId);
+          render();
+          const conversation = state.data.conversations[state.activeConversation];
+          const qa = conversation.qa.find((entry) => entry.id === state.activeQaId);
+          const firstEvidence = qa?.evidence?.[0];
+          if (firstEvidence) {
+            const target = document.getElementById(`msg-${firstEvidence}`);
+            target?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
+    }
+
+    function render() {
+      const conversation = state.data.conversations[state.activeConversation];
+      renderConversationTabs();
+      renderStats(conversation);
+      renderDialogue(conversation);
+      renderQaList(conversation);
+    }
+
+    async function init() {
+      const response = await fetch("./data.json");
+      state.data = await response.json();
+      render();
+    }
+
+    init().catch((error) => {
+      document.getElementById("dialogue").innerHTML = `<div class="empty">加载失败：${escapeHtml(String(error))}</div>`;
+    });
+  </script>
+</body>
+</html>

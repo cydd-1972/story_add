@@ -1,0 +1,2 @@
+# Currently stdlib-only. Reserve this file for future dependencies.
+# Python >= 3.10 recommended.
