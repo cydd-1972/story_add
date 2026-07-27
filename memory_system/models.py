@@ -3,13 +3,16 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
-BucketType = Literal["person", "location", "event", "item"]
+# Bucket names are runtime-configurable for write-ablation experiments. The
+# default remains person/location/event/item, but runners may opt into
+# capability-oriented buckets through V6_BUCKET_TYPES.
+BucketType = str
 Action = Literal["ADD", "UPDATE"]
 
 NULL_ID = "null"
 
 
-@dataclass(slots=True)
+@dataclass
 class SourceMessage:
     id: str
     turn: int
@@ -24,7 +27,7 @@ class SourceMessage:
         return payload
 
 
-@dataclass(slots=True)
+@dataclass
 class MemoryChild:
     id: str
     text: str
@@ -91,7 +94,7 @@ def merge_source_ids(*groups: list[str]) -> list[str]:
     return _dedupe_source_ids(merged)
 
 
-@dataclass(slots=True)
+@dataclass
 class MemoryData:
     bucket_type: BucketType
     bucket_key: str
@@ -100,9 +103,9 @@ class MemoryData:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "MemoryData":
-        bucket_type = data["bucket_type"]
-        if bucket_type not in {"person", "location", "event", "item"}:
-            raise ValueError(f"invalid bucket_type: {bucket_type}")
+        bucket_type = str(data["bucket_type"]).strip()
+        if not bucket_type:
+            raise ValueError("bucket_type cannot be empty")
         action = data["action"]
         if action not in {"ADD", "UPDATE"}:
             raise ValueError(f"invalid action: {action}")
@@ -122,7 +125,7 @@ class MemoryData:
         }
 
 
-@dataclass(slots=True)
+@dataclass
 class MemoryRecord:
     id: str
     data: MemoryData
@@ -135,7 +138,7 @@ class MemoryRecord:
         return {"id": self.id, "data": self.data.to_dict()}
 
 
-@dataclass(slots=True)
+@dataclass
 class Turn:
     turn: int
     user_input: str

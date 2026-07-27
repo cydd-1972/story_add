@@ -403,8 +403,14 @@ def _run_bucket_qa_mode(
 
 
 def _make_clients(config: V6Config, add_model: str) -> dict:
+    add_key = config.add_api_key
+    add_base = config.add_api_base
+    # gpt-4o-mini is usually configured on the search/answer endpoint here.
+    if add_model.lower().startswith("gpt-4o"):
+        add_key = config.search_answer_api_key
+        add_base = config.search_answer_api_base
     return {
-        "add": OpenAICompatibleChatClient(config.add_api_key, config.add_api_base, add_model, max_retries=10),
+        "add": OpenAICompatibleChatClient(add_key, add_base, add_model, max_retries=10),
         "search": OpenAICompatibleChatClient(
             config.search_answer_api_key,
             config.search_answer_api_base,

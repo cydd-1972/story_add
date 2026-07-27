@@ -40,3 +40,6 @@ memory_store.json
 .cache/
 .tmp/
 tmp_*.py
+
+# Local Codex repository memory
+.repo_memory/

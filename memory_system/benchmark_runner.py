@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -21,11 +22,21 @@ from .time_utils import anchor_time_from_unit, resolved_time_from_text
 from .v6_prompts import ANSWER_PROMPT, ANSWER_PROMPT_NL, EVAL_PROMPT, SEARCH_PROMPT
 from .writers import BucketWriter, ModelClient
 
-BUCKET_TYPES: tuple[BucketType, ...] = ("person", "location", "event", "item")
+DEFAULT_BUCKET_TYPES: tuple[BucketType, ...] = ("person", "location", "event", "item")
+
+
+def bucket_types_from_env() -> tuple[BucketType, ...]:
+    raw = os.getenv("V6_BUCKET_TYPES", "")
+    values = [item.strip() for item in raw.split(",") if item.strip()]
+    return tuple(values) if values else DEFAULT_BUCKET_TYPES
+
+
 DEFAULT_DATASETS: tuple[str, ...] = ("locomo_refined.json", "HaluMem-Medium.jsonl")
 _MCQ_OPTION_RE = re.compile(r"^[A-Fa-f][\.．、\)]\s*")
 _MCQ_HINT_RE = re.compile(r"(唯一正确选项|\(X\)|（X）)")
-@dataclass(slots=True)
+
+
+@dataclass
 class BenchmarkResult:
     add_snapshot: list[dict[str, Any]] = field(default_factory=list)
     search_results: list[dict[str, Any]] = field(default_factory=list)
@@ -95,6 +106,7 @@ class BucketBenchmarkRunner:
         if search_mode not in {"vector", "llm"}:
             raise ValueError("search_mode must be 'vector' or 'llm'")
         self.search_mode = search_mode
+        self.bucket_types = bucket_types_from_env()
 
     def run_path(
         self,
@@ -114,6 +126,7 @@ class BucketBenchmarkRunner:
                 "max_units": max_units,
                 "max_questions": max_questions,
                 "search_mode": self.search_mode,
+                "bucket_types": list(self.bucket_types),
             }
         )
         run_dir = self._run_dir(add_model, conversations[0].dataset_name if conversations else Path(dataset_path).stem)
@@ -198,7 +211,7 @@ class BucketBenchmarkRunner:
                         "conversation_id": conversation.conversation_id,
                         "unit_id": unit.unit_id,
                         "unit_type": unit.unit_type,
-                        "retrieved_memory_counts": {bucket: 0 for bucket in BUCKET_TYPES},
+                        "retrieved_memory_counts": {bucket: 0 for bucket in self.bucket_types},
                         "applied_operations": 0,
                         "errors": [],
                         "memory_parent_count": len(store.memories),
@@ -215,14 +228,15 @@ class BucketBenchmarkRunner:
                 embedding_client,
                 threshold=self.threshold,
                 top_k=self.writer_top_k,
+                bucket_types=self.bucket_types,
             )
             semantic_candidates = semantic_retriever.retrieve_existing(unit.query_text)
             applied = 0
             errors = []
-            for bucket_type in BUCKET_TYPES:
+            for bucket_type in self.bucket_types:
                 retrieved = [
                     {"score": item.score, "memory": item.memory.to_dict()}
-                    for item in semantic_candidates[bucket_type]
+                    for item in semantic_candidates.get(bucket_type, [])
                 ]
                 try:
                     operation = writer.write_bucket(
@@ -257,8 +271,8 @@ class BucketBenchmarkRunner:
                     "unit_id": unit.unit_id,
                     "unit_type": unit.unit_type,
                     "retrieved_memory_counts": {
-                        bucket: len(semantic_candidates[bucket])
-                        for bucket in BUCKET_TYPES
+                        bucket: len(semantic_candidates.get(bucket, []))
+                        for bucket in self.bucket_types
                     },
                     "applied_operations": applied,
                     "errors": errors,

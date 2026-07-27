@@ -17,7 +17,7 @@ def load_env(path: str | Path = ".env") -> None:
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
-@dataclass(slots=True)
+@dataclass
 class V6Config:
     add_api_key: str
     add_api_base: str
@@ -55,9 +55,9 @@ class V6Config:
         if retrieval not in {"dense", "sparse"}:
             raise RuntimeError("V6_RETRIEVAL must be 'dense' or 'sparse'")
         return cls(
-            add_api_key=_required("ADD_API_KEY"),
-            add_api_base=_required("ADD_API_BASE"),
-            add_models=[item.strip() for item in _required("ADD_MODELS").split(",") if item.strip()],
+            add_api_key=_first_env("ADD_API_KEY", "SEARCH_ANSWER_API_KEY"),
+            add_api_base=_first_env("ADD_API_BASE", "SEARCH_ANSWER_API_BASE"),
+            add_models=[item.strip() for item in os.getenv("ADD_MODELS", "gpt-4o-mini").split(",") if item.strip()],
             search_answer_api_key=_required("SEARCH_ANSWER_API_KEY"),
             search_answer_api_base=_required("SEARCH_ANSWER_API_BASE"),
             search_model=os.getenv("SEARCH_MODEL", "gpt-4o-mini"),

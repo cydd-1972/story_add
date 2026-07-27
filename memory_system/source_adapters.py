@@ -8,7 +8,7 @@ from typing import Any, Protocol
 from .adapter import load_readable_turns
 
 
-@dataclass(slots=True)
+@dataclass
 class AdaptedMessage:
     source_id: str
     speaker: str
@@ -25,7 +25,7 @@ class AdaptedMessage:
         }
 
 
-@dataclass(slots=True)
+@dataclass
 class AdaptedUnit:
     unit_id: str
     unit_type: str
@@ -48,7 +48,7 @@ class AdaptedUnit:
         return "\n".join(message.text for message in self.messages if message.text)
 
 
-@dataclass(slots=True)
+@dataclass
 class AdaptedQuestion:
     question: str
     gold_answers: list[str]
@@ -56,7 +56,7 @@ class AdaptedQuestion:
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
-@dataclass(slots=True)
+@dataclass
 class AdaptedConversation:
     conversation_id: str
     dataset_name: str

@@ -138,6 +138,38 @@ python scripts/run_bm25_eval.py `
   --topk 30
 ```
 
+
+### 6) 写入方案消融（gpt-4o-mini Add + dense retrieval）
+
+生成并评测多个写入 prompt / bucket 方案；下游 Search / Answer / Eval 仍走默认配置，只覆盖 dense retrieval 和模式开关。
+
+```powershell
+python scripts/run_write_ablation.py `
+  --env .env `
+  --include-baseline `
+  --jobs locomo_conv1,locomo_conv2,halumem_user0,halumem_user1 `
+  --modes memory_only,mem_session,session_via_mem
+```
+
+只复现实验里表现最好的 **`capability_6bucket`** 方案：
+
+```powershell
+python scripts/run_write_ablation.py `
+  --env .env `
+  --schemes capability_6bucket `
+  --jobs locomo_conv1,locomo_conv2,halumem_user0,halumem_user1 `
+  --modes memory_only,mem_session,session_via_mem `
+  --downstream-concurrency 4
+```
+
+先检查实验矩阵和生成的 prompt：
+
+```powershell
+python scripts/run_write_ablation.py --dry-run --include-baseline
+```
+
+结果汇总写入 `outputs/write_ablation_dense/summary.json`；每个方案的实际 prompt 会生成到 `outputs/write_ablation_dense/_prompt_variants/`。
+
 ## 数据说明
 
 | 文件 | 说明 |

@@ -6,7 +6,7 @@ from typing import Any
 
 from .models import BucketType
 
-PROMPT_FILES: dict[BucketType, str] = {
+DEFAULT_PROMPT_FILES: dict[str, str] = {
     "person": "person_bucket_prompt.txt",
     "location": "location_bucket_prompt.txt",
     "event": "event_bucket_prompt.txt",
@@ -14,12 +14,16 @@ PROMPT_FILES: dict[BucketType, str] = {
 }
 
 
+def prompt_file_for_bucket(bucket_type: str) -> str:
+    return DEFAULT_PROMPT_FILES.get(bucket_type, f"{bucket_type}_bucket_prompt.txt")
+
+
 class PromptBuilder:
     def __init__(self, prompt_dir: str | Path) -> None:
         self.prompt_dir = Path(prompt_dir)
 
     def load_system_prompt(self, bucket_type: BucketType) -> str:
-        prompt_path = self.prompt_dir / PROMPT_FILES[bucket_type]
+        prompt_path = self.prompt_dir / prompt_file_for_bucket(bucket_type)
         return prompt_path.read_text(encoding="utf-8")
 
     def build(

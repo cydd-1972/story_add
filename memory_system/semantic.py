@@ -13,7 +13,7 @@ from .models import BucketType, MemoryRecord
 from .store import MemoryStore
 
 
-@dataclass(slots=True)
+@dataclass
 class EmbeddingResult:
     vectors: list[list[float]]
     elapsed_ms: float
@@ -95,7 +95,7 @@ class OpenAICompatibleEmbeddingClient:
         return f"{self.api_base}/v1/embeddings"
 
 
-@dataclass(slots=True)
+@dataclass
 class SemanticCandidate:
     memory: MemoryRecord
     score: float
@@ -108,14 +108,16 @@ class SemanticMemoryRetriever:
         embedding_client: OpenAICompatibleEmbeddingClient,
         threshold: float = 0.45,
         top_k: int = 5,
+        bucket_types: tuple[str, ...] = ("person", "location", "event", "item"),
     ) -> None:
         self.store = store
         self.embedding_client = embedding_client
         self.threshold = threshold
         self.top_k = top_k
+        self.bucket_types = bucket_types
 
     def retrieve_existing(self, query: str) -> dict[BucketType, list[SemanticCandidate]]:
-        results: dict[BucketType, list[SemanticCandidate]] = {"person": [], "location": [], "event": [], "item": []}
+        results: dict[BucketType, list[SemanticCandidate]] = {bucket: [] for bucket in self.bucket_types}
         if not self.store.memories:
             return results
         query_vector = self.embedding_client.embed([query]).vectors
@@ -128,7 +130,7 @@ class SemanticMemoryRetriever:
         scored = [SemanticCandidate(memory=memory, score=_cosine(query_embedding, vector)) for memory, vector in zip(self.store.memories, cached_vectors)]
         for candidate in scored:
             if candidate.score >= self.threshold:
-                results[candidate.memory.data.bucket_type].append(candidate)
+                results.setdefault(candidate.memory.data.bucket_type, []).append(candidate)
         for bucket_type in results:
             results[bucket_type].sort(key=lambda item: item.score, reverse=True)
             results[bucket_type] = results[bucket_type][: self.top_k]
