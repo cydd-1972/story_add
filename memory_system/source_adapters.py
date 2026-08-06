@@ -437,7 +437,7 @@ def adapter_for_path(path: str | Path) -> SourceAdapter:
         return LocomoAdapter()
     if name == "halumem-medium.jsonl":
         return HaluMemAdapter()
-    if name.endswith("_final.json") and name.startswith("trace"):
+    if (name.endswith("_final.json") and name.startswith("trace")) or name == "story_refined.json":
         return StoryQAAdapter()
     if "story_qa" in parts or name == "story_qa":
         return StoryQAAdapter()

@@ -13,7 +13,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from memory_system.benchmark_runner import BenchmarkResult, BucketBenchmarkRunner
+from memory_system.benchmark_runner import BenchmarkResult, BucketBenchmarkRunner, read_result_rows
 from memory_system.env_config import V6Config
 from memory_system.llm_client import OpenAICompatibleChatClient
 from memory_system.semantic import OpenAICompatibleEmbeddingClient
@@ -364,7 +364,7 @@ def _apply_mode_env(mode: str, topk: int, strip_mcq: bool, retrieval: str) -> No
 
 
 def _load_final_store(run_dir: Path, conversation_id: str) -> MemoryStore:
-    snapshots = json.loads((run_dir / "add_snapshot.json").read_text(encoding="utf-8"))
+    snapshots = read_result_rows(run_dir / "add_snapshot.json")
     for item in reversed(snapshots):
         if item.get("conversation_id") != conversation_id:
             continue

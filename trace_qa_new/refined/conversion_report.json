@@ -1,0 +1,41 @@
+{
+  "format": "LoCoMo-compatible",
+  "dataset": "story_qa_refined",
+  "conversations": 4,
+  "total_qa": 177,
+  "consistency_source": "trace_qa_new/consistency_memory_50qa.json",
+  "traces": [
+    {
+      "sample_id": "story_trace1",
+      "sessions": 75,
+      "messages": 149,
+      "original_qa": 21,
+      "consistency_qa": 0,
+      "total_qa": 21
+    },
+    {
+      "sample_id": "story_trace3",
+      "sessions": 71,
+      "messages": 141,
+      "original_qa": 38,
+      "consistency_qa": 0,
+      "total_qa": 38
+    },
+    {
+      "sample_id": "story_trace5",
+      "sessions": 44,
+      "messages": 87,
+      "original_qa": 33,
+      "consistency_qa": 0,
+      "total_qa": 33
+    },
+    {
+      "sample_id": "story_trace6",
+      "sessions": 48,
+      "messages": 95,
+      "original_qa": 35,
+      "consistency_qa": 50,
+      "total_qa": 85
+    }
+  ]
+}

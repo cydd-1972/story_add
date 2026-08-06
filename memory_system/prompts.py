@@ -62,6 +62,43 @@ class PromptBuilder:
             ]
         )
 
+    def build_coordinated(
+        self,
+        retrieved_memory: dict[str, list[dict[str, Any]]],
+        history_turns: list[Any],
+        current_turn: Any,
+        speaker_a: str = "user",
+        speaker_b: str = "assistant",
+    ) -> str:
+        system_prompt = (self.prompt_dir / "coordinated_bucket_prompt.txt").read_text(encoding="utf-8")
+        system_prompt = system_prompt.replace("{speaker_a}", speaker_a).replace("{speaker_b}", speaker_b)
+        return "\n\n".join(
+            [
+                "<system_prompt>",
+                system_prompt,
+                "\n\nReturn one complete valid JSON object only. Do not use Markdown or code fences.",
+                "</system_prompt>",
+                "<retrieved_memory_by_bucket>",
+                json.dumps(retrieved_memory, ensure_ascii=False, indent=2),
+                "</retrieved_memory_by_bucket>",
+                "<history_turn>",
+                json.dumps([_unit_to_dict(turn) for turn in history_turns], ensure_ascii=False, indent=2),
+                "</history_turn>",
+                "<current_turn>",
+                json.dumps(_unit_to_dict(current_turn), ensure_ascii=False, indent=2),
+                "</current_turn>",
+            ]
+        )
+
+    def build_freeform(self, current_turn: Any) -> str:
+        system_prompt = (self.prompt_dir / "freeform_prompt.txt").read_text(encoding="utf-8")
+        return "\n\n".join(
+            [
+                system_prompt,
+                json.dumps(_unit_to_dict(current_turn), ensure_ascii=False, indent=2),
+            ]
+        )
+
 
 def _unit_to_dict(unit: Any) -> dict[str, Any]:
     if hasattr(unit, "to_dict"):

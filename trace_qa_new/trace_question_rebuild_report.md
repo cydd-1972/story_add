@@ -1,0 +1,133 @@
+# Trace Question Rebuild Report
+
+## trace1
+
+- QA：21
+- Label：Abstain=8，Fact Extraction (Multiple Dialogues)=6，Memory Update=5，Multi-hop=2
+- Category：1=1，2=7，3=2，4=2，5=5，6=2，7=2
+- Answer：A=4，B=4，C=1，D=3，E=1，F=8
+- 证据条数：min=2，mean=3.48，max=5
+- 覆盖对话 ID：31
+- 禁用模板/内部编号：0
+- 重复题干：0
+- 重复选项集合：0
+- 正确项唯一最长：5/13
+- 正确项比其余最长项多至少 5 字：1/13
+- A–E 长度跨度超过 8 字：6/13
+- 完成编辑复核：0/21
+
+## trace3
+
+- QA：38
+- Label：Abstain=7，Fact Extraction (Multiple Dialogues)=10，Fact Extraction (Single Dialogue)=7，Memory Update=6，Multi-hop=8
+- Category：1=6，2=7，3=6，4=3，5=12，6=1，7=3
+- Answer：A=6，B=6，C=6，D=8，E=5，F=7
+- 证据条数：min=2，mean=4.03，max=6
+- 覆盖对话 ID：56
+- 禁用模板/内部编号：0
+- 重复题干：0
+- 重复选项集合：0
+- 正确项唯一最长：7/31
+- 正确项比其余最长项多至少 5 字：0/31
+- A–E 长度跨度超过 8 字：0/31
+- 完成编辑复核：38/38
+
+## trace5
+
+- QA：33
+- Label：Abstain=6，Fact Extraction (Multiple Dialogues)=5，Fact Extraction (Single Dialogue)=8，Memory Update=6，Multi-hop=8
+- Category：1=4，2=3，3=6，4=4，5=10，6=3，7=3
+- Answer：A=6，B=6，C=5，D=5，E=5，F=6
+- 证据条数：min=1，mean=2.88，max=5
+- 覆盖对话 ID：30
+- 禁用模板/内部编号：0
+- 重复题干：0
+- 重复选项集合：0
+- 正确项唯一最长：13/27
+- 正确项比其余最长项多至少 5 字：0/27
+- A–E 长度跨度超过 8 字：0/27
+- 完成编辑复核：33/33
+
+## trace6
+
+- QA：35
+- Label：Abstain=8，Fact Extraction (Multiple Dialogues)=6，Fact Extraction (Single Dialogue)=8，Memory Update=4，Multi-hop=9
+- Category：1=4，2=5，3=4，4=1，5=7，6=5，7=9
+- Answer：A=6，B=6，C=5，D=5，E=5，F=8
+- 证据条数：min=2，mean=3.11，max=4
+- 覆盖对话 ID：38
+- 禁用模板/内部编号：0
+- 重复题干：0
+- 重复选项集合：0
+- 正确项唯一最长：10/27
+- 正确项比其余最长项多至少 5 字：0/27
+- A–E 长度跨度超过 8 字：0/27
+- 完成编辑复核：35/35
+
+## 修正工作总结
+
+- 删除了题干中暴露的 `D1:xx` 等内部对话编号；这些编号只保留在 `evidence` 和 `evidence_dialogues` 中，用于程序定位证据，不再作为题目内容展示给模型。
+- 修正了含糊题干、模板化问法、选项答案泄露、正确项长度提示、重复题干和重复选项集合等问题。
+- 统一检查了题干、选项、答案、证据和推理字段之间的一致性。
+- 统一规定 `F` 为“以上信息均无法从当前对话中确定”，并保证 `F` 答案与 `Abstain` 标签双向对应。
+
+
+## 新数据集总体信息
+
+| Trace | 题目数 |
+|---|---:|
+| trace1 | 21 |
+| trace3 | 38 |
+| trace5 | 33 |
+| trace6 | 35 |
+| **合计** | **127** |
+
+题型分布：
+
+| 题型 | 数量 | 占比 |
+|---|---:|---:|
+| Abstain | 29 | 22.8% |
+| Fact Extraction (Multiple Dialogues) | 27 | 21.3% |
+| Fact Extraction (Single Dialogue) | 23 | 18.1% |
+| Memory Update | 21 | 16.5% |
+| Multi-hop | 27 | 21.3% |
+
+答案分布：
+
+| 答案 | A | B | C | D | E | F |
+|---|---:|---:|---:|---:|---:|---:|
+| 数量 | 22 | 22 | 17 | 21 | 16 | 29 |
+
+整体上，普通答案位置没有明显集中。`F` 数量较高是因为数据集中包含 29 道专门测试信息不足判断能力的 Abstain 题。当前四个 trace 中均未发现题干内部编号、重复题干或完全重复的选项集合。
+
+## Full-context 评估结果
+
+评估模型为 `gpt-4o-mini`。每道题均向模型提供所属 trace 的完整对话历史，要求模型只输出一个选项字母，并与数据集中的标准答案进行精确匹配。
+
+| Trace | 正确数 | 总题数 | 准确率 |
+|---|---:|---:|---:|
+| trace1 | 18 | 21 | 85.7% |
+| trace3 | 36 | 38 | 94.7% |
+| trace5 | 27 | 33 | 81.8% |
+| trace6 | 34 | 35 | 97.1% |
+| **总体** | **115** | **127** | **90.6%** |
+
+其他运行指标：
+
+- 答案解析率：100%。
+- 触发上下文裁剪：0 题。
+- 平均单题响应时间：5.22 秒。
+- 最高与最低 trace 的准确率相差约 15.3 个百分点。
+
+按题型汇总：
+
+| 题型 | 正确数 | 总题数 | 准确率 |
+|---|---:|---:|---:|
+| Memory Update | 21 | 21 | 100.0% |
+| Abstain | 27 | 29 | 93.1% |
+| Multi-hop | 25 | 27 | 92.6% |
+| Fact Extraction (Single Dialogue) | 20 | 23 | 87.0% |
+| Fact Extraction (Multiple Dialogues) | 22 | 27 | 81.5% |
+
+trace5 仍是 full-context 测试中表现最低的 trace。其错误主要集中在事实提取题：多段对话事实提取为 2/5（40.0%），单段对话事实提取为 5/8（62.5%）。从当前结果看，trace 间的主要差异更可能来自长文本中的精确事实定位难度，而不是题量或答案位置分布不均。
+
