@@ -1,0 +1,760 @@
+{
+  "trajectory_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f",
+  "dataset_name": "interactive_novel_sft",
+  "speaker_semantics": {
+    "speakerA": "player-side input, action or dialogue",
+    "speakerB": "interactive-fiction narrative engine"
+  },
+  "sessions": [
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0001",
+      "turn_index": 1,
+      "session_index": 1,
+      "unit_id": "S0001",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0001:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "开始模拟，接下来要给用户输出了，注意引擎规则。"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0001:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "硝烟味裹着血的腥气钻进鼻腔，你半跪在发烫的沙土上，臂弯里的红发少女身体沉得像铅。她的军装被弹片划得稀烂，温热的血透过布料渗出来，浸透了你肘弯的皮肤。\n你想喊她的名字，喉咙里却堵着血块，发不出一点声音。你胡乱按着她腰腹上的伤口，指缝里的血怎么都止不住，顺着小臂往下淌，滴在沙地上，洇出深色的小坑。\n\"帕兹……你就……为自己活下去吧……\"\n她的声音轻得像风，指尖碰了碰你沾着灰尘的脸颊，还没碰到就垂了下去。那双总是亮得像燃烧的火焰的眼睛慢慢失了神，最后看你的那一眼里，装着你读不懂的不舍和释然。\n你抱着她逐渐冷却的身体，周围的枪炮声、哭喊声、火焰噼啪的爆裂声忽然都消失了。世界静得可怕，只有你自己的心跳声擂得耳膜发疼。你不敢松手，仿佛只要你抱得紧一点，她的体温就不会散，她还会像往常一样跳起来拍你的肩膀，吐槽你拍的照片角度太丑，抢你的压缩饼干吃。\n你想起几个月前她刚跟着队伍出发时，还凑在你相机旁边看你拍的战地照片，说等仗打完了，她要去海边开个小书店，让你给她拍书店的招牌。你说等回去就教她用胶卷相机，她雀跃的样子像只得到糖的小鸟。可现在她安安静静地躺在你怀里，再也不会笑，不会说话，不会跟你斗嘴了。\n风卷着沙砾打在你脸上，疼得厉害。你想不通，明明前一秒你们还在躲流弹，她还把你往掩体后面推，怎么下一秒就倒在这里。你摸出兜里的烟，手抖得打了好几次火都没打着，最后干脆把烟和打火机都扔在沙地上。你知道你救不了她，就像你救不了那些在战火里死去的孩子，救不了那些抱着死去的亲人痛哭的民众，救不了任何一个你想留住的人。\n巨大的绝望像潮水一样把你淹没，你喘不上气，胸口闷得发疼，像被重石压着。你不知道自己抱着她坐了多久，直到天旋地转的晕眩感猛地袭来，太阳穴突突地跳，头像被重物狠狠砸中，疼得你眼前一黑。\n周围的沙土、硝烟、血渍开始扭曲旋转，你手里的温度骤然消失，取而代之的是冰冷坚硬的触感。耳边的死寂被喧闹的人声冲散，还有人惊喊的声音。\n\"卡琳娜阁下？！\"\n你猛地睁开眼，刺眼的光线让你眯了眯眼。鼻尖萦绕着甜腻的糖炒栗子香和淡淡的葡萄酒味，耳边是热闹的音乐声、笑声，还有气球被风吹得晃动的哗啦声。\n站在你面前的是个金发少女，扎着高马尾，湛蓝的眼睛像结了冰的湖面。她穿宽松的白色棉衣，里面露着旧吊带裙的边缘，黑色连裤袜配着深棕色的皮鞋，正垂着眸看你，表情漫不经心。\n\"你好，这里不让睡觉。\"\n她身后站着个黑发少女，绑着双马尾，身上穿的黑色衣服缀着许多银饰，看你的眼神带着点探究，正伸手轻轻拉了拉卡琳娜的衣袖。\n你撑着冰凉的地面坐起来，后颈还在发疼，脑子里还残留着敏特最后那句遗言的余响。你看着眼前两个陌生的少女，一时分不清刚才的一切是梦还是现在的场景是梦，整个人都处于茫然的错愕里。\n\"阁下，也不需要做到这个地步吧……\"\n\"对酒鬼不需要太客气。\"\n她话音刚落，一张塑料卡片就朝你飞了过来，你下意识抬手接住，握在手里。卡片表面还带着点她指尖的凉意。\n\"帕兹，战地记者。我记住了。下次记得睡在床上。\"\n她没等你反应，转身就走，裙摆扫过地面的彩色碎纸。黑发少女冲你欠了欠身，快步跟上卡琳娜的脚步，两个人很快就融进了庆典的人流里，不见了踪影。\n没过几秒，刚才的黑发少女又从人群里挤了回来，站在你面前，语气温和。\n\"你也真是不走运。庆典上哪还没几个酒鬼？卡琳娜阁下还是太严格了。\"\n\"你是记者？\"\n她的声音像一根针，猛地扎破了你脑子里混沌的雾。你回过神，低头看向手里握着的卡片。\n那是张记者证，照片上的人是你，名字栏清清楚楚印着两个字。\n帕兹，那是你的名字。\n你动了动手指，摸到挂在脖子上的相机带，那是台老旧的胶卷相机，机身磨得发旧，是你为数不多的财产。你摸向大衣内侧的口袋，掏出一张折得平整的照片。\n照片是偷拍的，背景是热闹的庆典人群，红发少女敏特的侧脸在人群里一闪而过，她穿着深色的外套，神情比你记忆里冷了许多。这张照片夹在你收到的匿名委托信里，拍摄地点标注的是新西西里，是你放下一切来这里的原因——你要找到她，弄清楚明明死在你怀里的人，为什么会出现在千里之外的海岛上。\n你捏着照片的边缘，指节微微泛白，抬头看向站在你面前的黑发少女，把照片递到她面前，问她有没有见过这个人。\n\"复活日见到来找人的客人，真是稀奇。如你所见，我是小贩、罗英。\"\n她指尖轻轻敲了敲身侧挂着的布包，声音依旧温和，视线扫过你手里的照片，没有多问。\n十年前的今天，新西西里的旧势力洗牌，死了不少人，活下来的人就把这天叫复活日，意思是重活一次。这地方和别的地方不一样，黑帮管事，政府都得让他们三分，你孤身来这里，万事小心为上。\n我只是个做小生意的，你要找什么人，要查什么事，我都不会过问。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0001.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "401b858822d49a8a7920eaa982825fbacbf556a7e8ca4628a7b2aad0769ca793",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0002",
+      "turn_index": 2,
+      "session_index": 2,
+      "unit_id": "S0002",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0002:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：询问卡琳娜的事"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0002:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"你说的卡琳娜阁下，是什么人？\"\n你捏着照片的指节依旧泛着白，视线死死钉在罗英脸上，连周围庆典的音乐声都仿佛弱了下去。\n罗英指尖敲击布包的节奏没乱，半垂的眼睫抬了抬，眼底的探究只闪了一下就没了踪影。她没直接回答你的问题，先侧过脸，目光扫过周围挤挤攘攘的人群，卖气球的小贩正举着串彩色气球从旁边走过，小孩子的笑声脆得像铃铛。\n\"卡琳娜阁下，或许知道你想要的情报。\"\n她的语气还是一贯的温和，嘴角带着点浅淡的笑意，你再追问关于卡琳娜的其他事，她都只是摇了摇头，不肯再多说一个字。\n\"不过新西西里的规矩，情报从来不是白给的，你要问的东西，总得拿出点对等的东西来换。\"\n\"她住在暗街，你要找她的话，可以去那边碰碰运气。\"\n\"还有，多注意点周围。像你这样的外来者，在新西西里向来不太受欢迎。\"\n她话音落下，冲你微微欠了欠身，没等你再开口追问，转身就快步扎进了旁边的人流里。你下意识上前两步想追上，抬眼却只看见攒动的人头和飘得老高的彩色气球，刚才站着罗英的位置空得干净，街角连她的衣角都看不见了。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0002.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "f81571c67cfdb24c057eddb2d3873b15594678f2c179f1cb92c0514e0d892473",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0003",
+      "turn_index": 3,
+      "session_index": 3,
+      "unit_id": "S0003",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0003:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：直接去暗街，往日总是如影随形"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0003:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你把照片折好放回大衣内侧口袋，转身朝着庆典人流的反方向走。周围的音乐声、笑闹声慢慢被落在身后，彩色的气球和亮着暖光的灯笼越来越少，空气里甜腻的糖炒栗子香气渐渐散了，取而代之的是潮湿的墙皮和旧木料的味道。\n光线一寸寸暗下来，你踩过铺着碎石子的路面，最后停在一条狭窄的巷口。两侧的墙体斑驳发黑，墙根长着暗绿色的霉斑，巷子里静得能听见远处滴水的声音，庆典的喧闹被完全隔绝在墙的另一边。\n三个穿着黑色外套的男人闲散地靠在墙边，指尖夹着烟，火星在昏暗中明灭。他们看见你走近，慢悠悠直起身子，晃着肩膀拦在巷口中间。\n\"离远点，外乡人。这不是你该来的地方。\"\n你抬手想拿出记者证，对方的目光先落在了你脖子上挂着的相机上，漫不经心的神色瞬间沉了下去，手摸向了腰后。\n\"这里不欢迎记者，滚出去。\"\n\"我是来找人的，不能通融一下吗？\"\n\"找人？这时间？这倒是稀奇。\"\n三个人凑到一起，头挨着头低声说话，你听不清他们的内容，只能看见其中一个人瞟了一眼你的相机，冲另外两个人点了点头。\n\"我们管不着你是来做什么的，只能算你运气不好。把相机留下，你可以走了。\"\n三个人并排朝你走过来，脚步很慢，外套下摆被巷子里的风掀得晃了晃，露出腰间别着的金属棍的轮廓。\n你指尖猛地颤了一下，呼吸骤然变急，胸腔里像被塞进了一团湿棉花，肺里的空气一点点被挤走。耳边的风声忽然变得遥远，仿佛混进了熟悉的、子弹擦过耳边的锐响，你盯着对方朝你伸过来的手，视线慢慢变得恍惚。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0003.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "8b7ba5bbcb6701c2c06bbea29a3621afc0d18ebd1d74aa81e7dbf0e7b9075f4f",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0004",
+      "turn_index": 4,
+      "session_index": 4,
+      "unit_id": "S0004",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0004:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：尽力平复呼吸——你知道怎么应付这种人"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0004:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你指尖攥紧相机带，指节绷得发白，深吸一口气压下胸腔里的窒息感。耳边混着的枪炮声嗡鸣慢慢退去，风卷着巷口霉味的触感重新清晰，视线慢慢聚焦在面前逼近的三个男人身上。\n他们的目光始终锁在你脖子上的相机，脚步迈得规律，腰间的金属棍偶尔蹭过外套发出细微的摩擦声。你反应过来，这不是临时起意的找茬，是早就定好的、针对记者的盘查命令。\n你指尖的颤抖慢慢止住，呼吸从急促逐渐平稳下来。你刻意往后缩了缩肩膀，脸上露出外乡人特有的慌乱神色，抬手把相机往怀里护了护，语气放得软下来，带着点恳求的意味。\n\"我不知道这儿的规矩……这相机是我战友的遗产！我也没拍什么，胶卷和记忆卡都给你！\"\n三名黑帮成员的脚步同时顿住，伸到一半的手僵在半空。他们互相交换了个错愕的眼神，烟头的火星在昏暗中晃了晃，谁都没开口接话。\n巷口阴影处，挂在布包上的银饰极轻地晃了一下，没发出任何声响，很快又恢复了静止。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0004.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "a5a622d410c93b8a48857780e06c75080c3432a57e89b7697108e66f850aea79",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0005",
+      "turn_index": 5,
+      "session_index": 5,
+      "unit_id": "S0005",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0005:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：继续示弱，把胶卷和记忆卡递过去"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0005:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你抬起手，掌心摊着装着胶卷和记忆卡的硬纸盒，指尖刻意放得很低，盒盖敞着，露出里面码得整齐的黑色胶卷和塑料记忆卡。\n站在最前面的黑帮成员嗤笑一声，伸手就要往盒子上搭。\n\"到此为止。\"\n少女的声音从巷内的阴影里飘出来，清晰得像冰珠落在石面上，带着不容置疑的分量。三名黑帮成员的动作瞬间僵住，脸上的狠厉像被潮水冲刷般褪得干净，齐齐露出忌惮的神色，转头看向声音来处。\n你顺着他们的目光转头望去，卡琳娜从巷内的阴影里缓步走出来，宽松的白色棉衣在昏暗潮湿的暗街里格外刺目，金色高马尾随着脚步微微晃着，湛蓝的眼瞳冷得像结了冰的湖面。\n\"卡琳娜阁下……\"\n\"我没允许过你们在我眼皮下乱逛，也没允许过你们在这里动手。\"\n她的目光扫过三人腰间露出的金属棍轮廓，语气平淡，却压得人喘不过气。\n\"明白吗？\"\n她微微抬了抬下巴，语气里没有半点起伏。三名黑帮成员的脸上瞬间浮起明显的恐惧，不敢多辩解半句，甚至没再看你一眼，转身快步钻进巷子深处，很快就没了踪影。\n\"午安，记者。你一直都喜欢往这种阴暗潮湿的地方钻吗？\"\n她转向你，语气带着点漫不经心的调侃，脸上没什么表情。\n\"阴暗潮湿对我来说也还算舒适，要是没这些‘热情好客’的人就更好了。\"\n卡琳娜的嘴角几不可察地向上弯了弯，神色比第一次在庆典上见面时放松了不少。\n\"最近新西西里各黑帮之间摩擦不断，凯旋门的人误以为你是其他帮派找来的间谍，才会专门针对携带相机的记者。\"\n\"如果外人在暗街被人杀了，我就需要替暗街向凶手讨个公道。这是暗街的规矩，我不喜欢麻烦。\"\n她微微侧过身，让出通向巷子深处的路，语气自然却带着不容拒绝的压迫感。\n\"无论你想要什么，这里都不是说话的好地方。\""
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0005.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "aa9649ec3e4ed66ca9fdb646616ff0c5c865dd239fca58b68af0933d3249b066",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0006",
+      "turn_index": 6,
+      "session_index": 6,
+      "unit_id": "S0006",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0006:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：跟着卡琳娜往巷子深处走"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0006:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你跟在卡琳娜身后踏进暗街深处，潮湿霉味比巷口更重，混杂着旧木料腐烂的气息往鼻腔里钻。两侧的房屋低矮破旧，灰黑的墙皮大块剥落，露出底下褐色的砖体，零星几扇窗户透出昏黄的灯光，像沉在暗夜里的烛火，风一吹就灭。\n卡琳娜走在前面，脚步平稳得像踩在自家的地板上，金色马尾随着步伐轻轻晃着，白色棉衣的衣角扫过地面的碎石和废纸，在整片灰扑扑的环境里亮得扎眼。\n路过一栋半塌的矮屋时，二楼窗口忽然探出个头发花白的脑袋，看见卡琳娜的瞬间，那人像被烫到似的猛地缩回去，窗户“哐当”一声合上，连窗帘都拉得严严实实。沿途再遇到的动静，也都只隔着门板或窗缝响一瞬，没有任何人上前搭话，整条巷子静得只剩你们两人的脚步声。\n你指尖无意识攥紧相机带，目光扫过两侧房屋的拐角和阴影处，靴底刻意放轻，保持着半步的距离跟在卡琳娜身后，没有落后，也没有凑得太近。\n卡琳娜始终没有主动开口，偶尔侧过脸避开横伸出来的晾衣绳时，能看见她神色淡然，湛蓝的眼瞳里没有半点波澜，仿佛早已习惯了周遭居民的敬畏。她的步伐始终匀速，没有刻意等你，也没有走得太快，像在领着你走，又像在默认你跟着的权利。\n走了约莫十来分钟，前方的巷道渐渐开阔，一栋相对完好的二层小楼出现在视野里。墙面虽然也有斑驳的污渍，但门窗都还完整，门口挂着块磨损的木质门牌，上面的字迹已经磨得看不清了。\n卡琳娜在小楼前停下脚步，侧头看向你。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0006.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "f6929e6e21c56d85cd22f290cf6bad1c54532f31291976f8f3edbdb82308f0ef",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0007",
+      "turn_index": 7,
+      "session_index": 7,
+      "unit_id": "S0007",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0007:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：开口询问这是否是她的住处"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0007:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"请问，这里是你的住处吗？\"\n卡琳娜的目光扫过你攥着相机带的手，又落回你脸上，湛蓝眼瞳里浮起点细碎的笑意。\n\"不然呢？你以为我要带你去什么地方？\"\n她侧过身推开小楼的木门，门轴发出轻微的吱呀声，屋里透出暖黄的灯光。\n卡琳娜站在门边，侧身让出进门的位置，朝你抬了抬下巴。\n\"先进来吧。\""
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0007.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "5b427dbeeeca447d56b341dc1d5f5c4ea0c659e73a6f24b19181357472548e90",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0008",
+      "turn_index": 8,
+      "session_index": 8,
+      "unit_id": "S0008",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0008:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：道谢后迈步走进小楼"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0008:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"多谢你刚才解围。\"\n你迈步跨过门槛，进门时目光先扫过门窗的闭合处和墙角阴影，指尖仍轻搭在相机带上。\n暖黄的灯光裹着暖意扑过来，驱散了身上沾的暗街潮气。屋内陈设出乎意料的整洁，木质地板擦得发亮，靠墙立着塞满旧书的书架，桌面摊着几张写满字的稿纸，空气里飘着淡淡的旧纸张和墨水的味道，和外面潮湿腐烂的气息判若两个世界。\n卡琳娜跟在你身后走进来，反手关上木门。她的指尖在门把手上停顿半秒，指节轻轻叩了叩门板确认锁扣卡紧，才收回手。\n她转过身时脸上已经没了之前在巷子里的疏离感，抬手指向靠墙的两把木质座椅。\n\"先坐吧，我倒杯水。\"\n她走到桌边拿起陶瓷水壶，壶嘴对着玻璃杯倾斜，透明的水流顺着杯壁淌下去。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0008.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "60fdcae3c462dec96fb97360ad88132a1678498aedb83eef8d2f53168dde4209",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0009",
+      "turn_index": 9,
+      "session_index": 9,
+      "unit_id": "S0009",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0009:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：走到墙边的座椅坐下"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0009:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你走到墙边的木质座椅坐下，视线扫过屋内。靠墙的书架顶摆着几个缺了口的陶瓷摆件，沙发靠背上搭着半件织到一半的灰色毛衣，沙发深处蜷着一团黑绒绒的影子——是只短毛黑猫，正团着爪子趴在靠垫上。\n你指尖仍搭在身侧的相机带上，后背没完全贴住椅背，肩膀自然绷着。\n水流声停了。卡琳娜端着两个玻璃杯走过来，杯壁凝着细碎的水珠，她把其中一杯放在你面前的木桌上，杯底蹭过桌面发出轻微的声响。\n她在对面的座椅坐下，身体微微前倾，指尖搭在玻璃杯沿，神色恢复了平静的疏离感。\n\"你已经被凯旋门盯上了。\"\n\"给你发匿名委托的人，目的就是让你当炮灰探路。\"\n你搭在相机带上的指尖几不可察地收紧了一点。\n沙发上的黑猫瞳孔微微缩了缩，视线始终落在你身上，尾巴尖轻轻晃了一下，没有发出任何声音。\n\"新西西里的外来者，要么有靠山，要么有运气，你目前两者都没有。\"\n她抬眼扫了扫你放在身侧的相机，语气没有多余的起伏。\n\"暗街虽然混乱，但有自己的规矩。我作为申诉人，维持的就是这种规矩。\"\n黑猫仍旧保持着蜷坐的姿势，只有尾巴尖偶尔小幅度晃一下，目光始终没有从你身上移开。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0009.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "fd1af018ce8d14a5aee4d758bfbf6464720d32e3dd2ec5237d05580e57862448",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0010",
+      "turn_index": 10,
+      "session_index": 10,
+      "unit_id": "S0010",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0010:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：询问卡琳娜自己现在该怎么办"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0010:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"那我现在该怎么办？\"\n卡琳娜没有立刻回答，指尖轻轻敲了敲玻璃杯沿，玻璃发出清脆的轻响。她湛蓝的眼睛落在你脸上，语气带着点漫不经心的好奇。\n\"你先告诉我，你大老远跑到新西西里来，真正的目的是什么？\"\n沙发上的黑猫尾巴尖扫过绒布靠垫，金色的瞳孔微微收缩了一下，仍旧蜷着爪子，视线没有从你身上移开。\n你搭在相机带上的指尖几不可察地收紧。\n等你给出回答后，卡琳娜的语速没有变化，语气平得像在说今天的天气。\n\"敏特确实在新西西里活动，她好像在找什么东西。\"\n她停下话头，湛蓝的眼睛定定地看着你，指尖还搭在玻璃杯沿上，没有再开口，像是在等你的反应。\n黑猫的尾巴尖又轻轻晃了一下，屋里只剩暖黄的灯光落在桌面上，安静得能听见窗外远处暗街隐约的风声。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0010.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "4b5d9aaef90ff3775357ad9d53bd3cec5785015b34fe16c5ef4f88bd1f33f7b7",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0011",
+      "turn_index": 11,
+      "session_index": 11,
+      "unit_id": "S0011",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0011:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：追问敏特现在的下落"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0011:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"敏特现在在哪里？\"\n你问出这句话时身体微微前倾，指尖下意识收紧，指腹蹭过相机带上粗糙的织纹。\n卡琳娜的指尖仍搭在玻璃杯沿，湛蓝的眼睛定定看着你，眼神里的探究意味又重了几分。她没有立刻回答，指尖轻轻敲了敲玻璃杯，玻璃发出清脆的轻响，在安静的屋子里格外清晰。\n\"新西西里的规矩，你应该已经听过了。情报不是白给的。\"\n\"你想知道敏特的下落，就用你自己过去的故事来换。\"\n她的语气带着点漫不经心的笃定，像是早就吃准了你会答应。嘴唇刚动了动要接着说下去，门口忽然传来一阵急促的敲门声，\"咚咚咚\"的声响砸在木门上，打断了她的话。\n你后背瞬间绷紧，目光下意识扫向门口。\n卡琳娜的动作顿了半秒，搭在杯沿的指尖收了回去，目光也转向门口方向。\n沙发上原本蜷着的卡尔身体微微抬起，耳朵猛地转向门口，瞳孔微微收缩，尾巴尖瞬间绷紧停止晃动，视线在你和门口之间快速扫过一次，喉间发出极轻的低呜声。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0011.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "4e2cc505990959e7480db772adfeab7d44fae82c39d41ba010b17847526be22c",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0012",
+      "turn_index": 12,
+      "session_index": 12,
+      "unit_id": "S0012",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0012:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：压低声音问卡琳娜门口是谁"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0012:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"门口是谁？\"\n你声音压得极低，后背始终绷着，手指不自觉搭在身侧的相机带上，视线死死锁着震颤的木门。\n卡琳娜抬手指按在唇边，做了个噤声的手势。湛蓝的眼睛扫过门口时，神色瞬间褪去了刚才的散漫，恢复成平日里疏离冷冽的模样。她朝你递了个眼色，示意你不要轻举妄动。\n她指尖撑着桌面慢慢起身，脚步放得极轻，鞋底蹭过木质地板，没有发出半点多余的声响，一步步朝着门口挪过去。\n沙发上的卡尔彻底从蜷坐状态撑起身，前爪牢牢按在绒布靠垫上，耳朵竖得笔直。金色的瞳孔缩成两道细缝，视线在门口和你之间快速切换了两次，黑尾巴绷成一条笔直的线，喉间滚出极低的警告声，像远处闷着的雷声。\n门口的敲门声突然加重，砸门板的力道带着毫不掩饰的不耐烦，\"咚咚咚\"的声响震得门轴发出细微的吱呀声，连你面前桌面上的玻璃杯都跟着轻轻晃了晃。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0012.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "a1b2f357e2ad923acd5738ff32d9046561a8f0ae9a6b1c04bfd2bd0f2143c9e9",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0013",
+      "turn_index": 13,
+      "session_index": 13,
+      "unit_id": "S0013",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0013:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：说明敏特的事"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0013:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"我和敏特是在战区认识的，她那时候才十六岁，跟着家人一起逃难……\"\n你开口时语速放得很慢，指尖无意识攥紧了相机带的织纹，指节微微泛白。\n卡琳娜的神色刚要敛去漫不经心，身体微微前倾准备认真听，门口的敲门声骤然加重，混杂着模糊不清的吆喝声，砸得整扇木门嗡嗡震颤。\n她的脚步顿在距离门半米的位置，眉头微皱，视线扫过金属锁扣的位置，指尖悄然摸向腰侧藏着的硬物。\n卡尔彻底压低身体，前爪扒住沙发边缘，黑尾巴绷成一条笔直的线，喉间的低呜声变得粗重，金色的瞳孔死死盯着门锁的位置。\n\"砰\"的一声闷响，门外有人抬脚狠狠踹向门板，锁扣发出不堪重负的吱呀声，碎屑从门框缝隙里簌簌掉下来。\n卡琳娜猛地回头看向你，指尖对着靠墙的书架方向虚指了一下，做了个躲避的手势，湛蓝的眼睛里冷得像结了冰。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0013.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "e3cf02ceb390bd55ad628f169138562c1c9a3a779ff2841168e2c318b2fd4010",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0014",
+      "turn_index": 14,
+      "session_index": 14,
+      "unit_id": "S0014",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0014:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：说明敏特的事"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0014:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你话音未落，整扇木门猛地被人从外踹开，金属锁扣发出刺耳的崩裂声，细碎的木屑混着灰尘飞散进屋内。\n年逾五十的男人踉跄着闯进来，皱巴巴的白西装浸着汗渍，领口歪歪扭扭扯开半片，脸上的汗珠顺着脸颊往下滚，眼窝深陷，神色惶急得近乎崩溃。\n卡琳娜侧身避开飞来的碎屑，眉头死死拧起，刚才还带着好奇的眼神瞬间冷得像结了冰，指尖依旧搭在腰侧的硬物上，站在原地没有动。\n沙发上的卡尔猛地弓起背，脊背上的黑毛根根炸起，喉间发出尖锐的哈气声，金色的瞳孔缩成两道细缝，死死盯住闯进来的男人，尾巴绷成笔直的线。\n德索洛根本没看站在一旁的你，视线直勾勾锁着卡琳娜，跌跌撞撞几步冲到她面前，膝盖重重砸在木质地板上，发出沉闷的声响。\n\"卡琳娜，求你，求你帮我找出伤害我女儿的凶手，我给你磕头了……\"\n\"你当初为了巴结凯旋门收养我的时候，可没这么客气。\"卡琳娜的声音冷得没有温度，语速平稳，每一个字都像冰碴子落在地上，\"后来你女儿出事，你在大街上见了我都要绕着走，恨不得从来没认识过我，更别说叫我一声‘阁下’。\"\n德索洛的脸色瞬间惨白，嘴唇哆嗦着，半天吐不出一个字。他攥紧白西装的衣角，指节泛白，下意识转过头，浑浊的眼睛里满是卑微的祈求，直勾勾看向站在一旁的你。\n你后背始终绷着，指尖还攥着相机带的织纹，视线扫过他汗湿的额头和跪得发红的膝盖，保持着戒备的姿态。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0014.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "e8f44cd67a2344b5b569fe5b788eb3847fd3ef019ce7281a1fb36dab0ea2d30d",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0015",
+      "turn_index": 15,
+      "session_index": 15,
+      "unit_id": "S0015",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0015:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：“先生。我听起来可是你先抛弃了她。”"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0015:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"先生。我听起来可是你先抛弃了她。\"\n你的语气很平静，却像淬了冰的刀直直扎进空气里。后背仍旧保持着戒备的弧度，视线没有从德索洛惨白的脸上移开。\n德索洛的身体猛地一震，脸色比刚才更白了几分，几乎透明的皮肤下能看见青紫的血管。他攥着西装衣角的指节咔咔作响，肩膀控制不住地发抖，头垂得更低，额前汗湿的碎发挡住了眼睛，连抬眼去看卡琳娜的力气都没有。\n卡琳娜闻言微微侧头瞥了你一眼，湛蓝的眼底晃过一丝极淡的波动，嘴角勾起一抹几乎看不见的冷笑。她转回头看向面前跪伏的男人，没有开口，就那样静静站着，等待着。\n沙发上的卡尔脊背上炸起的黑毛稍稍平复下去，哈气声停了。它仍旧蹲在沙发边缘，尾巴尖轻轻搭在爪边，金色的瞳孔一眨不眨地盯着德索洛的动作。\n德索洛的喉结滚了几下，喉间发出几声含糊的气音，却什么都没说出来。他攥着衣角的手越收越紧，指腹几乎要嵌进布料里。几秒种后，他的身体晃了晃，颤抖着收回撑在地上的手，膝盖挪动了一下，改成了单膝跪地的姿势。\n他抬起抖得不成样子的右手，轻轻拉起卡琳娜垂在身侧的左手，然后将头颅深深埋下，额头低过了她的手背，细碎的头发蹭过她冰凉的皮肤。\n屋内的暖黄灯光落在两人身上，白西装的褶皱和卡琳娜白色棉衣的衣摆叠在一处，形成刺目的对比。德索洛的声音从肩颈后面发出来，带着极致的卑微，抖得几乎听不清。\n\"卡琳娜阁下。\"\n卡琳娜的神色稍稍缓和了些，始终搭在腰侧硬物上的指尖轻轻收了回来，垂落的衣袖遮住了方才绷得很紧的指节。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0015.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "bb8d890e1d798144afd42b8bd73d4ca0896e865a59d7aa7740082c8fcbf8355c",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0016",
+      "turn_index": 16,
+      "session_index": 16,
+      "unit_id": "S0016",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0016:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：静观卡琳娜如何回应德索洛"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0016:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "卡琳娜垂眸看向抵在手背下的头颅，眼底的冷意稍稍褪散，露出一丝微不可察的满足。\n她抽回自己的手，转身走到书架前，指尖掠过第二层排列整齐的旧书脊，在靠近角落的位置按了一下，木质层板弹开一条细缝，露出里面封好的牛皮信封。她随手把信封抛给德索洛，没有说明里面装的是什么。\n\"我以我的名义保证，事情会按你想要的方向解决。你不需要再多过问。\"\n德索洛慌忙抬手接住信封，指尖颤抖着反复摩挲粗糙的封口，脸上的惶恐混着感激，额角的汗珠砸在信封上晕开小小的湿痕。他对着卡琳娜连连磕头，额头磕在木质地板上发出沉闷的声响。\n\"谢谢阁下，谢谢阁下……\"\n他踉跄着从地上爬起来，衣服下摆沾了灰尘也顾不上拍，甚至没敢再看你一眼，慌慌张张地转过身，快步走出公寓，残破的木门被他带上时发出吱呀的声响，锁扣还在轻轻晃着。\n沙发上的卡尔见人走了，炸起的黑毛彻底平复，慢悠悠地蜷回之前的绒布靠垫上，尾巴尖悠闲地晃了晃，金色的瞳孔转向你，像是在等你的反应。\n卡琳娜转过身看向你，脸上疏离的神色淡了些许，湛蓝的眼睛里重新泛起刚才被敲门声打断的探究意味，指尖轻轻蹭过刚才被德索洛碰到的手背，像是要掸掉什么不存在的灰尘。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0016.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "afad93782aadf656583ce3a958cc9a69cd4eee39423340c81064ec1f9cb59558",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0017",
+      "turn_index": 17,
+      "session_index": 17,
+      "unit_id": "S0017",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0017:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：向卡琳娜询问刚才那名男子的来意"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0017:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"刚才那个男人，来做什么？\"\n你靠回椅背上，后背的肌肉仍没有完全放松，指尖轻轻搭在相机带的织纹上，视线落在卡琳娜脸上。\n卡尔蜷在沙发靠垫上，金色的瞳孔慢悠悠扫过你，又移到卡琳娜身上，尾巴尖晃了晃，没发出声音。\n\"先不说这个，\"她走到桌边坐下，身体微微前倾，湛蓝的眼睛里亮着不加掩饰的好奇，指尖轻轻蹭过桌面玻璃杯的边缘，\"你是做什么的？怎么会一眼看穿他和我的过往？\"\n你沉默了几秒，没有接话，只是抬了抬下巴示意她先回答刚才的问题。\n\"好吧，\"她也不追问，靠回椅背，语气平淡得像在说别人的故事，\"以前我住在暗街的福利院，后来凯旋门抢了福利院的地，他那时候想巴结上面的人，就收养了我，供我读书。我算是暗街少有的能完整念完书的人。\"\n\"后来他亲生女儿出事，他觉得收养我这种不详的人触了霉头，就再也没联系过我，在街上见了面都要绕着走。\"\n\"这次来，是求我找出伤害他女儿的凶手。刚才他行了礼，按暗街的规矩，交易已经成了。\"\n她停顿几秒，指尖绕着玻璃杯的杯口转了半圈，眼睛亮得像盛着星星，又凑过来一点，语气里带着符合外表年龄的好奇。\n\"你见过的世面多，这种边陲之地的日常，和你想象的有什么不一样？\"\n卡尔抬了抬眼皮，金色的瞳孔在你们两人之间转了一圈，又慢悠悠阖上，尾巴尖有一下没一下地敲着靠垫。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0017.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "67122110abe66eea771e141a8a31c0a8a4b4f4b9b5e27c2a50c26c0d242868b7",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0018",
+      "turn_index": 18,
+      "session_index": 18,
+      "unit_id": "S0018",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0018:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：我曾经……在中东待过很长一段时间。"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0018:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"我曾经，在中东待过很长一段时间。\"\n你说话时指尖无意识摩挲着相机带的织纹，语气平淡得像在描述别人的经历。话音落下后，屋内只剩下暖黄灯泡轻微的电流嗡鸣，短暂的沉默漫过木质地板。\n卡琳娜脸上的好奇神色稍顿，湛蓝的眼睛里闪过一丝了然，身体微微前倾，正准备开口追问。\n原本蜷在沙发靠垫上的卡尔忽然抬起头，金色的瞳孔扫过你，耳朵轻轻转了半圈。\n\"他对女儿的反应或许不假，但德索洛只不过是个小人。\"\n声音是属于年长女性的，语调平淡没有起伏，和它毛茸茸的黑猫外表形成怪异的反差。卡琳娜的神色没有丝毫惊讶，显然早已习惯。\n卡尔转而看向卡琳娜，尾巴尖慢悠悠晃了晃，语气里带着不加掩饰的讽刺。\n\"他和暗街其他人一样，会来找你的。当他们发现你能替他们恨，他们就会把恨寄存在这里，然后心安理得地享受新西西里的太阳。\"\n卡琳娜收回看向你的目光，伸手轻轻摸着卡尔的耳朵，动作自然亲昵。她没有反驳，神色平静得听不出任何情绪。\n卡尔说完后重新低下头，金色的瞳孔转回来落在你身上，尾巴尖仍在慢悠悠地晃着，像是在等你的反应。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0018.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "123472e5c058d6da1d377ed5afd0f4ec27eeb91cadf595bb5c7a807bba9dae63",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0019",
+      "turn_index": 19,
+      "session_index": 19,
+      "unit_id": "S0019",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0019:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：惊讶地问卡尔居然会说话"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0019:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"你居然会说话？\"\n你猛地坐直身体，视线牢牢锁在沙发上那团黑毛上，语气里的诧异不加掩饰。\n卡琳娜坐在桌边，指尖依旧蹭着玻璃杯边缘，脸上没有任何意外的神色，仿佛卡尔说话是再正常不过的事。\n卡尔抬了抬眼皮，金色的瞳孔扫过你，尾巴尖慢悠悠晃了一下。\n\"不然你以为暗街的规矩是谁定的。\"\n语调是属于年长女性的平静，尾音里带着一丝不易察觉的玩味。\n卡琳娜伸手揉了揉卡尔的头顶，目光落在窗外透进来的细碎阳光上，语气放得很轻。\n\"那你想享受新西西里的太阳吗？\"\n卡尔没有回答，只是尾巴尖轻轻动了一下，重新阖上眼睛蜷回靠垫上。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0019.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "50535dc36821ee5bd4f4427498410b002d1a1f860368571cb1f06ece86979868",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0020",
+      "turn_index": 20,
+      "session_index": 20,
+      "unit_id": "S0020",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0020:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：询问卡琳娜关于卡尔的事"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0020:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"卡尔它……到底是什么？\"\n你问出这句话时，视线在卡琳娜和沙发上的黑猫之间来回，语气里还带着尚未消散的诧异。\n卡琳娜指尖顿在玻璃杯边缘，没有直接回答你的问题。她的目光扫过窗外渐暗的天色，橙红色的晚霞正沿着暗街的屋脊慢慢沉下去。\n\"晚上还有场宴会要赶。\"\n她的语气平淡得像在说再寻常不过的事，仿佛刚才的问题从未出现过。\n一直蜷在靠垫上的卡尔忽然抬起头，金色的瞳孔斜睨着卡琳娜，尾巴慢悠悠晃了晃。年长女性的嗓音带着惯有的讽刺，一字一句清晰地落进你耳里。\n\"今晚过后，所有人都知道‘卡琳娜阁下’是个不起眼的乡下女孩。\"\n卡琳娜伸手弹了下卡尔的头顶，动作自然得像对一个认识多年的老友。她的语气带着点漫不经心的坦然，半分窘迫的神色都没有。\n\"你说了不算，卡尔。而且我本来就是。\"\n卡尔晃了晃尾巴，金色的瞳孔转过来落在你身上，瞳孔微微收缩，带着审视的意味。\n\"外乡人，你觉得如何？\""
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0020.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "856472199b29ee965346fa4c4a6424a15e3d88f9da2c2eb22a4af96abe6f5465",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0021",
+      "turn_index": 21,
+      "session_index": 21,
+      "unit_id": "S0021",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0021:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：卡琳娜代表暗街、也许需要更得体的衣服？"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0021:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "卡琳娜代表暗街、也许需要更得体的衣服？\n你靠在椅背上，视线落在她身上的白色棉衣和洗得发皱的旧吊带裙上，语气平静。\n卡琳娜湛蓝的眼睛眨了眨，脸上露出困惑的神色。她低头扫了眼自己的穿着，指尖无意识捻了捻棉衣下摆磨起的毛边，像是第一次意识到这身衣服和晚宴场合的差距。\n卡尔从靠垫上抬起头，金色瞳孔扫过卡琳娜的衣着，喉咙里发出低低的笑声。\n\"穿这身去，旁人只会当你是溜进宴会厅偷奶喝的小野猫。\"\n卡琳娜抬手弹了下卡尔的额头，耳尖悄悄泛起淡红。\n\"乱说什么。\"\n她嘴硬反驳了一句，却没再坚持自己的穿着没问题，手指还捻着棉衣下摆没松开。\n窗外最后一点橙红色的晚霞彻底沉进暗街的屋脊后面，天色完全暗了下来。巷子里零星的煤油灯依次亮起，昏黄的光透过窗玻璃落在木质地板上，拖出细长的影子。\n卡琳娜把卡尔捞进怀里抱好，走到门边拉开一条细缝。她侧耳听了听外面的动静，确认巷子里没有异常，才轻轻合上门栓转回头。\n\"你留在暗街更危险，谁都可能来找你的麻烦。\"\n她的语气恢复了平时的平静，指尖搭在门把手上，怀里的卡尔晃了晃尾巴，金色的瞳孔有意无意扫过你。\n\"这场晚宴属于凯旋门，康纳不会在那里动手。\"\n她站在门口，暖黄的灯光落在她的马尾辫上，发梢泛着浅金的光。湛蓝的眼睛看着你，眼神里藏着一丝不易察觉的期待。\n\"要不要跟我一起去？\""
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0021.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "897501d00653f2f1bf4dc333c2e1e390c4ee44fbc9dcb1f5159628f7c476dd21",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0022",
+      "turn_index": 22,
+      "session_index": 22,
+      "unit_id": "S0022",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0022:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：接受邀请"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0022:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"好，我跟你去。\"\n卡琳娜的眼睛亮了亮，耳尖的淡红还没完全褪去。她拉开木门，把堵在门后的木凳挪到一边，怀里的卡尔安安静静窝着，只有尾巴尖轻轻晃了一下。\n\"跟上。\"\n你跟着她踏入暗街的巷道。两侧墙体上的霉斑浸着潮气，墙根堆着没人收的空酒瓶。沿途有人扒着门缝朝这边看，有人倚在墙角嚼烟叶，视线扫过卡琳娜时都下意识低了头，没人上前搭话。你走在她身后半步的位置，指尖无意识搭在相机带上，留意着巷口转弯处的动静。\n拐过最后一道破烂的砖墙，眼前的景象忽然变了。路灯沿着平整的柏油路一路延伸，玻璃橱窗里透出暖黄的光，穿高跟鞋的女士挽着同伴的手臂笑闹着走过，空气中飘着甜面包和热红酒的香气。暗街的潮湿霉味被风卷得一干二净，连脚下踩的地面都硬得扎实。\n再往前走，一栋通体亮着暖光的建筑立在路口，雕花铁门旁站着两名穿黑色制服的门卫。看见卡琳娜走过来，两人同时躬身行礼，连你的证件都没查，直接拉开了铁门。\n推开门的瞬间，水晶吊灯的光倾泻下来，暖金色的光晕裹着淡淡的香槟气息。衣香鬓影的宾客三三两两聚在一处，低声交谈的声音混着角落乐手奏出的小提琴曲，落在耳里软得发飘。长桌上铺着浆洗得雪白的桌布，银制托盘里盛着切好的熏肉和水果，高脚杯里的红酒晃着细碎的光。窗外还残留着最后一缕傍晚的灰蓝，天还没完全黑透，宴会厅里的灯火已经把整个空间烘得像块暖融融的蜜糕。\n你们停在入口附近。卡琳娜没有往前走，也没有和周遭的宾客搭话，湛蓝的眼睛慢慢扫过全场，脸色恢复了平时的平静疏离。卡尔从她臂弯里探出头，金色的瞳孔慢悠悠扫过周遭的人群，尾巴尖搭在卡琳娜的手腕上，没有发出一点声音。\n远处的人群里，有几道视线若有似无地朝你们的方向飘过来，又很快移开，落回手里的酒杯上。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0022.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "711558799fb4479fa01af9f095403bf41e25e72f79d892b4b87b5f957dbb8816",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0023",
+      "turn_index": 23,
+      "session_index": 23,
+      "unit_id": "S0023",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0023:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：观察宴会厅的宾客与环境细节"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0023:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你抬手搭在冰凉的大理石门框上，指尖仍扣着相机带的织纹，目光顺着暖金色的灯光慢慢扫过全场。\n头顶的水晶灯坠着数不清的切割棱面，折射出的光落在长桌雪白的桌布上，银质刀叉泛着冷冽的光，雕花玻璃杯壁上凝着细薄的水珠。宴会厅左右各有两扇包着真皮的侧门，穿着黑色制服的安保背手站在门侧，肩线绷得笔直，目光扫过人群时不动声色。\n聚在厅内的宾客衣着鲜亮，穿笔挺西装的男人端着酒杯低声交谈，袖扣闪着细碎的宝石光，穿曳地长裙的女士颈间的珍珠项链垂到锁骨，笑的时候会微微抬手掩住唇角。你看见有人袖口绣着细小的骷髅纹章，有人领口别着金色的凯旋门徽记，还有人胸前别着暗银色的龙形别针，各自聚成小圈子，泾渭分明得像用刀划出来的线。\n先前那几道若有似无的视线再一次飘过来。穿深灰色西装的男人正侧身和同伴说话，目光扫过你的方向时顿了半秒，又很快落回手里的酒杯，指尖漫不经心地转着杯脚。角落里穿酒红色长裙的女士正端着香槟杯抿酒，眼尾的余光扫过你时，垂着的睫毛轻轻颤了一下，随即转头和旁边的人说笑，再也没往这边看。\n卡琳娜站在你身侧半步的位置，脊背挺得很直，脸上是惯常的平静疏离，湛蓝的眼睛没有焦点似的落在厅中央的长桌上，手指无意识地轻轻摩挲着臂弯里卡尔的脊背，动作慢得几乎看不出来。\n卡尔窝在她臂弯里，黑毛被灯光镀上一层浅金，金色的瞳孔随着那几道视线的方向慢悠悠转动，尾巴尖绷得笔直，连晃都没晃一下。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0023.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "7ac16c9a99bd79c82b9236274aeab177d33be4cddcb16fac349a8fe1e4131d51",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0024",
+      "turn_index": 24,
+      "session_index": 24,
+      "unit_id": "S0024",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0024:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：压低声音问卡琳娜那些视线的来源"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0024:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "“那些看过来的人，都是什么来头？”\n你刻意压着嗓子，声音控制在只有两人能听见的范围，目光仍不动声色地扫过周遭三三两两的宾客，指尖不自觉扣紧了斜挎在肩上的相机带，织纹硌得指腹微微发僵。\n卡琳娜的视线仍落在前方攒动的人群里，没有转头看你，嘴角几不可察地动了动，同样低的声音飘进你耳里，平静得不带一丝波澜。\n“骷髅会，黄昏会，凯旋门。”\n她的手指依旧轻轻摩挲着卡尔的脊背，动作慢得几乎看不出，脸上的疏离神色没有半分变化，像只是随口说了句无关紧要的闲话。\n窝在她臂弯里的卡尔轻轻动了动耳朵，金色的瞳孔没再追着周遭零散的视线转，而是稳稳锁定了宴会厅主位的方向，黑尾巴尖绷得笔直，连晃都没晃一下。\n主位旁的大理石立柱浸在水晶灯照不到的阴影里，康纳站在那片阴影中，指尖慢悠悠转着手里的水晶酒杯，杯壁上凝的水珠顺着她指节滑落。她的目光落在卡琳娜身上，脸上没有任何表情，刀刻似的伤疤在明暗交界处隐去了轮廓。\n她的目光在卡琳娜和你之间停留了几秒，指尖无意识摩挲过冰凉的杯壁，随后收回视线，低头抿了一口杯里的红酒，喉结轻轻动了一下。\n先前几道若有似无飘过来的视线各自收了回去。穿深灰色西装的男人侧过身和同伴碰了碰杯，酒红色长裙的女士笑着接过侍者递来的小蛋糕，人群依旧维持着低声交谈的平和假象，小提琴的乐声依旧软得发飘，仿佛刚才那些窥探的目光从来没有存在过。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0024.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "c0eebc9dd40f4140c9037fd4e62cb563a57b8b47e6eadb2b9b8554c0f73f2f5b",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    },
+    {
+      "record_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0025",
+      "turn_index": 25,
+      "session_index": 25,
+      "unit_id": "S0025",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0025:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：压低声音追问卡琳娜三大势力的来意"
+        },
+        {
+          "source_id": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f:T0025:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "“这三家来这里，到底想干什么？”\n你刻意把声音压得更低，几乎只剩气音，目光仍不动声色扫过周遭三三两两聚成小圈子的宾客，指尖无意识扣着斜挎的相机带，织纹硌得指腹发僵。\n“来分蛋糕而已。”\n卡琳娜侧头扫了一眼主位的方向，嘴角牵起极淡的讽刺弧度，声音压得和你一样低，说话时没有转头看你，视线始终落在宴会厅深处的阴影里，手指摩挲卡尔脊背的动作微微加快，“新西西里的地盘，人人都想咬一口，今天场合特殊，谁都不会先动手。”\n窝在她臂弯里的卡尔忽然抬起头，耳朵竖得笔直，金色的瞳孔牢牢锁定从立柱阴影里走出来的人，尾巴尖绷得笔直，没有发出一点声音。\n康纳端着水晶酒杯穿过人群，脚步从容，指尖慢悠悠转着杯脚，杯壁凝的水珠顺着指节滑落。她脸上没有多余表情，左脸的刀疤在水晶灯的暖光下显得格外清晰，目光先落在卡琳娜身上，再扫过你，眼底辨不出情绪。\n周遭原本松散的人群细微地骚动了一下，几道原本收回的视线再次悄悄飘向你们的方向，又很快避开，落回各自手里的酒杯上。小提琴的乐声依旧软得发飘，厅内的交谈声也没有半点停顿，只有靠近你们的几个人下意识放轻了动作。\n康纳在你们面前两步远的位置站定，杯脚轻轻磕了磕掌心，目光落在卡琳娜脸上。"
+        }
+      ],
+      "metadata": {
+        "source_file": "f76fd279-a3cf-50d0-80af-c44d97dc5c3f.turn-0025.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "0b7b4a4a13b0d5ec77ee0d0aebd84d96a24fb358ec1ceec577e83025a37e6013",
+        "user_id": "story-sft-jump_problem_20260701_all9-f76fd279",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-f76fd279"
+      }
+    }
+  ]
+}

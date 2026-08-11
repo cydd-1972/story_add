@@ -1,6 +1,6 @@
-# Story Add — Four-Bucket Memory Benchmark
+# Story Add — Memory Writer Benchmark and SFT Data
 
-对话/小说长上下文记忆系统：按 **person / location / event / item** 四桶写入记忆，再以多种检索模式做问答与评分。
+对话/小说长上下文记忆系统：仓库保留早期 **person / location / event / item** 四桶 benchmark，也包含 Round2 六桶 writer、写入形态消融和 Opus teacher SFT 数据。记忆写入后可通过多种检索模式做问答与评分。
 
 核心流程：
 
@@ -21,6 +21,7 @@
 | `documents/` | 本地设计笔记（已 gitignore，不上传） |
 | `.env.example` | 环境变量模板（**复制为 `.env` 后填入自己的 Key**） |
 | `outputs/` | 本地实验结果（已 gitignore，不上传） |
+| `preference_optimization/` | Round2 writer candidate、后处理与 SFT 训练材料 |
 
 ### `memory_system/` 模块
 
@@ -169,6 +170,40 @@ python scripts/run_write_ablation.py --dry-run --include-baseline
 ```
 
 结果汇总写入 `outputs/write_ablation_dense/summary.json`；每个方案的实际 prompt 会生成到 `outputs/write_ablation_dense/_prompt_variants/`。
+
+## Round2 no-KSV SFT 与写入
+
+完整训练材料位于：
+
+```text
+preference_optimization/training_materials/opus_round2_sft_preserve_teacher_sources_v1/
+```
+
+推荐使用其中的 `no_ksv`。这里“砍掉三个字段”特指不让模型输出：
+
+```text
+kind / status / validity
+```
+
+仍然保留六桶 `bucket_type`、一级实体 `subject_key`、两层语义 `predicate_key`、事实 `text` 和 provenance `source_ids`。`no_vk_keep_status` 仅用于验证 status 价值，不应和 `no_ksv` 混训。
+
+训练时直接读取 JSONL 的三条 `messages`，使用模型原生 chat template；Qwen 显式关闭 thinking，只在 assistant response 上计算 loss，并原样保留 trajectory-level split。不要把 `raw_conversations/` 整体作为训练输入，也不要截断 `current_turn` 或 assistant JSON target。
+
+训练后的 writer 每个 session 按以下顺序运行：
+
+```text
+当前 session
+  -> dense retrieve 历史 parent（每桶 Top-5，threshold 0.6）
+  -> 加入最近两个原文 session
+  -> 用 no_ksv/prompt.txt + 同构 user JSON 调用 non-thinking writer
+  -> 校验 {"facts":[...]} against target_schema.json
+  -> 代码按 (bucket_type, subject_key, predicate_key) 做 ADD/UPDATE
+  -> 代码分配 UUID、合并 source_ids、计算时间并保存 checkpoint
+```
+
+模型不输出 ADD/UPDATE、UUID、parent-child wrapper、score 或时间字段。运行时的 exact-key upsert 必须查询完整 store，不能依赖 dense retrieval 是否命中旧 parent；retrieval 只给模型上下文，不能承担数据库去重。
+
+数据 schema、SFT labels、sequence-length policy、writer 输入示例、retrieval 实现和 preserved-source 限制详见 [训练材料 README](preference_optimization/training_materials/opus_round2_sft_preserve_teacher_sources_v1/README.md)。
 
 ## 数据说明
 

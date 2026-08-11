@@ -1,0 +1,96 @@
+{
+  "version": "opus_round2_sft_preserve_teacher_sources_v1",
+  "variant": "no_vk_keep_status",
+  "source_id_policy": "preserve_teacher",
+  "teacher": {
+    "writer": "claude-opus-4-7",
+    "scheme": "round2"
+  },
+  "postprocess_version": "round2_key_clean_v1",
+  "prompt_sha256": "a15e0871c010eaaeb24c1160f42a4fc6dfca3c46df0c98e82f6a5c278705196c",
+  "files": {
+    "train": {
+      "path": "train.jsonl",
+      "records": 1770
+    },
+    "validation": {
+      "path": "validation.jsonl",
+      "records": 225
+    },
+    "raw_conversations": "raw_conversations/<dataset_id>/<trajectory_id>.json"
+  },
+  "stats": {
+    "records": 1995,
+    "facts": 28390,
+    "source_id_occurrences": 43979,
+    "unresolvable_source_id_occurrences": 4,
+    "unresolvable_examples": [
+      {
+        "record_id": "59411f72-a434-54eb-a0b4-f87fdf67472b:T0001",
+        "source_id": "59411f72-a434-54eb-a0b4-f87fdf67972b:T0001:B1"
+      },
+      {
+        "record_id": "0eb40e80-0c2b-58fb-8ca7-376b9d2c0740:T0006",
+        "source_id": "0eb40e80-0c2b-56fb-8ca7-376b9d2c0740:T0006:B1"
+      },
+      {
+        "record_id": "0eb40e80-0c2b-58fb-8ca7-376b9d2c0740:T0009",
+        "source_id": "0eb40e80-0c2b-5fb-8ca7-376b9d2c0740:T0009:B1"
+      },
+      {
+        "record_id": "0eb40e80-0c2b-58fb-8ca7-376b9d2c0740:T0021",
+        "source_id": "0eb40e80-0c2b-56fb-8ca7-376b9d2c0740:T0021:B1"
+      }
+    ],
+    "by_dataset": {
+      "novel_round2_516": {
+        "records": 516,
+        "facts": 5127
+      },
+      "locomo_round2_conv3_10": {
+        "records": 234,
+        "facts": 3128
+      },
+      "halumem_round2_user2_19": {
+        "records": 1245,
+        "facts": 20135
+      }
+    },
+    "bucket_counts": {
+      "profile": 3218,
+      "timeline": 10461,
+      "evidence": 9573,
+      "relationship": 933,
+      "preference": 4197,
+      "list": 8
+    },
+    "status_counts": {
+      "observed": 21163,
+      "reported": 431,
+      "asserted": 2003,
+      "planned": 4770,
+      "hypothetical": 23
+    },
+    "input_chars": {
+      "min": 3919,
+      "p50": 56218,
+      "p90": 79258,
+      "p95": 86949,
+      "p99": 106305,
+      "max": 148923
+    },
+    "target_chars": {
+      "min": 12,
+      "p50": 4135,
+      "p90": 7246,
+      "p95": 8223,
+      "p99": 10092,
+      "max": 12690
+    }
+  },
+  "comparison_to_current_only_package": {
+    "facts_restored": 437,
+    "historical_source_id_occurrences_restored": 511,
+    "other_target_content_changes": 0
+  }
+}

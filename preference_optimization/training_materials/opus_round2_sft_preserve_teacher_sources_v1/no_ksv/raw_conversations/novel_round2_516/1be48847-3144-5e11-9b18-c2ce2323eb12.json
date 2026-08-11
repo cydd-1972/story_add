@@ -1,0 +1,760 @@
+{
+  "trajectory_id": "1be48847-3144-5e11-9b18-c2ce2323eb12",
+  "dataset_name": "interactive_novel_sft",
+  "speaker_semantics": {
+    "speakerA": "player-side input, action or dialogue",
+    "speakerB": "interactive-fiction narrative engine"
+  },
+  "sessions": [
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0001",
+      "turn_index": 1,
+      "session_index": 1,
+      "unit_id": "S0001",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0001:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "开始模拟，接下来要给用户输出了，注意引擎规则。"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0001:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "刺鼻的血腥味裹着焦糊味钻进鼻腔，发烫的液体顺着你的指缝往下淌，浸透了洗得发白的作战服下摆。红发少女的身体在你怀里越来越凉，她嘴唇哆嗦着，沾着血的指尖搭在你手腕上，力气轻得像一片落在雪上的羽毛。\n\"帕兹……你就……为自己活下去吧……\"\n你张了张嘴，发不出任何声音。喉咙里像堵着浸了血的棉絮，肺里的空气被硬生生抽干，每一次呼吸都扯着胸腔钝痛。你想按住她腹部不停涌血的伤口，指尖抖得怎么都对不准位置，温热的血沾得满手都是，顺着指缝往地上滴，在焦黑的泥土上洇出深色的印子。远处的炮火声还在响，爆炸声震得你耳膜发嗡，你怀里的人却再也不会抬头瞪着眼睛骂你是“闻着血腥味的鲨鱼”，不会抢过你手里的相机说要学怎么拍清楚坦克的编号，不会笑着把干硬的压缩饼干掰一半塞到你手里。你把脸埋进她还留着硝烟味的头发里，后背的肌肉控制不住地抽搐，整个人僵成一块冻透的铁，连呼吸都带着冰碴子。天旋地转的昏沉感砸下来，耳边的炮火声、哭喊声、风声搅成一团乱麻，最后只剩一片尖锐的嗡鸣。\n脑袋像被重物狠狠砸了一下，你猛地睁开眼，眼前的焦土和血色瞬间散了个干净。\n\"卡琳娜阁下？！\"\n喧闹的人声灌进耳朵，风里飘着烤香肠的香气和甜腻的糖霜味。金发少女站在你面前，高扎的马尾在阳光下晃得人眼睛发花。她穿宽松的白色棉衣，里面露着旧吊带裙的肩带，黑色连裤袜上沾了点庆典飘下来的金箔碎，深棕色的皮鞋鞋尖蹭着你脚边半瓶喝剩的啤酒。她身边站着个绑双马尾的黑发少女，身上穿缀着银饰的黑色衣服，正伸手拉着金发少女的袖子。\n\"你好，这里不让睡觉。\"\n你撑着地面坐起来，后颈僵得发疼，太阳穴突突跳着。梦里的血腥味还粘在喉咙里，眼前的彩色灯笼、往来的人群、挂着彩带的路灯都晃得你发懵，像踩在棉花上。\n\"阁下，也不需要做到这个地步吧……\"\n\"对酒鬼不需要太客气。\"\n她指尖捏着个硬壳卡片，随手往你这边一丢，卡片打着旋落在你膝盖上。你下意识伸手握住，塑料的凉意在掌心散开。\n\"帕兹，战地记者。我记住了。下次记得睡在床上。\"\n她冲罗英抬了抬下巴，转身就钻进了旁边涌动的人群里，金色的马尾晃了两下就没了影子，连给你开口的机会都没留。\n黑发少女站在原地，冲你温和地笑了笑，银质的耳坠随着她的动作轻轻晃了晃。\n\"你也真是不走运。庆典上哪还没几个酒鬼？卡琳娜阁下还是太严格了。\"\n\"你是记者？\"\n你愣了愣，指尖摩挲着手里的硬壳卡片，直到塑料边缘硌得指腹发疼才回过神。\n你低头看向手里的卡片。深蓝色的封皮上印着战地记者的钢印，照片上的男人留着短寸，眼下有淡淡的青黑，名字栏里清清楚楚写着两个字。\n帕兹，那是你的名字。\n你动了动手指，掌心里还握着台老旧的胶卷相机，皮质的外壳磨得发亮，是你为数不多的财产。你摸向口袋，指尖触到一张相纸，抽出来的时候，指腹控制不住地轻轻发抖。\n照片是在热闹的街头拍的，背景里的彩色灯笼和你现在头顶挂着的一模一样。穿着黑色冲锋衣的红发少女在人群里侧过脸，发梢扫过下颌线，眼神直直看向镜头的方向，像早就知道有人在拍她。你心脏骤然缩紧，指尖死死捏着相纸边缘，连呼吸都慢了半拍。那个应该死在你怀里、应该葬在中东那片焦土里的人，清清楚楚站在新西西里的庆典街头。你到这里来，就是为了找到她，弄清楚她为什么会“死而复生”。\n你把照片递到罗英面前，指尖还带着没褪去的颤抖，向她询问照片上少女的情报。\n\"复活日见到来找人的客人，真是稀奇。如你所见，我是小贩、罗英。\"\n她的视线在你手里的相机和照片上短暂停留了几秒，又很快挪开，语气依旧温和得像在和熟客聊天。她说今天是新西西里的复活日，十年前的今天，岛上的人推翻了旧统治者，才算真正有了活下去的资格。这一天所有人都能暂时放下恩怨，但过了今天，新西西里的规则就会重新生效。\n她抬眼看向你身后涌动的人潮，银饰随着她的动作轻轻碰撞，发出细碎的声响。\n\"这里管事的是黑帮，什么事都可能发生。我不会过问你的任何私事，你自己小心为上。\""
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0001.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "5ac01bfc00df940f1b9b05b77a0ca5f959bf5008c33cbd59dbdd4e461aece77c",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0002",
+      "turn_index": 2,
+      "session_index": 2,
+      "unit_id": "S0002",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0002:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：“你看起来不像是普通的小贩。”"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0002:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"你看起来不像是普通的小贩。\"\n罗英脸上温和的笑容没有变化，指尖轻轻敲了敲自己衣服领口垂着的银饰，银片碰撞发出细碎的轻响。\n\"守护秘密的人往往更有魅力。\"\n她的视线扫过你捏在手里的那张照片，语气自然得像在说市集上哪摊的烤香肠最好吃。\n\"你要找的人，暗街的卡琳娜阁下或许知道相关的情报。只是情报从来都不是免费的东西，你得做好准备。\"\n\"卡琳娜阁下住在暗街，你沿着中央区最西侧的那条路往下走，走到路的尽头就是。\"\n她抬眼扫了扫你身后挤挤挨挨的庆典人群，耳坠上的银饰晃过一道细碎的光。\n\"新西西里对外来者一向不太友好，你多注意周围的动静。\"\n话音刚落她就转身迈步，黑色的衣摆扫过脚边的彩色碎纸，几步就融进了涌动的人潮里。\n你下意识往前追了两步，只看见攒动的人头和飘在空中的彩色气球，刚才还站在面前的人已经彻底消失在街角，连个衣角都找不到了。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0002.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "4a136d9afef3068979cf8244b0392667fb5f0cd310574bfb5b4e3b4008b1ec48",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0003",
+      "turn_index": 3,
+      "session_index": 3,
+      "unit_id": "S0003",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0003:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：直接去暗街，往日总是如影随形"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0003:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你握紧手里的相机，转身朝着中央区西侧的道路走去。\n周遭庆典的喧闹像潮水般渐渐退去，彩色灯笼的暖光被身后的人流甩远，脚下的石板路沾着的糖霜碎屑越来越少，风里的烤肠香气慢慢被潮湿的冷意取代。越往前走，路人的身影越稀疏，背景里的欢笑声、音乐声逐渐变弱，最后只剩下风卷过巷道的沉闷声响。\n路的尽头是暗街的巷口，灰黑色的砖墙挡住了外界的光线，巷子里光线昏暗，连风都比外面冷上几分。\n你刚踏入巷口，抬眼就看见三名穿着统一黑夹克的男人斜靠在两侧的砖墙上，指尖夹着的烟蒂忽明忽暗，火星在昏暗里晃得刺眼。\n他们听见脚步声，散漫地抬眼扫过来，慢悠悠直起身，晃着肩膀走到你面前站定，夹克胸口绣着的骷髅徽章在阴影里泛着冷光。\n\"离远点，外乡人。这不是你该来的地方。\"\n其中一人的目光扫过你垂在身侧的手，落在那台老旧胶卷相机的皮质外壳上，原本散漫的眼神瞬间绷紧，脸上的笑意也收了个干净。\n\"这里不欢迎记者，滚出去。\"\n\"我是来找人的，不能通融一下吗？\"\n三个男人对视一眼，凑到一起低声交谈，声音压得极低，风从巷口灌进来，你只能听见模糊的气音，完全听不清他们在说什么。\n几秒后他们重新散开，为首的人嗤笑了一声，伸手弹掉指尖的烟灰，火星落在你脚边的泥地里，很快就熄灭了。\n\"找人？这时间？这倒是稀奇。\"\n\"我们管不着你是来做什么的，只能算你运气不好。把相机留下，你可以走了。\"\n三个人脸上的笑意彻底消失，脚步缓缓朝着你逼近，指尖已经摸向了腰后别着的硬物轮廓。\n你的呼吸骤然急促起来，指尖控制不住地发抖，鼻尖仿佛突然嗅到了熟悉的焦糊味和血腥味，耳边隐约响起炮火的轰鸣，中东战场的焦土、飞溅的血珠、怀里逐渐变冷的身体不受控制地在眼前闪过，视线晃了晃，有那么一瞬间几乎看不清面前人的脸。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0003.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "29ad625ad10d3451f5e8c0fbb2a1e4b7bf6e3452a15a8fc016fa43a0d6701fbb",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0004",
+      "turn_index": 4,
+      "session_index": 4,
+      "unit_id": "S0004",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0004:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：放下相机准备动手"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0004:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你指尖还在微颤，低头看了眼掌心磨得发亮的相机，弯下腰的时候刻意放轻了动作，把装有胶卷和备用电池的背包挨着相机轻轻放在地上，皮革底蹭过积灰的石板，发出很轻的摩擦声。\n三个黑帮成员嗤笑出声，互相递了个戏谑的眼神，原本紧绷的肩都松了下来。为首的人晃着肩膀往前走了两步，伸出去的手几乎要碰到相机的皮质外壳，脸上的笑肆无忌惮：“算你识相，早点听话不就——”\n他话音未落，你已经动了。\n手腕翻起的瞬间你扣住他探过来的手腕，指节猛地发力向下一折，骨头错位的脆响混着对方的痛呼一起炸开。你顺着他前倾的力道往前顶膝，精准撞在他小腹上，他像个被抽走骨头的麻袋一样弯着腰栽下去，你侧身避开他挥过来的拳头，手肘重重砸在他后颈，他闷哼一声直接扑在地上没了动静。\n旁边两人愣了半秒才反应过来，骂着脏话从两侧扑上来。你矮身避开左边挥来的钢管，反手揪住对方的夹克领往下带，他收不住力往前扑，正好撞上右边同伴挥过来的拳头，鼻梁挨了结结实实的一下，鼻血瞬间喷了出来。你顺势抬腿踹在右边那人的膝盖窝，他腿一软直接跪在地上，你手掌侧砍在他颈侧，他晃了晃脑袋，直挺挺倒在了同伴身上。\n整个过程不过几秒钟，你站在原地，胸口的起伏慢慢平复下来，指尖还留着刚才发力时的紧绷感，脸上没有多余的表情。\n倒在地上的三人挣扎着想要爬起来，额角的血顺着脸颊往下淌，眼睛里满是暴戾的凶光。为首的那人咬着牙，一只手撑着地面，另一只手哆哆嗦嗦往外套内侧的口袋里摸，指尖触到冰冷的金属轮廓时，他脸上露出了狠戾的笑。\n黑色的枪身从口袋里露了出来。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0004.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "b1b9122d50f28f7dc3b7979a96d0eca777b5cd88de2804e0b167e677b1d4ef49",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0005",
+      "turn_index": 5,
+      "session_index": 5,
+      "unit_id": "S0005",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0005:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：退到掩体后戒备"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0005:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你猛地向后撤步，后背撞上冰冷的砖墙，凉意瞬间浸透棉衣。你绷紧肩背，目光死死锁着那名掏枪的黑帮成员，指节蜷得发白。\n清晰的少女声音从巷口传来，带着不容置疑的力道：“到此为止。”\n掏枪的动作骤然僵在半空。三名黑帮成员脸上的狠戾瞬间被忌惮取代，齐齐转头看向声音来处。\n你谨慎地抬眼望过去。少女站在巷口逆光处，高扎的金色马尾晃得人眼尾发涩，宽松的白色棉衣像一团落在灰黑砖墙前的雪，和昏暗阴冷的暗街格格不入。\n三人对视一眼，握枪的手不自觉放低了些，脸上露出迟疑的神色。\n“卡琳娜阁下……”\n他们齐齐弯腰低头，语气里的敬畏藏都藏不住。\n卡琳娜的视线扫过三人，语气冷得像巷口的风：“我没允许过你们在我眼皮下乱逛，也没允许过你们在这里动手。”\n“明白吗？”\n她微微抬眼，语气里听不出任何波澜。三名黑帮成员脸上露出明显的恐惧，不敢多言，搀起地上受伤的同伴，头也不回地快步退走，全程没敢再看你一眼。\n“午安，记者。你一直都喜欢往这种阴暗潮湿的地方钻吗？”\n她的视线落在你身上，语气平缓。\n“阴暗潮湿对我来说也还算舒适，要是没这些‘热情好客’的人就更好了。”\n她脸上的不悦淡去，唇角勾起浅淡的笑意，看起来比第一次见面时心情要好。\n“最近新西西里黑帮之间摩擦不断，凯旋门的人害怕记者是其他帮派找来的间谍。”\n她靠在另一侧的砖墙上，黑色连裤袜蹭过墙根积灰的石板。\n“如果外人在暗街被人杀了，我就需要替暗街向凶手讨个公道。这是暗街的规矩，我不喜欢麻烦。”\n她的目光落在你脚边的相机上，语气带着轻微的压迫感：“无论你想要什么，这里都不是说话的好地方。”"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0005.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "05bec0b4a808616fb8b0c9c405c4be39989194325c59bfab577420ac507be2e4",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0006",
+      "turn_index": 6,
+      "session_index": 6,
+      "unit_id": "S0006",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0006:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：道谢后拒绝邀请，留在暗街自己查探"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0006:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "\"多谢你刚才出手帮忙。\"你语气诚恳，话锋却没有丝毫迟疑，\"我还是留在暗街自己查探就好，就不打扰了。\"\n你说完，视线扫过暗街深处的昏暗巷道，指尖无意识攥紧了相机背带，皮质的纹路硌得指腹发疼。\n卡琳娜眉梢微挑，脸上的笑意还没完全褪去，就像被风轻轻刮淡了几分。她后背离开靠着的砖墙，站直身体时，金色的马尾扫过肩背，语气重新恢复了初识时的疏离，带着点不易察觉的不悦。\n\"暗街的规矩不会因为你拒绝我的邀请就例外。如果外人在暗街被人杀了，我就需要替暗街向凶手讨个公道。这是暗街的规矩，我不喜欢麻烦。\"\n她的语速平缓，每一个字都落得很清楚，像是把规则钉在暗街阴冷的风里。说完她指尖一动，枚刻着暗色纹路的金属圆牌从她指间飞出，力道精准地落在你脚边的石板上，发出清脆的碰撞声。\n圆牌正面刻着一朵小小的、线条锋利的鸢尾花，是暗街特有的标记。\n\"有需要的话，拿着这个找暗街里任何一家店的老板，他们会联系我。\"\n她丢下这句话，转身就往巷道深处走，白色棉衣的下摆扫过地面的浮尘，脚步没有丝毫停顿，自始至终没有回头看你一眼，高扎的马尾晃了晃，很快就融进了暗街的阴影里。\n你站在原地，脚边的金属圆牌泛着冷光，巷子里的风裹着潮湿的霉味吹过来，带着若有似无的铁锈气。\n巷道深处隐约传来细碎的脚步声，还有模糊的交谈声，断断续续飘到你耳边。你能感觉到几道藏在阴影里的视线落在你身上，带着探究和戒备，像暗处窥伺的兽。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0006.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "17433e850410449e07e6ad82dd6a5ec561842d881682bbb026bce71f111574b5",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0007",
+      "turn_index": 7,
+      "session_index": 7,
+      "unit_id": "S0007",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0007:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：停在原地观察阴影里的视线来源"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0007:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你停下脚步，视线钉向巷道深处的阴影区域，手指无意识扣紧相机背带，皮革纹路硌得指腹发僵。你缓慢地调整呼吸，脚步微挪，后背贴上冰冷的砖墙，将所有可能藏人的角落纳入视野范围。\n阴影里的细碎动静骤然停了，布料摩擦的轻响和压抑的呼吸声瞬间消失，像被风掐断了源头。\n最先落在你肩头的那道视线快速收了回去，仿佛被烫到一般。紧接着，其余几道黏在你身上的目光也依次消失，阴影里再没有半点人声。\n巷子里只剩下风卷过砖墙缝隙的呜咽声，灰黑色的墙体浸在昏暗里，巷道深处恢复了死寂，连方才隐约的脚步声都彻底没了踪迹。\n你低头看了眼脚边，那枚刻着鸢尾花的金属圆牌落在青灰色的石板上，在昏暗里泛着冷硬的光，边缘还沾着一点刚才黑帮成员掉落在地的烟灰。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0007.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "c7153d6515b23f2aaa8b48e59b935965993a76e4ce42f714f42cc22341e1fe7a",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0008",
+      "turn_index": 8,
+      "session_index": 8,
+      "unit_id": "S0008",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0008:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：顺着巷道往暗街深处走继续查探"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0008:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你弯腰捡起脚边的金属圆牌，鸢尾花纹的边缘带着点凉，你顺手塞进贴身的棉衣口袋，布料蹭过冰冷的金属，留下一点硌人的触感。\n你沿着昏暗的巷道往深处走，脚下石板路的积灰越来越厚，鞋底蹭过时留下浅淡的印子。两侧砖墙渗出的霉味混着铁锈气慢慢变重，风裹着冷意钻进衣领，你不自觉绷紧了肩背。\n沿途偶尔能看见半开的破旧店门，门后有目光短暂扫过你，随即快速收回去，门板吱呀一声掩上，整条巷道里只有你脚步踩过石板的轻响，没有任何人上前搭话或阻拦。\n周围的光线越来越暗，昏黄的灯泡悬在巷道两侧的墙面上，电线被风刮得晃来晃去，投在地上的影子歪歪扭扭。风里隐约飘来劣质烟草和食物腐烂的气味，远处传来模糊的孩童哭闹声，还有铁器碰撞的哐当声响，忽远忽近。\n你走到巷道拐角处，靴尖踢到一个小小的硬物，滚出去半米远。你低头看去，那东西半埋在泥地里，露出来的一角是褪色的酒红色，像是丝带的碎片。\n你弯腰伸手去捡，指尖碰到布料的瞬间顿了顿，呼吸有细微的停顿。那面料的纹路你很眼熟，和你照片里敏特扎头发的丝带一模一样。\n拐角另一侧传来快速走远的脚步声，很轻，几下就消失在了巷道深处。刚才一直黏在你身上的、藏在阴影里的窥伺视线也彻底消失，风卷过空荡荡的巷道，只剩下墙根处枯草晃动的轻响。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0008.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "3199124b0dd33045ed2a367c770c372ef8c12e7ba35147459b7f62ec16b5af0e",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0009",
+      "turn_index": 9,
+      "session_index": 9,
+      "unit_id": "S0009",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0009:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：拿出相机拍下丝带和当前巷道环境"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0009:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你抬手从脖子上解下老旧的胶卷相机，皮质背带蹭过衣领，指尖还带着刚才发力后的微颤。\n你蹲下身，先对准泥地里露出的酒红色丝带碎片，指尖慢慢拧动对焦环，直到那片褪色的布料在取景器里变得清晰，才按下快门，快门发出轻微的咔哒声。\n你直起身移动镜头，依次扫过两侧浸在昏黄灯光里的灰黑砖墙，墙面上掉皮的痕迹像一道道深浅不一的伤疤。悬在半空的电线被风刮得晃荡，投在地上的影子歪歪扭扭。墙根处积着霉斑的枯草沾着湿泥，在风里轻轻晃动。你逐一按下快门，把这些细节都收进胶卷里。\n拍到第三张时，你的呼吸忽然出现短暂的紊乱，手指不受控制地抖了一下，快门迟滞半秒才落下，发出比刚才更沉一点的声响。\n你放下相机，指尖蹭过冰凉的机身，还没等胸口的起伏平复，就隐约听见拐角另一侧的阴影里有极轻的布料摩擦声，像有人蹭过了墙根的枯草。那声音只响了一下就没了踪迹，巷道重归死寂，只有风卷过电线的呜呜声还在耳边飘着。\n你抬眼看向拐角处的阴影，手指依旧扣着相机的快门键，指腹的纹路硌得金属机身发暖。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0009.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "f8ebedfb0e73fad2e5588351efc532970b9f55b734e1ff9af1a65cc61d8ac475",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0010",
+      "turn_index": 10,
+      "session_index": 10,
+      "unit_id": "S0010",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0010:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：掏出鸢尾花圆牌，在指尖敲击示意"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0010:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你抬手探进贴身棉衣口袋，指尖触到鸢尾花圆牌凉硬的边缘，顺势将它捏了出来。指腹轻轻叩击金属表面，清脆的声响落在空荡的巷道里，比风卷过电线的呜咽要亮得多，一下下撞在灰黑的砖墙上，又轻轻弹回来。\n你视线牢牢锁着拐角后的阴影区域，手指保持着随时可以抬起相机的姿势，呼吸放得平缓，把胸口刚才还残留的滞涩感压了下去。\n阴影里静了两秒，连风都像是停了一瞬。紧接着传来轻微的门板吱呀声，是木头轴锈住的涩响。\n一个穿着灰布围裙的中年男人从拐角后探出身，他先往你手上扫了一眼，视线落在那朵锋利的鸢尾花纹上，原本紧绷的神色瞬间松下来，露出明显的恭敬。\n他在距离你三步远的位置站定，没有再往前靠近，手背在身后蹭了蹭围裙上的污渍，微微欠了欠身。\n\"您有什么吩咐？\""
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0010.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "bccfff87bdb07254ecfa343a87ef168f024b8390a6bae65a83bd8f8e8341992f",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0011",
+      "turn_index": 11,
+      "session_index": 11,
+      "unit_id": "S0011",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0011:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：拿出敏特的丝带碎片询问是否见过相关的人"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0011:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你把相机塞回颈后的背带里，另一只手摸出那片酒红色的丝带碎片，布料边缘沾着的泥点还没干透。你往前递了递，碎片恰好落在店铺老板的视线正中央。\n“你有没有见过戴这种丝带的红发女性？”\n你递出碎片的指尖微微绷紧，视线牢牢钉在老板脸上，语气压着点急切，却尽量放得平稳。\n老板的目光刚落到那片褪色的酒红色布料上，瞳孔倏地缩了一下，眼皮也跟着跳了跳，张了张嘴没立刻出声。\n他垂着眼思考了几秒，指尖无意识蹭了蹭围裙上的油污，再抬眼时神色已经恢复了平常。\n“不久前确实有个红发姑娘来过这条巷道，走得很急，还跟几个穿黑夹克的人吵了几句。”\n他的语速很慢，每一个字都吐得很稳，像是在仔细斟酌措辞。\n“后来她往暗街更深处的废弃仓库方向去了，其他的我就不清楚了，也不敢多问。”\n他说完微微欠了欠身，视线垂下去落在你脚边的石板上，不再和你对视。\n“您还有什么别的吩咐吗？”\n他的语气依旧恭敬，风卷着巷道里的霉味吹过来，掀动了他灰布围裙的下摆。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0011.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "e68edfbe3f1fac323c23d8716cff5ec745f683084bb9a916094bab524d59f13b",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0012",
+      "turn_index": 12,
+      "session_index": 12,
+      "unit_id": "S0012",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0012:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：询问废弃仓库的具体位置"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0012:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你指尖无意识摩挲着口袋里鸢尾花圆牌凉硬的边缘，视线落在老板脸上，每一丝神情变动都落在你眼底。\n\"废弃仓库的具体位置在哪里？\"\n你语气平稳，尾音却带着点不容错辨的探究意味。\n男人的脸色几不可察地变了变，视线飞快扫过你露在口袋外的鸢尾花圆牌边缘，喉结动了动，明显露出犹豫的神色，指尖反复蹭着围裙上的油污。\n\"废弃仓库在暗街最西端，靠近旧水塔的位置，沿途墙面上有白色鸢尾标记，顺着走就能找到。\"\n他刻意模糊了具体的门牌号，说话时眼神频繁瞥向巷道更深处的阴影，声音压得很低，带着点不易察觉的局促。\n\"近几日那边有很多穿黑夹克的人走动，不是安全的地方，您多注意。\"\n他说完又微微欠了欠身，身体微微往后撤了半步，语气依旧恭敬，却带着明显的退意。\n\"您还有其他吩咐吗？\""
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0012.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "b19a2b9cc977d009dc9d0b5ebb5fc99dbb2a74fe0c70b2123496770000ebf3e8",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0013",
+      "turn_index": 13,
+      "session_index": 13,
+      "unit_id": "S0013",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0013:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：拿出丝带碎片再问老板是否见过相关的人"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0013:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你指尖捏着那片沾着泥点的酒红色丝带碎片，指节微微收紧，布料的纹路陷进皮肤里。你往前又递了递，碎片几乎要碰到老板垂在身侧的手背，视线牢牢锁在他脸上，没有放过任何一丝微表情。\n\"再仔细想想，还有没有别的细节？她当时穿什么，说了什么，和那些黑夹克的人吵的是什么内容？\"\n你的语气比刚才沉了几分，每个字都咬得很稳。\n男人的神色瞬间变得更局促了，他飞快抬眼扫了下你露在口袋外的鸢尾花圆牌边缘，又慌慌张张瞥向巷道深处的黑暗阴影，身体下意识往后退了半步，脚跟蹭在石板上发出轻响。\n\"真的没有了，先生。\"他连连欠身，视线始终垂着，不敢和你对视，声音里带着明显的慌乱，\"那边的事我们这些开店的不敢多问，也不敢多看，知道多了要惹麻烦的。\"\n他又往后退了两步，腰弯得更低了。\n\"您要是没有别的吩咐，我就先回去看店了。\"\n不等你应声，他已经转过身，脚步匆忙地退进拐角后的店铺里，老旧的木板门吱呀一声被带上，门缝里漏出的一点昏黄灯光也跟着消失了。\n巷道里只剩下你一个人。\n风卷着冷意从巷道深处吹过来，铁锈味比刚才更重了些，混杂着淡淡的硝烟气。远处隐约传来皮靴踩过石板的脚步声，很慢，正朝着这个方向靠近。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0013.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "c4f19f7c61b5fcff85c03c49cc37b06e305b08a9e82993d53db562ff3861aca6",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0014",
+      "turn_index": 14,
+      "session_index": 14,
+      "unit_id": "S0014",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0014:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：顺着巷道朝废弃仓库方向快步前进"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0014:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你把丝带碎片和鸢尾圆牌重新塞回贴身棉衣口袋，指尖按了按口袋边缘确认没有掉落，随即转身朝着巷道深处快步走去。\n墙面粗糙的灰黑色砖块从视线两侧快速掠过，每隔十几步就有一道浅色粉笔绘制的鸢尾标记，线条锋利，和卡琳娜留下的圆牌纹路一模一样，箭头始终指着前方。你视线扫过标记的同时，指尖下意识搭在相机背带上，指腹蹭过磨旧的皮质纹路。\n巷道里的光线越来越暗，头顶悬着的灯泡大多已经碎了，只剩下零星几盏闪着昏黄的光，把影子拉得又细又长。空气里的铁锈味混着硝烟气越来越重，像暴雨淋过废旧战场的味道。远处传来皮靴踩过石板的声响，一下一下，不紧不慢，明显是朝着你这个方向跟来。你脚步没有停顿，呼吸依旧平稳，耳后始终留意着身后的动静。\n走了百余米后，拐角处隐约露出旧水塔的锈色轮廓，塔尖被黑暗啃掉了半截，风刮过铁皮发出哐当哐当的闷响。前方巷道两侧的店铺全部门窗紧闭，木板门缝隙里没有透出半点亮光，连半点人声都听不到。\n你往前走了两步，视线扫过地面，就看见不远处的巷口散落着几片酒红色的丝带碎片，和你口袋里的那片纹路完全一致。碎片旁留着新鲜的皮鞋脚印，还有一道深色的拖拽痕迹，一直延伸到巷口的阴影里。\n身后跟踪的脚步声忽然停了。\n巷道里瞬间静得可怕，只有风刮过旧水塔铁皮的哐当声还在来回撞着砖墙，冷意顺着领口钻进去，贴着后脊慢慢往下滑。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0014.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "b763de089f0c8d5a896a36ebfef96a19a92b0f01c9eb39924221c5b1363bba18",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0015",
+      "turn_index": 15,
+      "session_index": 15,
+      "unit_id": "S0015",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0015:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：拿出相机拍下地面痕迹和前方巷道环境"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0015:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你抬手取下颈后的相机，指尖蹭过磨旧的皮质背带，视线落向地面。散落的酒红色丝带碎片沾着薄灰，旁边叠着几枚新鲜的皮鞋脚印，一道深色拖拽痕迹浸在石板缝隙里，一直延伸进巷口的阴影中，远处旧水塔的锈色轮廓在昏暗中沉沉立着。\n你转动镜头上的调节环，指尖动作熟练，先对准地面的丝带碎片按下快门，接着依次对准脚印和拖拽痕迹。镜头扫过前方被黑暗吞噬的巷口，还有旧水塔泛着冷光的铁皮边缘时，你指尖顿了顿。\n取景框里的深色拖拽痕迹忽然和记忆里战场残骸上的血痕重叠，铁锈味混着若有似无的硝烟气钻进鼻腔。你指尖出现细微的颤抖，呼吸滞了半秒，耳后像是还能听见炮弹炸开的嗡嗡余响。\n你稳稳按下最后一次快门，把相机塞回颈后的背带里，指尖按了按相机边缘压下那阵翻涌的不适感。就在这时，你耳后捕捉到身后阴影处传来极轻的布料摩擦声，原本消失的窥伺感又黏了上来，像湿冷的蛇贴在后脊上。\n巷道里依旧只有风刮过旧水塔铁皮的哐当声，身后再没有其他动静。冷意顺着领口往下滑，你脊背微微绷紧，指尖已经搭上了口袋里鸢尾圆牌的边缘。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0015.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "9b72980f29b3093cc3d7159794a5b7364ab094871e9801608d17cd63ed8e5a0b",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0016",
+      "turn_index": 16,
+      "session_index": 16,
+      "unit_id": "S0016",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0016:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：掏出鸢尾花圆牌警示对方"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0016:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你没回头，指尖探进棉衣口袋，捏着那枚凉硬的鸢尾花圆牌抽了出来。指节稍一用力，叩在金属光滑的表面，脆响在死寂的巷道里撞出细弱的回声，你刻意将刻着锋利鸢尾纹路的那面朝向身后阴影的方向。\n极轻的抽气声从阴影里飘出来，紧跟着是布料蹭过砖墙的细碎响动，频率越来越快，很快就远得听不见了。方才黏在后脊上的湿冷窥伺感也跟着那声响一同退去，像被人猛地从背上揭走了浸了冰的湿布。\n巷道里重新静下来，只有风刮过旧水塔铁皮的哐当声来回撞着灰黑砖墙。你指尖摩挲过圆牌上鸢尾花的纹路，确认周围再没有其他动静，才把它塞回贴身的口袋里。\n你的视线落回前方地面，那几片酒红色丝带碎片在昏暗中泛着微弱的光，旁边的深色拖拽痕迹像一道没愈合的伤口，直直扎进巷口的阴影里。你脊背依旧绷着，脚步没有停顿，朝着废弃仓库的方向稳步走了过去。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0016.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "86cc042c1f6f862b76afb3f1ca0f66ca26c1711eb2a05ed39978b84d8451d8e8",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0017",
+      "turn_index": 17,
+      "session_index": 17,
+      "unit_id": "S0017",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0017:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：放慢脚步，仔细观察前方巷口动静再前进"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0017:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你脚步放得很慢，身体微微压低，视线一寸寸扫过巷口阴影处的每一处角落，耳后绷紧了留意周围的声响，指尖始终搭在口袋里鸢尾圆牌凉硬的边缘，呼吸放得稳而轻。\n地面的酒红色丝带碎片被风刮得轻轻蹭过石板，挪了半寸的位置。旁边的拖拽痕迹边缘沾着半干的暗色污渍，顺着痕迹往阴影里延伸，尽头隐约能看见废弃仓库半开的铁皮门轮廓，冷光在锈迹上滑过一道细亮的痕。\n巷道里只有风刮过旧水塔铁皮的哐当声，一下一下撞在灰黑砖墙上弹回来。废弃仓库方向没有半点人声，只有半开的铁皮门被风掀得发出细碎的吱呀响，像有人在门后刻意放轻了呼吸。\n你视线扫过巷口灰黑的墙面，白色鸢尾标记的箭头最后一次出现在砖缝旁，锋利的线条正指向废弃仓库的方向。标记右下角沾着一道半干的黑色鞋印，纹路和之前地面的皮鞋脚印完全重合。\n你确认巷口暂时没有异常动静，脊背依旧绷着，脚步放得很轻，稳步朝着废弃仓库的方向靠近，鞋底蹭过石板的声响几乎被风声盖了过去。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0017.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "1c902e059fdd9a0bc453b99505f56a18392854a4c1931ed4e55f6e967482f564",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0018",
+      "turn_index": 18,
+      "session_index": 18,
+      "unit_id": "S0018",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0018:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：拿出相机拍下墙面的鸢尾标记和鞋印"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0018:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你抬手取下颈后的相机，动作熟练地转动镜头调节环，对准墙面上锋利的白色鸢尾标记，还有旁边那枚半干的黑色皮鞋鞋印。取景框里的线条清晰起来，粉笔的粉末感和鞋印边缘沾的泥点分毫毕现。\n你指尖刚要按下快门，鞋印的纹路忽然和记忆里战场焦土上的军靴脚印短暂重叠，风里的铁锈味混着硝烟气钻进鼻腔。你指尖出现细微的颤抖，呼吸滞了半秒，耳后似乎还飘着炮弹炸开后的嗡嗡余响。\n你稳稳按下快门，咔哒的轻响在空旷的巷道里撞出细弱的回声。你把相机塞回颈后的皮质背带，指尖按了按冰凉的机身，压下喉间那阵翻涌的干涩感。\n你抬头看向废弃仓库半开的铁皮门，风忽然弱了一瞬，刮过旧水塔的哐当声也跟着顿了半拍。门后传来极轻的金属碰撞声响，像是什么人碰倒了靠在墙边的撬棍，又立刻伸手按住了。\n巷口的空气仿佛凝固了，冷意顺着领口往衣领里钻，你脊背始终绷着，视线牢牢锁在那道半开的铁皮缝隙上。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0018.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "d2d660f99fc2ba8cec9ac98e93fc3768ffe7db8c7c9425b9e6893934f538ebc6",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0019",
+      "turn_index": 19,
+      "session_index": 19,
+      "unit_id": "S0019",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0019:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：拿出相机对准铁皮门缝隙，先拍一张再行动"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0019:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你抬手取下颈后的相机，指尖蹭过冰凉的机身，转动对焦环对准废弃仓库半开的铁皮门缝隙，指腹稳住机身，指节因为用力泛着极淡的白。\n取景框里昏暗的缝隙中，隐约映出一角模糊的深色布料轮廓，和你记忆里焦土上耷拉着的军装衣角短暂重叠。你指尖出现细微的颤抖，呼吸滞了半秒，耳后嗡的一声闪过炮弹炸开后的余响，风里的铁锈味忽然重得呛人。\n你稳了稳手腕按下快门，咔哒的脆响在死寂的巷道里格外清晰。快门落下的瞬间，门后传来极轻的吸气声，紧跟着是布料蹭过铁皮的细碎响动，像有人下意识地往阴影里缩了缩。\n你没有立刻收回相机，视线依旧牢牢锁在那道狭长的缝隙上。门后的动静很快停了，巷道里只剩风刮过旧水塔铁皮的哐当声，一下一下撞在灰黑砖墙上，周围再没有其他异常声响。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0019.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "c7770458c632eab0be09aa3aaad4c5f785e58a5b9d96553c489ec5da6f2c4165",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0020",
+      "turn_index": 20,
+      "session_index": 20,
+      "unit_id": "S0020",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0020:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：保持戒备缓缓靠近铁皮门"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0020:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你身体维持低伏的戒备姿态，指尖搭在腰后藏着的折刀握柄上，脚步放得极轻，朝着半开的铁皮门挪过去。鞋底蹭过石板的声响细碎得几乎被风刮过旧水塔的哐当声彻底盖过去。\n距离铁皮门还有三步时，一股混杂着劣质烟草和铁锈的气味顺着门缝飘出来，直钻进鼻腔。那味道和记忆里战壕里的气味几乎一模一样，你指尖几不可察地颤了一下，呼吸滞了半秒，耳后转瞬闪过极淡的嗡鸣。\n你稳了稳呼吸继续往前，脚步刚落下，门后忽然传来刻意压抑的拖拽布料声，跟着是硬物蹭过地面的摩擦声响，比之前那道撬棍碰撞声轻得多，像是有人正慢慢把什么东西往阴影里挪，刻意要藏起自己的存在。\n你停在距离铁皮门一步远的位置，脊背绷得笔直，视线牢牢锁在那道狭长的缝隙上，没有立刻伸手推门。巷道里的风忽然停了，连旧水塔的哐当声都弱了下去，四周静得能听见自己放缓的呼吸声，空气像浸了冰的棉絮，沉甸甸压在肩头。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0020.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "a602b0abd95417a0c09c52db2998171416a2d648be282f573f78ab192a9fe861",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0021",
+      "turn_index": 21,
+      "session_index": 21,
+      "unit_id": "S0021",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0021:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：伸手推开半开的铁皮门"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0021:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你保持戒备姿态，伸手握住半开的铁皮门冰凉的锈迹边缘，稍一用力向内推开。指尖始终搭在腰后折刀的握柄上，全身肌肉绷得很紧。\n铁皮门边缘刮过地面的砂石，发出刺耳的吱呀声，空旷的巷道将声响反复弹撞，拖出悠长的回声。\n门后昏暗的仓库内部景象逐渐在你眼前铺开，混杂着劣质烟草、铁锈与尘土的气味猛地扑面而来，裹着阴冷的潮气钻进鼻腔。\n你的视线第一时间扫过仓库内所有可能藏人的角落：散落的空铁皮罐头歪在积灰的木箱旁，地面留着半干的暗色拖拽痕迹，墙角阴影里有一角深色布料飞快地晃了一下，瞬间没入更深的黑暗中。\n更深处传来仓促的鞋跟蹭过水泥地的声响，藏匿者已经退往仓库后方的阴影里，没有立刻现身。\n风里的铁锈味忽然重得呛人，和记忆里战壕里的气味完全重合。你指尖几不可察地颤抖了一下，呼吸滞了半秒，耳后转瞬闪过极淡的嗡鸣。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0021.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "35a43066c33d7974e9fdf233ebe21ec747153e812ea710042dd13ef69471f818",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0022",
+      "turn_index": 22,
+      "session_index": 22,
+      "unit_id": "S0022",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0022:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：握紧腰后折刀，缓步踏入仓库查看情况"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0022:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你握紧腰后折刀的握柄，维持着戒备姿态缓步踏入仓库，鞋底碾过地面的砂石，发出细碎的咯吱声响。\n仓库内光线昏暗，只有从铁皮门缝漏进的几缕冷光勉强照亮近处的地面，劣质烟草、铁锈与尘土混合的气味裹着阴冷的潮气扑面而来，直往喉咙里钻。你指尖几不可察地颤了一下，呼吸滞了半秒，耳后转瞬闪过极淡的嗡鸣，熟悉的战壕气味攥住了你的神经，你很快稳住气息，指节按在折刀冰凉的金属柄上。\n你的视线扫过脚边的地面：半干的暗色拖拽痕迹从门口一直延伸向仓库深处，散落的空铁皮罐头歪在积灰的木箱旁，其中一个罐身下压着半片酒红色的布料碎片，纹路和你口袋里的丝带一模一样。碎片旁留着几个新鲜的深棕色皮鞋脚印，鞋尖都朝着仓库深处的方向。\n阴影里忽然传来极轻的鞋底蹭过水泥地的声响，很细碎，只响了一下就没了声息，像有人刻意放轻了脚步往更暗的地方退。\n你停下脚步，站在仓库入口与深处阴影的中间位置，脊背依旧绷得笔直，视线牢牢锁着声响传来的黑暗角落，指尖始终没离开折刀的握柄。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0022.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "cc6d1a78d7b1247cd2bba6f0c0d5ce394d76406004121ee596e107b4347e18d1",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0023",
+      "turn_index": 23,
+      "session_index": 23,
+      "unit_id": "S0023",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0023:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：握紧折刀往阴影方向缓步逼近"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0023:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你保持低伏的戒备姿态，握紧折刀朝阴影方向缓步挪动，鞋底碾过砂石的细碎声响在空旷的仓库里格外清晰，一步一声撞在积满灰尘的铁皮墙面上。\n混杂着铁锈与劣质烟草的气味顺着冷空气往鼻腔里钻，和记忆里战壕的味道撞在一起，你指尖几不可察地颤了一下，呼吸滞了半秒，耳后转瞬闪过极淡的嗡鸣。你指节按紧折刀冰凉的金属握柄，很快稳住了呼吸，脚步没有停顿。\n随着你逐渐靠近，阴影里传来压抑的、极轻的呼吸声，再没有鞋底蹭过地面的动静，显然藏匿者已经退至仓库的墙角，无路可退。\n\"不要再往前。\"\n年轻女性的声音从阴影里传出来，刻意压得很低，带着不易察觉的警惕。\n你停下脚步，视线牢牢锁在声音传来的黑暗角落，指尖依旧搭在折刀握柄上。仓库里只剩下彼此一轻一重的呼吸声，空气沉得像浸了冰，一丝风都没有。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0023.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "03c79eff68407b2e5984aa4e29b7112c88114d4c5e9a5d8c5a73ca88956e61b9",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0024",
+      "turn_index": 24,
+      "session_index": 24,
+      "unit_id": "S0024",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0024:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：出声询问对方身份"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0024:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你脊背绷得笔直，指尖始终搭在折刀冰凉的握柄上，视线牢牢锁着黑暗里声音传来的角落。\n\"你是谁？\"\n你的语气平稳，却带着不容回避的力度。话音落下后，阴影里没有任何回应，只有彼此一轻一重的呼吸声在空旷的仓库里来回撞着，混着尘土的腥气沉在空气里。\n沉默延续了很久，久到你能听见自己脉搏在耳后跳动的轻响，指尖按在折刀上的力道又紧了几分。\n\"我是谁不重要。\"\n年轻女性的声音再次从阴影里飘出来，比之前更冷，也绷得更紧，带着毫不掩饰的敌意。\n\"你来这里干什么？\"\n黑暗里没有任何动静，对方依旧隐匿在阴影中，连呼吸都压得更低了些。你能清晰地感觉到对方的戒备没有丝毫放松，空气里的张力像拉满的弓弦，稍一触碰就会断开。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0024.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "c4473d513fae3869bf786f4e9e4667e2f21f83c2f6c45d5fc4f0aab1fcdd7dd5",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    },
+    {
+      "record_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0025",
+      "turn_index": 25,
+      "session_index": 25,
+      "unit_id": "S0025",
+      "unit_type": "interactive_novel_session",
+      "messages": [
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0025:A1",
+          "speaker": "speakerA",
+          "original_role": "user",
+          "position": 1,
+          "text": "选择：表明来意，说明自己是来找红发女人敏特的"
+        },
+        {
+          "source_id": "1be48847-3144-5e11-9b18-c2ce2323eb12:T0025:B1",
+          "speaker": "speakerB",
+          "original_role": "assistant",
+          "position": 2,
+          "text": "你脊背依旧绷得笔直，握折刀的指尖力道稍松了些，视线仍牢牢锁着黑暗里的角落。\n\"我来找敏特，那个红发女人。\"\n你的语气平稳，没有半分攻击性。话音落下的瞬间，阴影里刻意压低的呼吸声明显顿了一下，极轻地漏了一拍，像被风吹得晃了晃的烛火，旋即又压了回去。\n仓库里的空气依旧沉得发僵，对方的敌意没有丝毫消退，却多了层看不见的迟疑，像蒙在玻璃上的雾气，模糊了原本紧绷的对峙张力。\n沉默在空旷的仓库里拖得很长，只有灰尘落在铁皮屋顶的细碎声响，还有远处旧水塔被风刮出的哐当声，一下一下敲在耳侧。\n\"你找她干什么？\"\n她的声音依旧冷硬，依旧裹着毫不掩饰的戒备，只是尾音里藏着极难察觉的错愕，像石子投进冰面，裂开了一道极细的缝。阴影里依旧没有任何动静，她始终没从黑暗里走出来。"
+        }
+      ],
+      "metadata": {
+        "source_file": "1be48847-3144-5e11-9b18-c2ce2323eb12.turn-0025.json",
+        "source_origin": "raw_memory_responses",
+        "source_sha256": "fa7d6d48096de607f9375161d3d9b945a97fe0483327dee32863a2c2b80849cf",
+        "user_id": "story-sft-jump_problem_20260701_all9-1be48847",
+        "session_id": "story-sft-session-jump_problem_20260701_all9-1be48847"
+      }
+    }
+  ]
+}

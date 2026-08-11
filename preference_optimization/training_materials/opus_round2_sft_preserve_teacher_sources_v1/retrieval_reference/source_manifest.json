@@ -1,0 +1,25 @@
+{
+  "snapshot_created_on": "2026-08-08",
+  "effective_writer_retrieval": {
+    "algorithm": "dense parent-memory cosine similarity",
+    "threshold": 0.6,
+    "top_k_per_bucket": 5,
+    "history_window_sessions": 2,
+    "query": "newline-joined non-empty current-session message text"
+  },
+  "embedding_configuration": "runtime environment; exact historical model not stored in candidate archive",
+  "sources": {
+    "memory_system/semantic.py": {
+      "sha256": "b5b426d39af2e5ff65bc20b082da9a353bec135b5ec8cac775f60450d46314e6"
+    },
+    "memory_system/benchmark_runner.py": {
+      "sha256": "2d8a24531e7f628c0e93b06400a56cbede7cd3a2a18e1dc253e86abc088c0c11"
+    },
+    "memory_system/source_adapters.py": {
+      "sha256": "11e6112436462682791c03ba6f7e986d2504ee005824be8d0844904487aa17b2"
+    },
+    "scripts/build_opus_round2_sft_materials.py": {
+      "sha256": "9cb7aa9530c06ee631fa6509c26bc055e40c1ee45c218f5823b621dec1b2a164"
+    }
+  }
+}

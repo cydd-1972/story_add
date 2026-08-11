@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "facts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "bucket_type",
+          "subject_key",
+          "predicate_key",
+          "status",
+          "text",
+          "source_ids"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "bucket_type": {
+            "enum": [
+              "evidence",
+              "list",
+              "preference",
+              "profile",
+              "relationship",
+              "timeline"
+            ]
+          },
+          "subject_key": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^.]+$"
+          },
+          "predicate_key": {
+            "type": "string",
+            "pattern": "^[^.]+\\.[^.]+$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "status": {
+            "enum": [
+              "asserted",
+              "hypothetical",
+              "observed",
+              "planned",
+              "reported"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
