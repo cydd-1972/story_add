@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "round2_final_store_v1",
+  "type": "object",
+  "required": [
+    "memories",
+    "sources"
+  ],
+  "properties": {
+    "memories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "data"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "bucket_type",
+              "bucket_key",
+              "action",
+              "content"
+            ],
+            "properties": {
+              "bucket_type": {
+                "enum": [
+                  "profile",
+                  "timeline",
+                  "preference",
+                  "relationship",
+                  "evidence",
+                  "list"
+                ]
+              },
+              "bucket_key": {
+                "type": "string"
+              },
+              "action": {
+                "enum": [
+                  "ADD",
+                  "UPDATE"
+                ]
+              },
+              "content": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "text",
+                    "source_ids"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "anchor_time": {
+                      "type": "string"
+                    },
+                    "resolved_time": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "object"
+    }
+  }
+}

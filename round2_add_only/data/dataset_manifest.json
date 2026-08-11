@@ -1,0 +1,124 @@
+{
+  "format_version": "round2_add_only_bundle_v1",
+  "created_at": "2026-08-08",
+  "scope": {
+    "locomo_conversations": 2,
+    "halumem_conversations": 2,
+    "story_traces": 4
+  },
+  "sources": [
+    {
+      "dataset": "locomo",
+      "repo_source": "test_data/locomo_refined.json",
+      "sha256": "1aef6da702087d72515d1b9224f0956a2fbab415c11936253bf7d967d3cf8c17",
+      "source_conversation_count": 10
+    },
+    {
+      "dataset": "halumem",
+      "repo_source": "test_data/HaluMem-Medium.jsonl",
+      "sha256": "486fbc130a5c8781a2af27ffa508a1d7855245137aa449c193ac4d29c45634e7",
+      "source_conversation_count": 20
+    },
+    {
+      "dataset": "story",
+      "repo_source": "trace_qa_new/refined/story_refined.json",
+      "sha256": "ba3efb54ad03b29c53ae0d470743a36189ce5f783a15e0153df88435be6df905",
+      "source_conversation_count": 4
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "locomo_conv1",
+      "dataset": "locomo",
+      "source_index": 0,
+      "source_conversation_id": "conv-26",
+      "file": "data/conversations/locomo_conv1.json",
+      "unit_count": 19,
+      "message_count": 419,
+      "question_count": 138,
+      "sha256": "98dc544ec9139f11f3c7e306322e1f434c56101ca09e650e4df3456f995f0f1c"
+    },
+    {
+      "job_id": "locomo_conv2",
+      "dataset": "locomo",
+      "source_index": 1,
+      "source_conversation_id": "conv-30",
+      "file": "data/conversations/locomo_conv2.json",
+      "unit_count": 19,
+      "message_count": 369,
+      "question_count": 72,
+      "sha256": "2a47d2381fa0303870605870196e6d26439084cd7f073e954cc501ca5bb61527"
+    },
+    {
+      "job_id": "halumem_user0",
+      "dataset": "halumem",
+      "source_index": 0,
+      "source_conversation_id": "2f1f897e-d67f-dbc5-6a7b-b7634a9e294f",
+      "file": "data/conversations/halumem_user0.json",
+      "unit_count": 65,
+      "message_count": 2806,
+      "question_count": 164,
+      "sha256": "5090d4796670d7585051e4a0ca9cddc42acaf49430abe0adf91562b09edb3402"
+    },
+    {
+      "job_id": "halumem_user1",
+      "dataset": "halumem",
+      "source_index": 1,
+      "source_conversation_id": "8ece194a-885c-8e0c-359e-93a97220252c",
+      "file": "data/conversations/halumem_user1.json",
+      "unit_count": 77,
+      "message_count": 3242,
+      "question_count": 188,
+      "sha256": "d14aa9d9d9ade557d789d45241bdad625ac3bf0ca89e1309ba6367b13603d953"
+    },
+    {
+      "job_id": "story_trace1",
+      "dataset": "story",
+      "source_index": 0,
+      "source_conversation_id": "story_trace1",
+      "file": "data/conversations/story_trace1.json",
+      "unit_count": 75,
+      "message_count": 149,
+      "question_count": 21,
+      "sha256": "0cfdaf0672371782ac6dbc3e5016220b593053157217ec56216f540d1a3ee92c"
+    },
+    {
+      "job_id": "story_trace3",
+      "dataset": "story",
+      "source_index": 1,
+      "source_conversation_id": "story_trace3",
+      "file": "data/conversations/story_trace3.json",
+      "unit_count": 71,
+      "message_count": 141,
+      "question_count": 38,
+      "sha256": "df367fd863e4def79ac088d11f5c8eff3efac522f3090847b610273e167f980d"
+    },
+    {
+      "job_id": "story_trace5",
+      "dataset": "story",
+      "source_index": 2,
+      "source_conversation_id": "story_trace5",
+      "file": "data/conversations/story_trace5.json",
+      "unit_count": 44,
+      "message_count": 87,
+      "question_count": 33,
+      "sha256": "c5de81a186c3b3a4f9c7ba63877daa5c5d12d802d74c5f476f12b9add27132f5"
+    },
+    {
+      "job_id": "story_trace6",
+      "dataset": "story",
+      "source_index": 3,
+      "source_conversation_id": "story_trace6",
+      "file": "data/conversations/story_trace6.json",
+      "unit_count": 48,
+      "message_count": 95,
+      "question_count": 85,
+      "sha256": "0da709d2fd20b75eb073cfc07e0b49bddabbd49da3a30e93097e76ab86e24aba"
+    }
+  ],
+  "totals": {
+    "unit_count": 418,
+    "message_count": 7308,
+    "question_count": 739
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "round2_add_only_conversation_v1",
+  "type": "object",
+  "required": [
+    "format_version",
+    "job_id",
+    "dataset",
+    "conversation_id",
+    "speaker_a",
+    "speaker_b",
+    "prompt_variant",
+    "units",
+    "questions"
+  ],
+  "properties": {
+    "format_version": {
+      "const": "round2_add_only_conversation_v1"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "dataset": {
+      "enum": [
+        "locomo",
+        "halumem",
+        "story"
+      ]
+    },
+    "conversation_id": {
+      "type": "string"
+    },
+    "speaker_a": {
+      "type": "string"
+    },
+    "speaker_b": {
+      "type": "string"
+    },
+    "prompt_variant": {
+      "enum": [
+        "round2_general",
+        "round2_story"
+      ]
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "unit_id",
+          "unit_type",
+          "messages",
+          "metadata"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string"
+          },
+          "unit_type": {
+            "type": "string"
+          },
+          "messages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "source_id",
+                "speaker",
+                "text"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string"
+                },
+                "speaker": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "metadata": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "metadata": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array"
+    },
+    "writer_input_policy": {
+      "type": "object"
+    }
+  }
+}

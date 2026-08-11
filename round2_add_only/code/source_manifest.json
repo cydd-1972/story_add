@@ -1,0 +1,66 @@
+{
+  "format_version": "round2_add_only_code_snapshot_v1",
+  "snapshot_date": "2026-08-08",
+  "files": [
+    {
+      "bundle_file": "code/memory_system/__init__.py",
+      "repo_source": "memory_system/__init__.py",
+      "sha256": "c9f420499f538a2e8f3d988b5b4226c02da4f8183a9bb9a7526fcad656817a6b"
+    },
+    {
+      "bundle_file": "code/memory_system/adapter.py",
+      "repo_source": "memory_system/adapter.py",
+      "sha256": "4d74db22d2f94c5bfbff037453a643be0cf0efd46e13491ff5c3eb33d04aed4e"
+    },
+    {
+      "bundle_file": "code/memory_system/llm_client.py",
+      "repo_source": "memory_system/llm_client.py",
+      "sha256": "3fb1653a6a9eefbcb38485e5028f93fe4b3fd2e01bce9da3a23140b752b822b4"
+    },
+    {
+      "bundle_file": "code/memory_system/models.py",
+      "repo_source": "memory_system/models.py",
+      "sha256": "fd78c86df4c4c2832683523f2daf9ff0d7bd25decc2ccf9b1caf0f415ab441b0"
+    },
+    {
+      "bundle_file": "code/memory_system/prompts.py",
+      "repo_source": "memory_system/prompts.py",
+      "sha256": "2f301a69b23807e2449ca760fde511b4295ba144750fd43a8893b3edc3300736"
+    },
+    {
+      "bundle_file": "code/memory_system/semantic.py",
+      "repo_source": "memory_system/semantic.py",
+      "sha256": "b5b426d39af2e5ff65bc20b082da9a353bec135b5ec8cac775f60450d46314e6"
+    },
+    {
+      "bundle_file": "code/memory_system/source_adapters.py",
+      "repo_source": "memory_system/source_adapters.py",
+      "sha256": "11e6112436462682791c03ba6f7e986d2504ee005824be8d0844904487aa17b2"
+    },
+    {
+      "bundle_file": "code/memory_system/store.py",
+      "repo_source": "memory_system/store.py",
+      "sha256": "385cfd8bcbd12a4916bb0c849877527993767f3f99099413acc7d4dad9907257"
+    },
+    {
+      "bundle_file": "code/memory_system/time_utils.py",
+      "repo_source": "memory_system/time_utils.py",
+      "sha256": "99bf95af3254582697f6fb34686b8cdf0bf1580498975c75f98b83a553ade5a3"
+    },
+    {
+      "bundle_file": "code/memory_system/writers.py",
+      "repo_source": "memory_system/writers.py",
+      "sha256": "e96762fc7a70e32e80944ac83a4a6b2f49e69982e8fef787b824a12a0cffd245"
+    },
+    {
+      "bundle_file": "prompts/general/coordinated_bucket_prompt.txt",
+      "repo_source": "outputs/opus_writer_2x2/final_round2/_prompt_variants/refine_v2_coverage_chain/coordinated_bucket_prompt.txt",
+      "sha256": "8500f2dff4b66af751d9d365a6301c066cfb40e0615d2d18c046c185ae2ee4f9"
+    },
+    {
+      "bundle_file": "prompts/story/coordinated_bucket_prompt.txt",
+      "repo_source": "scripts/run_sft_novel_round2.py:interactive_novel_round2_prompt",
+      "sha256": "6bbd4eb479c546c12153c9dbfe07749c0c0247ec0bc1c9b483d51cdd97e276b7"
+    }
+  ]
+}
