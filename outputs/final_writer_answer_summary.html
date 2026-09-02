@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写入模型 × Answer 模型：四表汇总</title>
+  <style>
+    :root {
+      --paper:#f2eee4; --card:#fffdf8; --ink:#1e2b2b; --muted:#61706d; --line:#d9d3c5;
+      --teal:#08756b; --teal-pale:#dceee7; --orange:#bf5a37; --orange-pale:#f7e4da;
+      --blue:#2d6685; --blue-pale:#dfebf1; --gold:#a5761d; --shadow:0 20px 56px rgba(32,43,38,.09);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:radial-gradient(circle at 0 0,rgba(8,117,107,.15),transparent 36rem),radial-gradient(circle at 100% 15%,rgba(191,90,55,.11),transparent 35rem),repeating-linear-gradient(0deg,rgba(30,43,43,.025),rgba(30,43,43,.025) 1px,transparent 1px,transparent 18px),var(--paper); font:16px/1.65 "Avenir Next","Noto Sans SC","PingFang SC",sans-serif; }
+    main { width:min(1160px,calc(100% - 32px)); margin:0 auto; padding:40px 0 80px; }
+    h1,h2 { font-family:"Iowan Old Style","Songti SC",serif; line-height:1.05; letter-spacing:-.035em; }
+    h1 { max-width:850px; margin:12px 0 18px; font-size:clamp(46px,7vw,84px); }
+    h2 { margin:0; font-size:clamp(31px,4vw,48px); }
+    p { margin:0; }
+    .eyebrow { color:var(--teal); font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    .hero { position:relative; overflow:hidden; padding:clamp(30px,6vw,68px); border:1px solid var(--line); border-radius:28px; background:rgba(255,253,248,.74); box-shadow:var(--shadow); }
+    .hero:after { content:"2×2"; position:absolute; right:-14px; bottom:-78px; color:rgba(8,117,107,.07); font:clamp(130px,20vw,260px)/1 "Iowan Old Style",serif; pointer-events:none; }
+    .hero > * { position:relative; z-index:1; }
+    .lede { max-width:790px; color:#40504c; font-size:clamp(17px,2.1vw,21px); }
+    .chips,.nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+    .chip,.nav a { padding:7px 11px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.6); color:var(--ink); font-size:13px; text-decoration:none; }
+    .chip.good { border-color:#8fbeb2; background:var(--teal-pale); color:var(--teal); font-weight:800; }
+    .nav { margin:18px 0 0; } .nav a:hover { background:var(--teal-pale); color:var(--teal); }
+    .callouts { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin:26px 0 0; }
+    .callout { min-height:132px; padding:18px; border:1px solid var(--line); border-radius:16px; background:var(--card); }
+    .callout strong { display:block; margin-bottom:5px; font:700 26px/1.12 "Iowan Old Style","Songti SC",serif; }
+    .callout p { color:var(--muted); font-size:14px; } .callout.teal { background:var(--teal-pale); border-color:#9acabe; } .callout.orange { background:var(--orange-pale); border-color:#e4b8a7; }
+    .dataset { margin-top:28px; padding:clamp(22px,4vw,42px); border:1px solid var(--line); border-radius:24px; background:rgba(255,253,248,.83); box-shadow:var(--shadow); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:22px; }
+    .section-head>div { display:flex; align-items:baseline; gap:13px; } .section-head p { color:var(--muted); font-size:14px; text-align:right; }
+    .index { color:var(--teal); font:800 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:15px; }
+    table { width:100%; min-width:700px; border-collapse:collapse; background:var(--card); }
+    th,td { padding:14px 15px; border-bottom:1px solid var(--line); vertical-align:middle; text-align:left; }
+    th { background:#f0ece2; color:var(--muted); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+    th:not(:first-child),td:not(:first-child) { text-align:right; } tr:last-child td { border-bottom:0; }
+    td:first-child { min-width:240px; font-weight:750; }
+    .score strong { display:block; font-size:20px; line-height:1.1; } .score span,.na span { display:block; margin-top:3px; color:var(--muted); font-size:12px; font-weight:500; }
+    .score.best { background:linear-gradient(90deg,rgba(220,238,231,.85),rgba(220,238,231,.25)); color:var(--teal); }
+    .score.partial { background:repeating-linear-gradient(-45deg,rgba(191,90,55,.075),rgba(191,90,55,.075) 5px,transparent 5px,transparent 11px); }
+    .na { color:var(--muted); } tr.chosen td:first-child { color:var(--teal); } tr.baseline td { background:#f4f1e9; color:#596560; }
+    .row-dot { display:inline-block; width:9px; height:9px; margin-right:9px; border-radius:50%; background:var(--gold); } .row-dot.raw { background:#6f7d79; } .row-dot.six4o { background:var(--blue); } .row-dot.sixopus { background:var(--orange); } .row-dot.r24o { background:#378c85; } .row-dot.r2opus { background:var(--teal); box-shadow:0 0 0 4px rgba(8,117,107,.12); } .row-dot.r3 { background:#b34f37; } .row-dot.qwen27 { background:#cf8b2c; } .row-dot.qwen9 { background:#607b3f; }
+    .verdict { margin-top:20px; padding:22px; border:1px solid #9acabe; border-radius:18px; background:linear-gradient(125deg,var(--teal-pale),rgba(255,253,248,.9)); }
+    .verdict strong { display:block; margin-bottom:7px; color:var(--teal); font:750 25px/1.2 "Iowan Old Style","Songti SC",serif; }
+    .compare-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:16px; }
+    .compare-card { padding:18px; border:1px solid var(--line); border-radius:15px; background:var(--card); }
+    .compare-card strong { display:block; margin-bottom:6px; color:var(--ink); font-size:16px; }
+    .compare-card p { color:var(--muted); font-size:14px; }
+    .metric-band { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px; }
+    .metric-band div { padding:14px; border-radius:13px; background:#f0ece2; }
+    .metric-band strong { display:block; color:var(--teal); font-size:22px; }
+    .metric-band span { color:var(--muted); font-size:12px; }
+    .notes { margin-top:28px; padding:clamp(24px,4vw,42px); border-radius:24px; background:#1d302d; color:#ecf4ef; } .notes h2 { font-size:clamp(30px,4vw,46px); }
+    .notes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px; } .note { padding:16px; border:1px solid rgba(236,244,239,.18); border-radius:14px; background:rgba(255,255,255,.055); } .note strong { color:#9fdbc8; display:block; margin-bottom:5px; font-size:15px; } .note p { color:#c7d3ce; font-size:14px; }
+    .method { margin-top:18px; color:var(--muted); font-size:13px; } .method b { color:var(--orange); } footer { margin-top:26px; color:var(--muted); font-size:12px; text-align:center; }
+    @media(max-width:760px) { main{width:min(100% - 22px,1160px);padding-top:16px} .hero,.dataset,.notes{border-radius:18px} .callouts,.notes-grid,.compare-grid,.metric-band{grid-template-columns:1fr} .section-head{display:block} .section-head p{text-align:left;margin-top:7px} h1{font-size:48px} }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">Dense retrieval · memory_only · 8-job benchmark</div>
+      <h1>写入模型 × Answer 模型<br>四表结果汇总</h1>
+      <p class="lede">把“谁写记忆”和“谁读记忆回答”拆开看。历史主表使用共同的 689 题；Qwen3.5-27B 与 Compact Canonical Round 3 均已对齐到这 689 题。Round 3 另报含 50 道 consistency 题的 739 题完整结果；Qwen3.5-9B 仅展示已经完成的部分。</p>
+      <div class="chips"><span class="chip good">Round 2 / Opus Writer / Opus Answer：83.60%</span><span class="chip">Round 2 / Qwen3.5-27B / 4o Answer：72.42%</span><span class="chip">Round 3 Compact / GPT-4o：74.02%（同题 689）</span><span class="chip">Metric：LLM accuracy</span><span class="chip">Evaluator：Qwen/Qwen3-14B</span></div>
+      <nav class="nav"><a href="#writer-scaling">Writer 尺寸对比</a><a href="#locomo">LoCoMo</a><a href="#halumem">HaluMem</a><a href="#novel">互动小说</a><a href="#overall">全部平均</a><a href="#compact-round3">新实验归档</a></nav>
+      <div class="callouts">
+        <article class="callout teal"><strong>+9.00 pt</strong><p>同为 Round 2 / Opus 写入，将 Answer 从 4o 升为 Opus 的总增益。</p></article>
+        <article class="callout"><strong>LoCoMo: 80.00%</strong><p>Opus 写入 + Opus Answer 明显领先 4o 写入的 61.43%。</p></article>
+        <article class="callout orange"><strong>HaluMem: 90.06%</strong><p>这里反而是 4o 写入 + Opus Answer 最佳，不能一刀切。</p></article>
+      </div>
+    </header>
+    <section class="dataset" id="locomo">
+      <div class="section-head"><div><span class="index">01</span><h2>LoCoMo</h2></div><p>两个长对话 · 210 题</p></div>
+      <div class="table-wrap"><table><thead><tr><th>写入形式 / 写入模型</th><th>4o Answer</th><th>Opus Answer</th></tr></thead><tbody><tr class=" baseline"><td><span class="row-dot raw"></span>无写入：raw session</td><td class="score"><strong>60.50%</strong><span>历史汇总 · 2/2</span></td><td class="score"><strong>83.81%</strong><span>176/210 · 覆盖 2/2</span></td></tr><tr><td><span class="row-dot six4o"></span>原六桶 / 4o 写入</td><td class="score"><strong>44.76%</strong><span>94/210 · 覆盖 2/2</span></td><td class="score"><strong>52.38%</strong><span>110/210 · 覆盖 2/2</span></td></tr><tr><td><span class="row-dot sixopus"></span>原六桶 / Opus 写入</td><td class="score"><strong>60.48%</strong><span>127/210 · 覆盖 2/2</span></td><td class="score"><strong>69.05%</strong><span>145/210 · 覆盖 2/2</span></td></tr><tr><td><span class="row-dot r24o"></span>Round 2 / 4o-mini 写入</td><td class="score"><strong>56.67%</strong><span>119/210 · 覆盖 2/2</span></td><td class="score"><strong>61.43%</strong><span>129/210 · 覆盖 2/2</span></td></tr><tr class="chosen"><td><span class="row-dot r2opus"></span>Round 2 / Opus 写入</td><td class="score"><strong>71.90%</strong><span>151/210 · 覆盖 2/2</span></td><td class="score best"><strong>80.00%</strong><span>168/210 · 覆盖 2/2</span></td></tr><tr><td><span class="row-dot qwen27"></span>Round 2 / Qwen3.5-27B 写入</td><td class="score"><strong>66.67%</strong><span>140/210 · 0/38 session 失败</span></td><td class="na">—<span>未运行</span></td></tr><tr><td><span class="row-dot qwen9"></span>Round 2 / Qwen3.5-9B 写入</td><td class="score partial"><strong>44.76%</strong><span>94/210 · 12/38 session 失败</span></td><td class="na">—<span>未运行</span></td></tr></tbody></table></div>
+    </section><section class="dataset" id="halumem">
+      <div class="section-head"><div><span class="index">02</span><h2>HaluMem</h2></div><p>两个用户轨迹 · 352 题</p></div>
+      <div class="table-wrap"><table><thead><tr><th>写入形式 / 写入模型</th><th>4o Answer</th><th>Opus Answer</th></tr></thead><tbody><tr class=" baseline"><td><span class="row-dot raw"></span>无写入：raw session</td><td class="score"><strong>55.40%</strong><span>历史汇总 · 2/2</span></td><td class="score"><strong>80.97%</strong><span>285/352 · 覆盖 2/2</span></td></tr><tr><td><span class="row-dot six4o"></span>原六桶 / 4o 写入</td><td class="score"><strong>84.09%</strong><span>296/352 · 覆盖 2/2</span></td><td class="score"><strong>87.22%</strong><span>307/352 · 覆盖 2/2</span></td></tr><tr><td><span class="row-dot sixopus"></span>原六桶 / Opus 写入</td><td class="score"><strong>84.38%</strong><span>297/352 · 覆盖 2/2</span></td><td class="score partial"><strong>85.98%</strong><span>141/164 · 覆盖 1/2</span></td></tr><tr><td><span class="row-dot r24o"></span>Round 2 / 4o-mini 写入</td><td class="score"><strong>84.38%</strong><span>297/352 · 覆盖 2/2</span></td><td class="score"><strong>90.06%</strong><span>317/352 · 覆盖 2/2</span></td></tr><tr class="chosen"><td><span class="row-dot r2opus"></span>Round 2 / Opus 写入</td><td class="score"><strong>80.97%</strong><span>285/352 · 覆盖 2/2</span></td><td class="score best"><strong>86.65%</strong><span>305/352 · 覆盖 2/2</span></td></tr><tr><td><span class="row-dot qwen27"></span>Round 2 / Qwen3.5-27B 写入</td><td class="score"><strong>81.25%</strong><span>286/352 · 2/142 session 失败</span></td><td class="na">—<span>未运行</span></td></tr><tr><td><span class="row-dot qwen9"></span>Round 2 / Qwen3.5-9B 写入</td><td class="score partial"><strong>进行中</strong><span>user0 写入完成并进入 QA · user1 68/77</span></td><td class="na">—<span>未运行</span></td></tr></tbody></table></div>
+    </section><section class="dataset" id="novel">
+      <div class="section-head"><div><span class="index">03</span><h2>互动小说</h2></div><p>四条 trace · 127 题</p></div>
+      <div class="table-wrap"><table><thead><tr><th>写入形式 / 写入模型</th><th>4o Answer</th><th>Opus Answer</th></tr></thead><tbody><tr class=" baseline"><td><span class="row-dot raw"></span>无写入：raw session</td><td class="score"><strong>65.35%</strong><span>83/127 · 4/4</span></td><td class="score"><strong>87.40%</strong><span>111/127 · 覆盖 4/4</span></td></tr><tr><td><span class="row-dot six4o"></span>原六桶 / 4o 写入</td><td class="score"><strong>51.97%</strong><span>66/127 · 覆盖 4/4</span></td><td class="score"><strong>75.59%</strong><span>96/127 · 覆盖 4/4</span></td></tr><tr><td><span class="row-dot sixopus"></span>原六桶 / Opus 写入</td><td class="score partial"><strong>66.10%</strong><span>39/59 · 覆盖 2/4</span></td><td class="score partial"><strong>83.05%</strong><span>49/59 · 覆盖 2/4</span></td></tr><tr><td><span class="row-dot r24o"></span>Round 2 / 4o-mini 写入</td><td class="score"><strong>56.69%</strong><span>72/127 · 覆盖 4/4</span></td><td class="score"><strong>79.53%</strong><span>101/127 · 覆盖 4/4</span></td></tr><tr class="chosen"><td><span class="row-dot r2opus"></span>Round 2 / Opus 写入</td><td class="score"><strong>61.42%</strong><span>78/127 · 覆盖 4/4</span></td><td class="score best"><strong>81.10%</strong><span>103/127 · 覆盖 4/4</span></td></tr><tr><td><span class="row-dot qwen27"></span>Round 2 / Qwen3.5-27B 写入</td><td class="score"><strong>57.48%</strong><span>73/127 · 同题口径</span></td><td class="na">—<span>未运行</span></td></tr><tr><td><span class="row-dot qwen9"></span>Round 2 / Qwen3.5-9B 写入</td><td class="na">—<span>未运行小说</span></td><td class="na">—<span>未运行</span></td></tr></tbody></table></div>
+      <p class="method"><b>Qwen27B 扩展口径：</b>加入 trace6 的 50 道 consistency 题后，小说为 95/177（53.67%）；其中新增 50 题为 19/50（38.00%）。上表只取原 127 题，保证和历史行逐题一致。</p>
+    </section><section class="dataset" id="overall">
+      <div class="section-head"><div><span class="index">04</span><h2>全部加权平均</h2></div><p>八个 job · 689 题</p></div>
+      <div class="table-wrap"><table><thead><tr><th>写入形式 / 写入模型</th><th>4o Answer</th><th>Opus Answer</th></tr></thead><tbody><tr class=" baseline"><td><span class="row-dot raw"></span>无写入：raw session</td><td class="score"><strong>58.79%</strong><span>截图数值加权 · 8/8</span></td><td class="score"><strong>83.02%</strong><span>572/689 · 覆盖 8/8</span></td></tr><tr><td><span class="row-dot six4o"></span>原六桶 / 4o 写入</td><td class="score"><strong>66.18%</strong><span>456/689 · 覆盖 8/8</span></td><td class="score"><strong>74.46%</strong><span>513/689 · 覆盖 8/8</span></td></tr><tr><td><span class="row-dot sixopus"></span>原六桶 / Opus 写入</td><td class="score partial"><strong>74.56%</strong><span>463/621 · 覆盖 6/8</span></td><td class="score partial"><strong>77.37%</strong><span>335/433 · 覆盖 5/8</span></td></tr><tr><td><span class="row-dot r24o"></span>Round 2 / 4o-mini 写入</td><td class="score"><strong>70.83%</strong><span>488/689 · 覆盖 8/8</span></td><td class="score"><strong>79.39%</strong><span>547/689 · 覆盖 8/8</span></td></tr><tr class="chosen"><td><span class="row-dot r2opus"></span>Round 2 / Opus 写入</td><td class="score"><strong>74.60%</strong><span>514/689 · 覆盖 8/8</span></td><td class="score best"><strong>83.60%</strong><span>576/689 · 覆盖 8/8</span></td></tr><tr><td><span class="row-dot qwen27"></span>Round 2 / Qwen3.5-27B 写入</td><td class="score"><strong>72.42%</strong><span>499/689 · 同题口径</span></td><td class="na">—<span>未运行</span></td></tr><tr><td><span class="row-dot qwen9"></span>Round 2 / Qwen3.5-9B 写入</td><td class="score partial"><strong>44.76%</strong><span>94/210 · 仅 LoCoMo</span></td><td class="na">—<span>未运行</span></td></tr></tbody></table></div>
+      <p class="method"><b>Qwen27B 扩展口径：</b>完整 739 题为 517/739（69.96%）。下降来自新增 consistency 50 题只有 38.00%，不是原 689 题分数重算错误。</p>
+    </section>
+    <section class="dataset" id="writer-scaling">
+      <div class="section-head"><div><span class="index">05</span><h2>Writer 方案能力与尺寸</h2></div><p>固定 dense · memory_only · 共同 689 题；Round 3 的 Answer 协议不同</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Round 2 Writer</th><th>LoCoMo · 210</th><th>HaluMem · 352</th><th>小说 · 127</th><th>总体 · 689</th></tr></thead><tbody><tr><td><span class="row-dot r24o"></span>GPT-4o-mini</td><td class="score"><strong>56.67%</strong><span>119/210</span></td><td class="score best"><strong>84.38%</strong><span>297/352</span></td><td class="score"><strong>56.69%</strong><span>72/127</span></td><td class="score"><strong>70.83%</strong><span>488/689</span></td></tr><tr class="chosen"><td><span class="row-dot r2opus"></span>Claude Opus</td><td class="score best"><strong>71.90%</strong><span>151/210</span></td><td class="score"><strong>80.97%</strong><span>285/352</span></td><td class="score best"><strong>61.42%</strong><span>78/127</span></td><td class="score best"><strong>74.60%</strong><span>514/689</span></td></tr><tr><td><span class="row-dot qwen27"></span>Qwen3.5-27B</td><td class="score"><strong>66.67%</strong><span>140/210</span></td><td class="score"><strong>81.25%</strong><span>286/352</span></td><td class="score"><strong>57.48%</strong><span>73/127</span></td><td class="score"><strong>72.42%</strong><span>499/689</span></td></tr><tr><td><span class="row-dot qwen9"></span>Qwen3.5-9B</td><td class="score partial"><strong>44.76%</strong><span>94/210 · 已完成</span></td><td class="score partial"><strong>进行中</strong><span>暂不计分</span></td><td class="na">—<span>未运行</span></td><td class="na">—<span>coverage 不足</span></td></tr></tbody></table></div>
+      <div class="verdict"><strong>不是“这套题最多只能到 75%”</strong><p>三个完整 Writer 的单模型总分确实挤在 70.83%–74.60%，但把 689 道同题逐题配对后，只要三条写入轨迹中任意一条能答对，oracle 可达 592/689（85.92%）。因此约 75% 是当前“单 Writer + Round 2 + dense + 4o Answer”的经验带，不是数据集硬上限。</p></div>
+      <div class="metric-band"><div><strong>58.20%</strong><span>401/689 · 三个 Writer 都答对</span></div><div><strong>14.08%</strong><span>97/689 · 三个 Writer 都答错</span></div><div><strong>85.92%</strong><span>592/689 · 任一 Writer 答对的 oracle</span></div></div>
+      <div class="compare-grid">
+        <article class="compare-card"><strong>为什么总分会靠得很近？</strong><p>因为数据集贡献互相抵消。Opus 相比 4o-mini 在 LoCoMo 多答对 32 题，却在 HaluMem 少 12 题、小说只多 6 题，最后净增只有 26/689（3.77 点）。Qwen27B 位于两者之间，总体自然显得接近。</p></article>
+        <article class="compare-card"><strong>拆开后差异其实不小</strong><p>LoCoMo 的三模型跨度达到 15.24 点：56.67% → 66.67% → 71.90%。HaluMem 反而是 4o-mini 最好，三者跨度仅 3.41 点；这个占全题 51.1% 的大分组把总体差距压平了。</p></article>
+        <article class="compare-card"><strong>同分不等于答对同一批题</strong><p>三者共有 401 题同时答对，但还有 191 题只被其中一部分 Writer 答对；其中 4o-mini、Opus、Qwen27B 各自独占答对 34、30、20 题。更好的方向是学会保留互补证据，不只是换更大模型。</p></article>
+        <article class="compare-card"><strong>9B 已经显示出容量阈值</strong><p>9B 在 LoCoMo 只有 44.76%，且 12/38 个 session 因截断或坏 JSON 未写入，并没有与另外三者“差不多”。它说明较强 Writer 在分数上可能被下游压缩，但小到无法稳定执行 Round 2 时，差距会先体现在写入成功率。</p></article>
+        <article class="compare-card"><strong>真正的上限是系统组合，不是题集</strong><p>换成 Opus Answer 后，Round 2 最佳总体达到 83.60%；分数据集可到 LoCoMo 80.00%、HaluMem 90.06%、小说 81.10%。这直接否定了 75% 的题集上限，更像是 4o Answer、dense top-k、记忆损失和 evaluator 共同形成的瓶颈。</p></article>
+        <article class="compare-card"><strong>“参数量差很多”要谨慎表述</strong><p>Qwen3.5-27B 的规模是公开命名的一部分，但 GPT-4o-mini 与 Claude Opus 的确切参数量并未公开，不能做严格参数缩放结论。当前只支持“能力档位不同但在此任务总体分接近”，不能据此画参数量—准确率曲线。</p></article>
+      </div>
+      <p class="method"><b>统计与公平性提醒：</b>689 道题并非 689 个完全独立样本，而是聚在 8 个 conversation/trace 中；总体差 1–4 点可能受轨迹分布影响。Round 2 各 Writer 使用 GPT-4o-mini Answer；Round 3 使用 GPT-4o Answer，而且小说保留了 MCQ 选项，因此 Round 3 行用于结果归档和横向观察，不能把差值全部归因于 Writer。Qwen 实验统一使用 <code>enable_thinking=false</code>、Add <code>max_tokens=4096</code>，未开启 JSON mode 或额外 repetition penalty。</p>
+    </section>
+    <section class="dataset" id="compact-round3">
+      <div class="section-head"><div><span class="index">06</span><h2>Compact Canonical Round 3</h2></div><p>独立口径 · GPT-4o 写入 + GPT-4o 回答</p></div>
+      <p class="method">这条路径把 <code>bucket_key</code> 限定为母节点 owner，将属性留在 <code>fact_key</code>，并限制每 session 最多 12 条事实。它使用 GPT-4o Answer、保留小说 MCQ 选项、dense <code>memory_only</code> top-k 30，完整覆盖 8 个 job、739 题。上方大表取 trace6 中与历史完全一致的前 35 题，剔除新增 50 道 consistency 题后得到共同 689 题口径；本节保留完整 739 题结果。</p>
+      <div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>数据集</th><th>题数</th><th>LLM accuracy</th><th>Avg F1</th><th>Avg BLEU</th></tr></thead><tbody><tr><td>LoCoMo</td><td>210</td><td class="score"><strong>56.19%</strong></td><td>0.4042</td><td>0.0493</td></tr><tr><td>HaluMem</td><td>352</td><td class="score"><strong>77.56%</strong></td><td>0.3246</td><td>0.0637</td></tr><tr><td>互动小说</td><td>177</td><td class="score"><strong>77.40%</strong></td><td>0.0828</td><td>0.0226</td></tr><tr class="chosen"><td>全部加权</td><td>739</td><td class="score best"><strong>71.45%</strong></td><td>0.2893</td><td>0.0498</td></tr></tbody></table></div>
+      <div class="chips"><a class="chip good" href="final_writer_answer/compact_canonical_round3_analysis.md">结果分析</a><a class="chip" href="final_writer_answer/compact_canonical_round3_summary.json">结构化 summary</a><a class="chip" href="final_writer_answer/compact_canonical_round3_prompt.txt">Writer prompt</a><a class="chip" href="final_writer_answer/compact_canonical_round3_output/summary.json">完整实验 output</a></div>
+    </section>
+    <section class="notes">
+      <div class="eyebrow" style="color:#9fdbc8">How to interpret</div><h2>结论不是“越大越好”，而是要看数据分布</h2>
+      <div class="notes-grid">
+        <article class="note"><strong>1. Raw：Opus Answer 明显更高</strong><p>Raw session 下，Opus 相比 4o：LoCoMo 83.81% vs 60.50%，HaluMem 80.97% vs 55.40%，小说 87.40% vs 65.35%。合计 83.02% vs 58.79%，高 24.23 点。</p></article>
+        <article class="note"><strong>2. 好 Answer 不会抹平写入差异</strong><p>只看完整的 Round 2：Opus Answer 下，Opus 写入 83.60% vs 4o 写入 79.39%，差 4.21 点；4o Answer 下为 74.60% vs 70.83%，差 3.77 点。差异相近，且 LoCoMo 最大、HaluMem 反向。</p></article>
+        <article class="note"><strong>3. 只按分数选：Opus Answer 最稳</strong><p>完整 memory cell 的总分冠军是 Round 2 / Opus 写入 / Opus Answer（83.60%）。但 HaluMem 冠军是 Round 2 / 4o 写入 / Opus Answer（90.06%）：Answer 选 Opus，writer 要按数据分布选。</p></article>
+      </div>
+      <p class="method"><b>口径提醒：</b>Raw + 4o Answer 的 LoCoMo/HaluMem 值来自用户提供的历史截图，只能按两个 job 的合并分数展示；小说 raw 值由四条 trace 的截图分数加权而来。原六桶 / Opus 写入只完成部分 job，表内斜纹单元标出 coverage，不能与全覆盖行直接排名。Round 2 / Opus 写入 + Opus Answer 从同一个 completed final-store snapshot 重新进行 dense Search，再回答；不是复用 4o Answer 的字节级 evidence cache。Raw 是原文检索基线，不是写入方案。</p>
+    </section>
+    <footer>Sources: final_writer_answer_aggregation.json + qwen35_27b_writer_round2_4096 + qwen35_9b_writer_round2_4096_2x2 + gpt4o_compact_canonical_round3_full · updated 2026-08-06</footer>
+  </main>
+  <script>
+    // Keep Round 3 in the main comparison tables while visibly marking its different Answer protocol.
+    const round3Rows = {
+      locomo: ["56.19%", "118/210 · GPT-4o Answer"],
+      halumem: ["77.56%", "273/352 · GPT-4o Answer"],
+      novel: ["93.70%", "119/127 · GPT-4o Answer + MCQ"],
+      overall: ["74.02%", "510/689 · GPT-4o Answer"]
+    };
+    for (const [sectionId, [score, detail]] of Object.entries(round3Rows)) {
+      const body = document.querySelector(`#${sectionId} tbody`);
+      const qwenRow = [...body.rows].find(row => row.textContent.includes("Qwen3.5-27B"));
+      const row = document.createElement("tr");
+      row.innerHTML = `<td><span class="row-dot r3"></span>Round 3 Compact / GPT-4o 写入</td><td class="score partial"><strong>${score}</strong><span>${detail}</span></td><td class="na">—<span>未运行</span></td>`;
+      body.insertBefore(row, qwenRow);
+    }
+
+    const scalingBody = document.querySelector("#writer-scaling tbody");
+    const scalingQwen = [...scalingBody.rows].find(row => row.textContent.includes("Qwen3.5-27B"));
+    const scalingRow = document.createElement("tr");
+    scalingRow.innerHTML = `<td><span class="row-dot r3"></span>Round 3 Compact / GPT-4o</td><td class="score partial"><strong>56.19%</strong><span>118/210</span></td><td class="score partial"><strong>77.56%</strong><span>273/352</span></td><td class="score partial"><strong>93.70%</strong><span>119/127 · MCQ</span></td><td class="score partial"><strong>74.02%</strong><span>510/689 · 协议不同</span></td>`;
+    scalingBody.insertBefore(scalingRow, scalingQwen);
+    document.querySelector("#writer-scaling thead th").textContent = "Writer / 写入方案";
+  </script>
+</body>
+</html>

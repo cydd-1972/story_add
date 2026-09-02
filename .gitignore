@@ -1,6 +1,7 @@
 # Secrets & local env
 .env
 .env.local
+.env.example
 *.pem
 *.key
 credentials.json
@@ -31,6 +32,14 @@ documents/
 outputs/
 *.log
 
+# Locally generated rollout / SFT data (code and schemas stay versioned)
+opus_round2_sft_minimal_example/
+preference_optimization/datasets/
+preference_optimization/postprocessed/
+preference_optimization/training_materials/opus_round2_sft_field_ablation_v1/
+preference_optimization/training_materials/*.zip
+trace_qa_new/export_darkstreet/
+
 # Local novel dumps / snapshots (not needed to run benchmarks)
 小说数据0606/
 add_snapshot*.json
@@ -39,6 +48,7 @@ memory_store.json
 # Optional local caches
 .cache/
 .tmp/
+tmp/
 tmp_*.py
 
 # Local Codex repository memory

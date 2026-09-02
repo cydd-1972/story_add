@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "preference_label.schema.json",
+  "title": "Memory-writer preference label",
+  "type": "object",
+  "required": ["record_id", "status", "chosen", "rejected", "dimensions", "annotator"],
+  "properties": {
+    "record_id": {"type": "string"},
+    "status": {"enum": ["labeled", "tie", "both_bad", "skip"]},
+    "chosen": {"type": ["string", "null"]},
+    "rejected": {"type": ["string", "null"]},
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "coverage": {"type": "number"},
+        "factuality": {"type": "number"},
+        "epistemic_state": {"type": "number"},
+        "state_tracking": {"type": "number"},
+        "canonicalization": {"type": "number"},
+        "redundancy": {"type": "number"},
+        "downstream_utility": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "annotator": {"type": "string"},
+    "notes": {"type": ["string", "null"]},
+    "created_at": {"type": ["string", "null"], "format": "date-time"}
+  },
+  "additionalProperties": false
+}

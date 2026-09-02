@@ -1,0 +1,6 @@
+# The runner itself uses Python >= 3.10 plus the repository's embedding client.
+# For local writer inference install requirements-vllm.txt in a CUDA environment.
+vllm
+transformers>=4.51
+accelerate>=1.2
+safetensors>=0.5

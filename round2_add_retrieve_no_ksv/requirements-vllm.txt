@@ -1,0 +1,6 @@
+# Install a CUDA-compatible PyTorch first, matching the host CUDA driver.
+# Then install a vLLM release compatible with that PyTorch/Python combination.
+vllm
+transformers>=4.51
+accelerate>=1.2
+safetensors>=0.5

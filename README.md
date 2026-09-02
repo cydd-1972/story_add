@@ -10,6 +10,16 @@
 
 ## 目录结构
 
+交接入口：先读 [`AGENTS.md`](AGENTS.md) 和 [`docs/给接手人的说明.md`](docs/给接手人的说明.md)，目录边界见 [`docs/PROJECT_LAYOUT.md`](docs/PROJECT_LAYOUT.md)。
+
+如果只是要开始处理当前主线，按这个顺序即可：
+
+1. 实验启动只看 [`docs/三条实验启动命令.md`](docs/三条实验启动命令.md)：Add-only、全程测评、已有 Add 后直接测评。
+2. `python3 scripts/verify_handoff.py`
+3. 看 `outputs/final_writer_answer_summary.html`
+4. 训练从 `preference_optimization/training_materials/opus_round2_sft_preserve_teacher_sources_v1/no_ksv/` 开始
+5. 需要真实 API 时，先跑一个 LoCoMo 单 session smoke，不要先跑全量
+
 | 路径 | 作用 |
 |------|------|
 | `memory_system/` | 核心库：适配器、写入、检索、评测 runner |
@@ -18,10 +28,13 @@
 | `prompts/` | 四桶写入 prompt；`prompts/story/` 为小说专用 |
 | `test_data/` | 评测数据（LoCoMo、HaluMem、story_qa） |
 | `web/locomo_viewer/` | LoCoMo 结果简易可视化 |
-| `documents/` | 本地设计笔记（已 gitignore，不上传） |
-| `.env.example` | 环境变量模板（**复制为 `.env` 后填入自己的 Key**） |
+| `AGENTS.md` | 给下一个 agent / 工作人的接手规则和禁区 |
+| `.env` | 本地 API 配置；不进入 Git，变量名见本 README 和进展报告 |
 | `outputs/` | 本地实验结果（已 gitignore，不上传） |
 | `preference_optimization/` | Round2 writer candidate、后处理与 SFT 训练材料 |
+| `docs/` | 交接说明、实验口径和项目结构 |
+
+根目录的 `前序测评结果.md`、`写入消融方案.md`、`写入消融日报.md` 是历史记录，方便追溯但不是当前结论。当前结论以 `docs/给接手人的说明.md` 和 `outputs/experiment_matrix_registry.md` 为准。
 
 ### `memory_system/` 模块
 
@@ -57,13 +70,13 @@
 
 需要 **Python 3.10+**（当前实现主要依赖标准库，无额外 pip 包）。
 
-```powershell
+```bash
 cd story_add
-copy .env.example .env
+touch .env
 # 编辑 .env，填入 ADD / Search-Answer / Evaluator / Embedding 的 API Key
 ```
 
-`.env` 关键变量说明见 `.env.example`。常用开关：
+`.env` 的完整配置分组见 [`docs/进展报告_2026-09-02.md`](docs/进展报告_2026-09-02.md#35-环境变量配置)。常用开关：
 
 | 变量 | 含义 |
 |------|------|
@@ -87,43 +100,43 @@ copy .env.example .env
 
 ### 1) 通用 benchmark（CLI）
 
-```powershell
-python memory_cli.py benchmark `
-  --data-root test_data `
-  --output-dir outputs/benchmark `
-  --prompt-dir prompts `
-  --max-conversations 1 `
-  --max-units 2 `
-  --max-questions 5 `
+```bash
+python3 memory_cli.py benchmark \
+  --data-root test_data \
+  --output-dir outputs/benchmark \
+  --prompt-dir prompts \
+  --max-conversations 1 \
+  --max-units 2 \
+  --max-questions 5 \
   --datasets locomo_refined.json
 ```
 
 ### 2) LoCoMo 单会话
 
-```powershell
-python scripts/run_single_conversation.py `
-  --conversation-index 0 `
-  --add-model claude-opus-4-7 `
+```bash
+python3 scripts/run_single_conversation.py \
+  --conversation-index 0 \
+  --add-model claude-opus-4-7 \
   --output-dir outputs/locomo_run
 ```
 
 ### 3) HaluMem（前两个 user 示例）
 
-```powershell
-python scripts/run_halumem.py `
-  --conversation-index 0 `
-  --max-conversations 1 `
-  --topk 30 `
-  --add-model claude-opus-4-7 `
+```bash
+python3 scripts/run_halumem.py \
+  --conversation-index 0 \
+  --max-conversations 1 \
+  --topk 30 \
+  --add-model claude-opus-4-7 \
   --output-root outputs/halumem_user0
 ```
 
 ### 4) 小说 Story QA
 
-```powershell
-python scripts/run_story_smoke.py `
-  --output-root outputs/story_full `
-  --topk 30 `
+```bash
+python3 scripts/run_story_smoke.py \
+  --output-root outputs/story_full \
+  --topk 30 \
   --add-model claude-opus-4-7
 ```
 
@@ -131,11 +144,11 @@ python scripts/run_story_smoke.py `
 
 先保证对应 job 的 `add_snapshot` 路径在 `scripts/run_bm25_eval.py` 的 `JOBS` 里配置好，再：
 
-```powershell
-python scripts/run_bm25_eval.py `
-  --retrieval sparse `
-  --jobs locomo_conv1,locomo_conv2 `
-  --output-root outputs/bm25_eval `
+```bash
+python3 scripts/run_bm25_eval.py \
+  --retrieval sparse \
+  --jobs locomo_conv1,locomo_conv2 \
+  --output-root outputs/bm25_eval \
   --topk 30
 ```
 
@@ -144,32 +157,34 @@ python scripts/run_bm25_eval.py `
 
 生成并评测多个写入 prompt / bucket 方案；下游 Search / Answer / Eval 仍走默认配置，只覆盖 dense retrieval 和模式开关。
 
-```powershell
-python scripts/run_write_ablation.py `
-  --env .env `
-  --include-baseline `
-  --jobs locomo_conv1,locomo_conv2,halumem_user0,halumem_user1 `
+```bash
+python3 scripts/run_write_ablation.py \
+  --env .env \
+  --include-baseline \
+  --jobs locomo_conv1,locomo_conv2,halumem_user0,halumem_user1 \
   --modes memory_only,mem_session,session_via_mem
 ```
 
-只复现实验里表现最好的 **`capability_6bucket`** 方案：
+只复现早期七方案中的 **`capability_6bucket`** 对照：
 
-```powershell
-python scripts/run_write_ablation.py `
-  --env .env `
-  --schemes capability_6bucket `
-  --jobs locomo_conv1,locomo_conv2,halumem_user0,halumem_user1 `
-  --modes memory_only,mem_session,session_via_mem `
+```bash
+python3 scripts/run_write_ablation.py \
+  --env .env \
+  --schemes capability_6bucket \
+  --jobs locomo_conv1,locomo_conv2,halumem_user0,halumem_user1 \
+  --modes memory_only,mem_session,session_via_mem \
   --downstream-concurrency 4
 ```
 
 先检查实验矩阵和生成的 prompt：
 
-```powershell
-python scripts/run_write_ablation.py --dry-run --include-baseline
+```bash
+python3 scripts/run_write_ablation.py --dry-run --include-baseline
 ```
 
 结果汇总写入 `outputs/write_ablation_dense/summary.json`；每个方案的实际 prompt 会生成到 `outputs/write_ablation_dense/_prompt_variants/`。
+
+Round2 主线（`refine_v2_coverage_chain`）的历史结果和完整 prompt 不由这个早期消融脚本直接重建；先看 `outputs/write_refinement_dense/` 和 `docs/WRITE_AND_SFT_METHOD.md`，确认 API 配置后再使用对应脚本。
 
 ## Round2 no-KSV SFT 与写入
 
@@ -203,7 +218,7 @@ kind / status / validity
 
 模型不输出 ADD/UPDATE、UUID、parent-child wrapper、score 或时间字段。运行时的 exact-key upsert 必须查询完整 store，不能依赖 dense retrieval 是否命中旧 parent；retrieval 只给模型上下文，不能承担数据库去重。
 
-数据 schema、SFT labels、sequence-length policy、writer 输入示例、retrieval 实现和 preserved-source 限制详见 [训练材料 README](preference_optimization/training_materials/opus_round2_sft_preserve_teacher_sources_v1/README.md)。
+数据 schema、SFT labels、sequence-length policy、writer 输入示例、retrieval 实现和 preserved-source 限制详见 [训练材料说明](preference_optimization/training_materials/opus_round2_sft_preserve_teacher_sources_v1/no_ksv/README.md) 和 [SFT 数据说明](preference_optimization/training_materials/opus_round2_sft_preserve_teacher_sources_v1/sft_data.md)。
 
 ## 数据说明
 

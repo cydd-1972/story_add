@@ -1,0 +1,22 @@
+from pathlib import Path
+import sys
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from run_round2 import clean_retrieved, dataset_context_for, load_conversation, speaker_semantics_for
+raw = {"profile": [{"score": 0.9, "memory": {"data": {"bucket_type": "profile", "bucket_key": "paz", "content": [{"predicate_key": "identity.occupation", "text": "Paz is a reporter.", "source_ids": ["D1:1"]}]}}}]}
+out = clean_retrieved(raw)
+assert out["profile"][0]["memory"]["facts"][0]["text"] == "Paz is a reporter."
+memory = out["profile"][0]["memory"]
+assert set(memory) == {"bucket_type", "subject_key", "facts"}
+assert set(memory["facts"][0]) == {"predicate_key", "text", "source_ids"}
+story = load_conversation(ROOT.parent / "round2_add_only" / "data" / "conversations" / "story_trace1.json")
+assert "interactive-fiction" in dataset_context_for(story).lower()
+assert speaker_semantics_for(story)["user"] == "player-side input"
+assert speaker_semantics_for(story)["assistant"] == "narrative engine"
+locomo = load_conversation(ROOT.parent / "round2_add_only" / "data" / "conversations" / "locomo_conv1.json")
+assert "two named people" in dataset_context_for(locomo)
+novel_raw = next((ROOT.parent / "preference_optimization" / "datasets" / "novel_round2_516" / "conversations").glob("*.json"))
+novel = load_conversation(novel_raw)
+assert novel.units and novel.speaker_a == "speakerA" and novel.speaker_b == "speakerB"
+assert "interactive-fiction" in dataset_context_for(novel).lower()
+print("ok")

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>写入方案：从原六桶到 Coverage Chain</title>
+  <style>
+    :root{--paper:#f4f0e6;--card:#fffdf8;--ink:#192522;--muted:#66716d;--line:#d8d2c5;--green:#0b7566;--green2:#dcece6;--orange:#bd572f;--orange2:#f6e2d7;--blue:#315f7e;--blue2:#e0eaf1;--gold:#a77925}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at 8% 0,rgba(11,117,102,.13),transparent 32rem),radial-gradient(circle at 100% 20%,rgba(189,87,47,.1),transparent 35rem),var(--paper);font-family:"Avenir Next","Noto Sans SC","PingFang SC",sans-serif;line-height:1.65}
+    main{width:min(1180px,calc(100% - 30px));margin:34px auto 80px}h1,h2,h3{font-family:"Iowan Old Style","Songti SC",serif;line-height:1.2}h1{font-size:clamp(42px,7vw,78px);letter-spacing:-.045em;margin:12px 0 16px}h2{font-size:clamp(28px,4vw,43px);margin:0 0 14px}h3{font-size:22px;margin:0 0 8px}p{margin:8px 0}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.lede{max-width:900px;font-size:19px;color:#35443f}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.6);font-size:13px}.chip.good{color:var(--green);border-color:#89b7aa;background:var(--green2);font-weight:700}
+    section{margin-top:28px;padding:clamp(22px,4vw,42px);background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 48px rgba(35,47,42,.06)}.hero{position:relative;overflow:hidden;padding:clamp(30px,5vw,60px)}.hero:after{content:"3";position:absolute;right:24px;bottom:-70px;color:rgba(11,117,102,.065);font:220px/1 "Iowan Old Style",serif}.hero>*{position:relative;z-index:1}
+    .verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.vcard,.card{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.vcard strong{display:block;font:700 25px/1.15 "Iowan Old Style",serif;margin-bottom:7px}.vcard small{color:var(--muted)}.vcard.best{border-color:#86b8ab;background:var(--green2)}.vcard.bad{border-color:#deb09a;background:var(--orange2)}
+    .toc{display:flex;gap:10px;flex-wrap:wrap}.toc a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:9px;background:#ebe6da}.toc a:hover{background:var(--green2);color:var(--green)}
+    .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin:20px 0}.node{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center}.arrow{color:var(--green);font-size:24px;font-weight:800}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.bucket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bucket{padding:14px;border-radius:13px;background:#f1ede3;border-left:4px solid var(--green)}.bucket strong{display:block}.bucket span{font-size:13px;color:var(--muted)}
+    .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.process{padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--card)}.process.r1{border-top:5px solid var(--orange)}.process.r2{border-top:5px solid var(--green)}.process.base{border-top:5px solid var(--blue)}.process h3{margin-bottom:4px}.process-label{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.08em}.process-step{position:relative;margin-top:10px;padding:11px 12px 11px 42px;border-radius:11px;background:#f1ede3;min-height:54px}.step-no{position:absolute;left:11px;top:11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:12px;font-weight:800}.process-arrow{text-align:center;color:var(--green);font-weight:900;line-height:1;margin-top:8px}.plain-result{margin-top:12px;padding:12px;border-radius:11px;background:#162622;color:#e9f1ed;font:12px/1.6 "SFMono-Regular",Consolas,monospace}.compare td:first-child{font-weight:800;white-space:nowrap}
+    pre{margin:12px 0;white-space:pre-wrap;word-break:break-word;padding:17px;border-radius:14px;background:#162622;color:#e9f1ed;font:13px/1.6 "SFMono-Regular",Consolas,monospace;overflow:auto}code{padding:2px 6px;border-radius:5px;background:#ebe7dc;font-size:.92em}pre code{padding:0;background:none}.sample-title{font-size:13px;font-weight:800;color:var(--green);letter-spacing:.06em}.callout{margin-top:16px;padding:17px 19px;border-left:5px solid var(--orange);border-radius:10px;background:var(--orange2)}.callout.good{border-left-color:var(--green);background:var(--green2)}.callout.blue{border-left-color:var(--blue);background:var(--blue2)}
+    .table-wrap{overflow-x:auto}table{width:100%;min-width:790px;border-collapse:collapse}th,td{padding:12px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}tr:last-child td{border-bottom:0}.win{color:var(--green);font-weight:800}.loss{color:var(--orange);font-weight:800}.mid{color:var(--gold);font-weight:700}.total td{background:#f1ede3;font-weight:700}.score-note{color:var(--muted);font-size:13px}.scheme-head{display:flex;align-items:flex-start;gap:16px}.num{flex:0 0 auto;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:white;font:700 25px/1 "Iowan Old Style",serif}.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.metric{padding:14px;border-radius:12px;background:#f1ede3}.metric strong{display:block;font-size:22px}.metric span{font-size:12px;color:var(--muted)}ul{margin:8px 0 0;padding-left:21px}li+li{margin-top:6px}.small{font-size:13px;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:25px}
+    @media(max-width:850px){.verdict,.grid2,.grid3,.bucket-grid,.metric-strip,.process-grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.scheme-head{display:block}.num{margin-bottom:12px}section{border-radius:18px}}
+  </style>
+</head>
+<body><main>
+  <section class="hero">
+    <div class="eyebrow">Write-side ablation · final readable report</div>
+    <h1>三种写入，到底差在哪</h1>
+    <p class="lede">一句话版本：<strong>原六桶写得多，但同一件事会被六个 writer 重复解释；Round 1 改成一个 writer 统一分桶，去重了却漏掉太多细节；Round 2 保留统一分桶，再增加逐命题 coverage、时间版本和原文显式关系的完整保留，并让本地代码组装 JSON，目前最稳。</strong></p>
+    <div class="chips"><span class="chip good">Add: gpt-4o-mini</span><span class="chip">Retrieval: dense Top-30</span><span class="chip">下游 Search / Answer / Eval 未改</span><span class="chip">只比较 memory_only / mem_session</span></div>
+    <div class="verdict">
+      <article class="vcard"><strong>原六桶</strong><small>覆盖强，重复和污染严重；仍是一个很强的 baseline。</small></article>
+      <article class="vcard bad"><strong>Round 1</strong><small>去重方向对，但压缩过头；不推荐作为最终方案。</small></article>
+      <article class="vcard best"><strong>Round 2 ✓</strong><small>覆盖、去重、时间和结构可靠性之间目前最平衡。</small></article>
+    </div>
+  </section>
+
+  <section><div class="eyebrow">How to read</div><h2>先把两个容易混淆的概念说清</h2>
+    <div class="grid2">
+      <article class="card"><h3>memory 最后还是 string 吗？</h3><p><strong>是。</strong>三版最终供 dense 检索的最小单位都是 child string。外层仍有 parent、bucket、source_ids；变化的是 string 写什么、由谁分桶、怎样去重和更新。</p></article>
+      <article class="card"><h3>mem_session 是什么？</h3><p><code>memory_only</code>：Answer 只看检索到的 memory。<code>mem_session</code>：先用 memory 定位，再把 memory 和对应原始 session 一起交给 Answer。因此它通常能补回原文细节，也可能带回旧状态噪声。</p></article>
+    </div>
+    <div class="toc" style="margin-top:18px"><a href="#workflow">先看完整流程</a><a href="#baseline">1. 原六桶</a><a href="#round1">2. Round 1</a><a href="#round2">3. Round 2</a><a href="#scores">4. 全分数</a><a href="#model-qa">5. 模型 × 写法</a><a href="#preference-pipeline">6. Preference 筛选</a><a href="#recommendation">7. 推荐</a></div>
+  </section>
+
+  <section id="workflow">
+    <div class="eyebrow">One session, three pipelines</div><h2>同一个 session，三版到底怎么写进去</h2>
+    <p class="lede"><strong>三版都保留 profile / timeline / preference / relationship / evidence / list 六个桶，最终检索的也都是 child string。</strong>真正改变的不是桶名，而是：用几个模型写、谁决定事实归哪个桶、是否逐条保留事实、以及 ADD / UPDATE 由模型还是本地代码决定。</p>
+    <div class="callout blue"><strong>示例输入：</strong>“2029-03-10，Martin 升任 Senior Director；压力增加，心理状态从 Mildly Abnormal 变为 Abnormal。他仍喜欢现场摔跤。”下面用这一个 session 演示三条写入管线。</div>
+    <div class="process-grid">
+      <article class="process base"><div class="process-label">原六桶 · 六路各写各的</div><h3>覆盖靠重复保险</h3>
+        <div class="process-step"><span class="step-no">1</span>同一 session 复制给六个独立 writer。</div><div class="process-arrow">↓</div>
+        <div class="process-step"><span class="step-no">2</span>profile 只想人物画像，timeline 只想事件，preference 只想偏好……彼此不知道对方写了什么。</div><div class="process-arrow">↓</div>
+        <div class="process-step"><span class="step-no">3</span>每个 writer 自己生成 parent、child 和 ADD / UPDATE JSON。</div><div class="process-arrow">↓</div>
+        <div class="process-step"><span class="step-no">4</span>六路结果全部落库并进入 dense 索引。</div>
+        <div class="plain-result">timeline: 晋升 + 心理恶化<br>profile: Senior Director + 心理状态<br>evidence: 压力导致恶化<br>preference: 喜欢现场摔跤<br>→ 覆盖多，但同一变化可能出现 3 份</div>
+      </article>
+      <article class="process r1"><div class="process-label">Round 1 · 单路统筹压缩</div><h3>去重靠唯一 owner</h3>
+        <div class="process-step"><span class="step-no">1</span>一个 coordinated writer 同时读取 session 和六桶已有 memory。</div><div class="process-arrow">↓</div>
+        <div class="process-step"><span class="step-no">2</span>模型先总结“最重要的事实”，再给每条事实选唯一 owner bucket。</div><div class="process-arrow">↓</div>
+        <div class="process-step"><span class="step-no">3</span>模型直接生成嵌套 parent / child / ADD / UPDATE JSON。</div><div class="process-arrow">↓</div>
+        <div class="process-step"><span class="step-no">4</span>代码做基本格式校验后落库并索引。</div>
+        <div class="plain-result">profile: 心理状态从 Mildly Abnormal<br>变为 Abnormal，原因是晋升压力<br>→ 只有 1 份；但日期、职位或摔跤偏好<br>可能在“总结最重要事实”时被省掉</div>
+      </article>
+      <article class="process r2"><div class="process-label">Round 2 · 单路全量事实 + 程序落库</div><h3>先保覆盖，再确定性组装</h3>
+        <div class="process-step"><span class="step-no">1</span>一个 coordinated writer 逐句拆成原子命题，不先压成主题摘要。</div><div class="process-arrow">↓</div>
+        <div class="process-step"><span class="step-no">2</span>每条命题输出 flat fact：正文、日期、bucket_key、fact_key、来源和状态。</div><div class="process-arrow">↓</div>
+        <div class="process-step"><span class="step-no">3</span>本地代码按 fact_key 匹配旧 child：同一当前状态做 UPDATE，历史事件做 ADD。</div><div class="process-arrow">↓</div>
+        <div class="process-step"><span class="step-no">4</span>本地组装 parent / child JSON，再把自包含 child string 放入 dense 索引。</div>
+        <div class="plain-result">timeline: On 2029-03-10 晋升<br>profile: As of 2029-03-10 心理状态恶化<br>preference: Martin 喜欢现场摔跤<br>→ 三个不同命题各留 1 份，日期写在正文</div>
+      </article>
+    </div>
+    <div class="table-wrap" style="margin-top:20px"><table class="compare"><thead><tr><th>关键问题</th><th>原六桶</th><th>Round 1</th><th>Round 2</th></tr></thead><tbody>
+      <tr><td>一次 session 调几次 Add 模型</td><td>约 6 次</td><td>1 次</td><td>1 次</td></tr>
+      <tr><td>一条事实可进几个桶</td><td>多个，writer 会重复</td><td>一个唯一 owner</td><td>一个唯一 owner</td></tr>
+      <tr><td>模型先做什么</td><td>每桶各自找相关内容</td><td>挑重点并压缩总结</td><td>逐句列全原子命题</td></tr>
+      <tr><td>谁决定 ADD / UPDATE</td><td>六个模型各自决定</td><td>模型决定</td><td>本地代码按 fact_key 决定</td></tr>
+      <tr><td>最典型的问题</td><td>重复、旧状态污染、调用多</td><td>过度压缩、漏短事实</td><td>child 仍可能过密，挤占 Top-30</td></tr>
+    </tbody></table></div>
+    <div class="callout good"><strong>一句话记忆：</strong>原六桶是“六个人各记一遍”；Round 1 是“一个人只记重点”；Round 2 是“一个人逐条列事实，再由程序归档和更新”。所以 Round 2 不是换了桶，而是把 Round 1 漏写的问题补回来，并把容易写坏的落库结构交给代码。</div>
+  </section>
+
+  <section id="baseline">
+    <div class="scheme-head"><div class="num">0</div><div><div class="eyebrow">capability_6bucket · original</div><h2>原六桶：六个 writer 各自读一遍同一个 session</h2></div></div>
+    <div class="flow"><div class="node">一个原始 session</div><div class="arrow">→</div><div class="node">6 次独立 gpt-4o-mini 写入</div><div class="arrow">→</div><div class="node">6 类 child strings</div></div>
+    <div class="bucket-grid">
+      <div class="bucket"><strong>profile</strong><span>身份、职业、教育、稳定画像</span></div><div class="bucket"><strong>timeline</strong><span>事件、日期、状态变化</span></div><div class="bucket"><strong>preference</strong><span>喜欢、讨厌、长期习惯</span></div><div class="bucket"><strong>relationship</strong><span>家庭、朋友、职业关系</span></div><div class="bucket"><strong>evidence</strong><span>具体观察、陈述、物证、规则</span></div><div class="bucket"><strong>list</strong><span>明确集合、列表及成员变化</span></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div><div class="sample-title">真实 memory sample · HaluMem</div><pre><code>{
+  "bucket_type": "timeline",
+  "bucket_key": "wrestling event experience",
+  "content": [{
+    "text": "[fact_type=event] [subject=Martin Mark]
+      [value=attended a live wrestling event]
+      [time=May 31, 2030] :: Martin Mark attended
+      a live wrestling event that changed his perception.",
+    "source_ids": ["D34:1"]
+  }]
+}</code></pre></div>
+      <div><div class="sample-title">它为什么召回强</div><p>日期、人物、动作和对象都在同一条 string 里。问 “What event did Martin attend on May 31, 2030?” 时，dense 很容易命中。</p><div class="callout good"><strong>优点：</strong>六个 writer 的高冗余相当于“多次保险”，短事实、列表、状态和证据不容易全部漏掉。</div></div>
+    </div>
+    <div class="sample-title" style="margin-top:20px">真实重复 sample · 小说 trace1，同一个 source D1:3 被六桶写了 8 次</div>
+    <div class="table-wrap"><table><thead><tr><th>桶</th><th>同一段原文被改写成什么</th></tr></thead><tbody>
+      <tr><td>timeline</td><td>罗英确认见过红色发绳，铜扣是街头常见廉价饰品。</td></tr><tr><td>preference</td><td>红色发绳是常见饰品，很多人戴。</td></tr><tr><td>relationship</td><td>罗英提到卡琳娜阁下，不想僭越她的领域。</td></tr><tr><td>evidence ×2</td><td>发绳是带铜扣的常见街头商品；同义内容又写一遍英文 key。</td></tr><tr><td>list</td><td>发绳特征集合：红色、磨损、铜扣。</td></tr><tr><td>profile</td><td>同一 source 还顺带写入“帕兹是一名记者”。</td></tr>
+    </tbody></table></div>
+    <div class="metric-strip"><div class="metric"><strong>543</strong><span>trace1 child</span></div><div class="metric"><strong>1,578</strong><span>HaluMem user0 child</span></div><div class="metric"><strong>88.4%</strong><span>小说已引用 source 跨桶重复</span></div><div class="metric"><strong>3.92%</strong><span>小说 Add error rate</span></div></div>
+    <div class="callout"><strong>原六桶的问题不是“结构化本身错了”，而是六个模型缺少统一所有权。</strong>同一事实会以 profile/timeline/evidence 等不同说法同时进入 Top-30；旧状态和近义摘要彼此强化，Answer 容易把“相关但不对”的内容当答案。写入调用量也是每 session 约 6 次。</div>
+  </section>
+
+  <section id="round1">
+    <div class="scheme-head"><div class="num">1</div><div><div class="eyebrow">refine_v1_owner_state</div><h2>Round 1：一个 writer 统一抽取、统一分桶</h2></div></div>
+    <div class="flow"><div class="node">一个原始 session</div><div class="arrow">→</div><div class="node">1 次 coordinated writer</div><div class="arrow">→</div><div class="node">每条事实只有一个 owner bucket</div></div>
+    <div class="grid3">
+      <article class="card"><h3>改进 1 · 单一归属</h3><p>同一个模型同时看六桶，事实只能写一次，避免“六个 writer 各自理解一遍”。</p></article>
+      <article class="card"><h3>改进 2 · 状态版本</h3><p>timeline 区分 current_state、transition、attempt→outcome，不把尝试写成成功。</p></article>
+      <article class="card"><h3>改进 3 · 写入校验</h3><p>限制 source id、归一化非法 bucket/id、修补部分 JSON 结束符；只改 Add。</p></article>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div><div class="sample-title">真实 memory sample · 状态变化</div><pre><code>{
+  "bucket_type": "profile",
+  "bucket_key": "Martin Mark",
+  "text": "Martin Mark's mental health status changed
+    from 'Mildly Abnormal' to 'Abnormal' due to increased
+    stress from his promotion to Senior Director.",
+  "source_ids": ["D27:1", "D27:2", "D27:3", "D27:4", "D27:6"]
+}</code></pre></div>
+      <div><div class="sample-title">它具体改善了什么</div><p>原六桶里同一心理状态变化同时出现在 profile、timeline、evidence；Round 1 只保留一份，HaluMem user0 的 Dynamic Update 从 50% 提升到 100%。Add 从 user0 的约 390 次调用降到 65 次。</p><div class="callout blue"><strong>但日期没有稳定写进正文。</strong>日期有时只留在 source/metadata，dense 检索一个带日期的问题时未必能命中正确版本。</div></div>
+    </div>
+    <div class="metric-strip"><div class="metric"><strong>86</strong><span>LoCoMo conv1 child，原来 256</span></div><div class="metric"><strong>476</strong><span>HaluMem user0 child，原来 1,578</span></div><div class="metric"><strong>758</strong><span>四条小说 child，原来 1,746</span></div><div class="metric"><strong>0.4%</strong><span>小说 Add error rate</span></div></div>
+    <div class="callout"><strong>Round 1 的核心失败：去重变成过度压缩。</strong>LoCoMo conv1 只剩 4.5 child/session，很多只出现一次的事实完全没写；HaluMem 的状态更新更准，但 Basic Fact、Conflict 和 Generalization 缺少前提；小说 trace5 的“当地实际由黑帮掌权”根本不在 memory，Answer 只能从相似的“凯旋门”记忆猜错。</div>
+    <div class="sample-title" style="margin-top:18px">一个最直观的结果</div>
+    <div class="table-wrap"><table><thead><tr><th>问题</th><th>Round 1</th><th>为什么</th></tr></thead><tbody><tr><td>Where did Caroline move from 4 years ago?</td><td class="loss">Unknown</td><td>“Sweden” 没有被写入。</td></tr><tr><td>Where has Melanie camped?</td><td class="loss">只答 mountains</td><td>beach / forest 两个集合成员被漏掉。</td></tr><tr><td>Did mental health improve after the 2029 promotion?</td><td class="loss">Yes</td><td>正确的 2029 恶化与后来 Normal / Very Good 混在 Top-30，正文缺乏清晰 as-of 边界。</td></tr></tbody></table></div>
+  </section>
+
+  <section id="round2">
+    <div class="scheme-head"><div class="num">2</div><div><div class="eyebrow">refine_v2_coverage_chain</div><h2>Round 2：统一分桶不变，补 coverage、时间和显式关系</h2></div></div>
+    <div class="grid3">
+      <article class="card"><h3>改进 1 · 逐命题 coverage</h3><p>先逐句盘点实体、动作、对象、结果、数字、地点、否定；长 session 不再被压成三四个主题摘要。</p></article>
+      <article class="card"><h3>改进 2 · 时间写进 string</h3><p>不用 metadata 替正文承担日期。历史事实写 On DATE，当前状态写 As of DATE，变化写 OLD→NEW + trigger。</p></article>
+      <article class="card"><h3>改进 3 · 不压扁原文关系</h3><p>写入时<strong>不知道 query，也不会识别“多跳题”</strong>。规则只是：若原文明确说 A 导致 B、甲与乙比较、或某行为产生某结果，就分别留下可独立检索的事实和这条明确关系；不从相邻事实自行推导新 link。</p></article>
+      <article class="card"><h3>改进 4 · flat facts</h3><p>模型不再直接写深层 parent-child JSON，只输出扁平 facts，避免长输出括号写坏。</p></article>
+      <article class="card"><h3>改进 5 · 本地确定性组装</h3><p>本地代码依据 bucket_key / fact_key 找 parent 与 child，决定 ADD/UPDATE，并校验 source_ids。</p></article>
+      <article class="card"><h3>改进 6 · canonical fact_key</h3><p>同一当前状态复用 fact_key 做 UPDATE；历史 transition 使用带事件/日期的独立 key。</p></article>
+    </div>
+    <div class="flow"><div class="node">session</div><div class="arrow">→</div><div class="node">模型输出 flat facts</div><div class="arrow">→</div><div class="node">本地组装 parent / child / ADD / UPDATE</div></div>
+    <div class="grid2">
+      <div><div class="sample-title">模型输出 schema 示例</div><pre><code>{"facts": [{
+  "bucket_type": "evidence",
+  "bucket_key": "New_Sicily",
+  "fact_key": "New_Sicily.governance",
+  "kind": "evidence",
+  "status": "reported",
+  "validity": "historical",
+  "text": "Roeing states that the real power in New Sicily
+           lies with the gangsters, not the government.",
+  "source_ids": ["D1:1"]
+}]}</code></pre></div>
+      <div><div class="sample-title">本地组装后的真实 child string</div><pre><code>[fact_key=New_Sicily.governance]
+[kind=K] [status=observed] [validity=unknown] ::
+Roeing states that the real power in New Sicily lies
+with the gangsters, not the government.</code></pre><p class="small">最终 dense 检索的仍是这条 string；这里的 <code>kind=K</code> 也是一个真实残留 bug：语义正文正确，但模型把 schema 占位符原样输出，下一轮应由本地枚举校验修正。</p></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div><div class="sample-title">真实时间版本 sample · HaluMem</div><pre><code>[fact_key=Martin Mark's mental health status changed...]
+[kind=profile] [validity=current] ::
+As of Mar 10, 2029, Martin Mark's mental health status
+changed from 'Mildly Abnormal' to 'Abnormal' due to
+increased stress from his promotion to Senior Director.</code></pre></div>
+      <div><div class="sample-title">真实短事实修复</div><ul><li>Caroline 从哪里搬来：Round 1 Unknown → Round 2 <strong>Sweden</strong></li><li>Melanie 在哪里露营：mountains → <strong>mountains, beach, forest</strong></li><li>Jon 去过哪些城市：Rome → <strong>Paris, Rome</strong></li><li>trace5 谁实际掌权：误答凯旋门 → <strong>黑帮</strong></li></ul></div>
+    </div>
+    <div class="metric-strip"><div class="metric"><strong>141</strong><span>LoCoMo conv1 child</span></div><div class="metric"><strong>650</strong><span>HaluMem user0 child</span></div><div class="metric"><strong>1,270</strong><span>四条小说 child</span></div><div class="metric"><strong>1 / 418</strong><span>全部 Round 2 Add session error</span></div></div>
+    <div class="callout good"><strong>为什么这版更 general：</strong>LoCoMo 需要“不要漏”，HaluMem 需要“版本清楚”，小说同时需要局部动作和跨段可复用事实。Round 2 不知道未来问题，也不为某个数据集新增专属桶；它只是用同一条无 query 的 coverage 规则，补全原文已经给出的事实、时间、来源和显式关系。</div>
+    <div class="callout"><strong>仍有问题：</strong>trace3 memory_only 因 364 child 使 Top-30 更拥挤；小说 mem_session 虽然 Accuracy 大升，答案表述的稳定性仍需单独检查；少量模型输出会把占位符 K/M/V 原样写进标签，个别 fact_key 的日期也可能写错。下一步应该本地校验标签与日期，并对每个 canonical topic 限制近义 child，而不是继续无限增加 coverage。</div>
+  </section>
+
+  <section id="scores"><div class="eyebrow">All scores · Accuracy</div><h2>每个数据集、每个 conv/user/trace 的 Accuracy</h2><p class="score-note">所有 Retrieval 均为 dense Top-30；“总计”按题数加权。<code>raw_session</code> 不经过 Add，直接检索原始 session，是写入方案的共同参照。粗体表示该单元三版中更推荐的写入结果，不代表统计显著性。</p>
+    <h3 style="margin-top:22px">LoCoMo</h3><div class="table-wrap"><table><thead><tr><th>单元</th><th>模式</th><th>raw_session</th><th>原六桶</th><th>Round 1</th><th>Round 2</th><th>分析</th></tr></thead><tbody>
+      <tr><td>conv1 · 138题</td><td>memory_only</td><td>—</td><td>39.9</td><td class="loss">31.9</td><td class="win">55.8</td><td>最依赖短事实 coverage</td></tr><tr><td>conv1</td><td>mem_session</td><td>—</td><td>61.6</td><td>55.1</td><td class="win">64.5</td><td>memory 定位，session 补原文</td></tr>
+      <tr><td>conv2 · 72题</td><td>memory_only</td><td>—</td><td>54.2</td><td class="win">59.7</td><td>58.3</td><td>Round 1 去噪已经有效</td></tr><tr><td>conv2</td><td>mem_session</td><td>—</td><td class="win">75.0</td><td>72.2</td><td>72.2</td><td>原六桶仍略高</td></tr>
+      <tr class="total"><td>两 conv 总计</td><td>raw_session</td><td><strong>60.5</strong></td><td>—</td><td>—</td><td>—</td><td>历史 raw 只保存两 conv 汇总，未保存单 conv 值</td></tr>
+      <tr class="total"><td>两 conv 总计</td><td>memory_only</td><td>60.5</td><td>44.8</td><td>41.4</td><td class="win">56.7</td><td>Round 2 显著修复，但仍低于 raw</td></tr><tr class="total"><td>两 conv 总计</td><td>mem_session</td><td>60.5</td><td>66.2</td><td>61.0</td><td class="win">67.1</td><td>两种写入均超过 raw</td></tr>
+    </tbody></table></div>
+    <h3 style="margin-top:28px">HaluMem</h3><div class="table-wrap"><table><thead><tr><th>单元</th><th>模式</th><th>raw_session</th><th>原六桶</th><th>Round 1</th><th>Round 2</th><th>分析</th></tr></thead><tbody>
+      <tr><td>user0 · 164题</td><td>memory_only</td><td>—</td><td>86.0</td><td class="loss">80.5</td><td class="win">87.2</td><td>coverage 修回静态/冲突前提</td></tr><tr><td>user0</td><td>mem_session</td><td>—</td><td class="win">78.0</td><td>69.5</td><td>77.4</td><td>Round 2 基本追平</td></tr>
+      <tr><td>user1 · 188题</td><td>memory_only</td><td>—</td><td>82.4</td><td class="win">83.5</td><td>81.9</td><td>三版接近，Round 1 Accuracy 最高</td></tr><tr><td>user1</td><td>mem_session</td><td>—</td><td class="win">78.2</td><td>74.5</td><td>75.5</td><td>原六桶仍最好</td></tr>
+      <tr class="total"><td>两 user 总计</td><td>raw_session</td><td><strong>55.4</strong></td><td>—</td><td>—</td><td>—</td><td>历史 raw 只保存两 user 汇总，未保存单 user 值</td></tr>
+      <tr class="total"><td>两 user 总计</td><td>memory_only</td><td>55.4</td><td>84.1</td><td>82.1</td><td class="win">84.4</td><td>所有写入版本明显高于 raw</td></tr><tr class="total"><td>两 user 总计</td><td>mem_session</td><td>55.4</td><td class="win">78.1</td><td>72.2</td><td>76.4</td><td>原六桶仍最佳</td></tr>
+    </tbody></table></div>
+    <h3 style="margin-top:28px">小说 QA</h3><div class="table-wrap"><table><thead><tr><th>Trace</th><th>模式</th><th>raw_session</th><th>原六桶</th><th>Round 1</th><th>Round 2</th><th>分析</th></tr></thead><tbody>
+      <tr><td>trace1 · 21题</td><td>raw_session</td><td><strong>52.4</strong></td><td>—</td><td>—</td><td>—</td><td>原文直接检索</td></tr><tr><td>trace1</td><td>memory_only</td><td>52.4</td><td>52.4</td><td>61.9</td><td class="win">61.9</td><td>去噪提升 Accuracy</td></tr><tr><td>trace1</td><td>mem_session</td><td>52.4</td><td>42.9</td><td>47.6</td><td class="win">71.4</td><td>跨段定位提升巨大</td></tr>
+      <tr><td>trace3 · 38题</td><td>raw_session</td><td><strong>57.9</strong></td><td>—</td><td>—</td><td>—</td><td>原文直接检索</td></tr><tr><td>trace3</td><td>memory_only</td><td>57.9</td><td>39.5</td><td class="win">44.7</td><td>39.5</td><td>Round 2 信息过密</td></tr><tr><td>trace3</td><td>mem_session</td><td>57.9</td><td>44.7</td><td>55.3</td><td class="win">55.3</td><td>两轮 Accuracy 相同，仍低于 raw</td></tr>
+      <tr><td>trace5 · 33题</td><td>raw_session</td><td><strong>72.7</strong></td><td>—</td><td>—</td><td>—</td><td>原文直接检索</td></tr><tr><td>trace5</td><td>memory_only</td><td>72.7</td><td>51.5</td><td class="loss">39.4</td><td class="win">60.6</td><td>补回动作/地点/掌权者，但仍低于 raw</td></tr><tr><td>trace5</td><td>mem_session</td><td>72.7</td><td>51.5</td><td>45.5</td><td class="win">63.6</td><td>Round 2 最好，仍低于 raw</td></tr>
+      <tr><td>trace6 · 35题</td><td>raw_session</td><td><strong>74.3</strong></td><td>—</td><td>—</td><td>—</td><td>原文直接检索</td></tr><tr><td>trace6</td><td>memory_only</td><td>74.3</td><td>65.7</td><td>62.9</td><td class="win">68.6</td><td>强线索覆盖恢复，仍低于 raw</td></tr><tr><td>trace6</td><td>mem_session</td><td>74.3</td><td class="win">74.3</td><td>71.4</td><td>74.3</td><td>三种写入均未超 raw</td></tr>
+      <tr class="total"><td>四 trace 总计</td><td>raw_session</td><td><strong>65.35</strong></td><td>—</td><td>—</td><td>—</td><td>83 / 127 题答对</td></tr>
+      <tr class="total"><td>四 trace 总计</td><td>memory_only</td><td>65.35</td><td>52.0</td><td>51.2</td><td class="win">56.7</td><td>Round 2 最好，但仍低于 raw</td></tr><tr class="total"><td>四 trace 总计</td><td>mem_session</td><td>65.35</td><td>54.3</td><td>55.9</td><td class="win">65.4</td><td>几乎追平 raw，差 0.05pp</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section><div class="eyebrow">Why distributions differ</div><h2>为什么同一个方案在三个数据集上表现不同</h2>
+    <div class="grid3"><article class="card"><h3>LoCoMo：答案常是一条小事</h3><p>城市、日期、参加过的活动、完整列表经常只出现一次。最大的风险是漏写，所以 Round 1 失败、Round 2 大涨；mem_session 还能回原文补细节。</p></article><article class="card"><h3>HaluMem：同一属性反复更新</h3><p>职业、收入、心理状态会跨多年变化，还有否定前提和冲突题。最大的风险是版本混淆，因此 memory_only 强；加原文未必有利。</p></article><article class="card"><h3>小说：局部动作 + 长链并存</h3><p>trace1 偏状态机，trace3 偏长期关系，trace5 偏局部事实，trace6 偏强线索。需要 coverage，但过多近义剧情会挤压 Top-30。</p></article></div>
+    <div class="callout blue"><strong>这也解释了为什么“一个数据集的最佳模式”不能直接套到另一个：</strong>LoCoMo 的原文主要补充缺失信息；HaluMem 的原文常带回历史版本；小说则取决于 trace 是局部事实、关系链还是连续状态更新。</div>
+  </section>
+
+  <section id="model-qa"><div class="eyebrow">Novel QA · model × write form</div><h2>4o / Opus 与 Round 2 / Freedom：哪些 QA 分数真的可比</h2>
+    <p class="lede">这一张表只放<strong>同一批四条 Story QA trace、同一 dense Top-30、同一默认 Search / Answer / Eval</strong>下已经实际跑过的结果。第一行是原文 <code>raw_session</code>：它<strong>不经过 Add 写入</strong>，直接检索 session 原文，是所有写入方案都应对齐的上限参照。不要把新 12 条小说的“写入偏好”当成 QA 分数：它们目前没有 QA 标注。</p>
+    <div class="table-wrap"><table><thead><tr><th>写入形式</th><th>Add 模型</th><th>trace1 · 21题</th><th>trace3 · 38题</th><th>trace5 · 33题</th><th>trace6 · 35题</th><th>总计 · 127题</th></tr></thead><tbody>
+      <tr class="total"><td>原文直接检索（raw_session）</td><td>无（不写入）</td><td>52.4</td><td>57.9</td><td>72.7</td><td>74.3</td><td>83 / 127 = <strong>65.35%</strong></td></tr>
+      <tr><td>Round 2（flat facts）</td><td>gpt-4o-mini</td><td>61.9</td><td>39.5</td><td>60.6</td><td>68.6</td><td>72 / 127 = <strong>56.69%</strong></td></tr>
+      <tr><td>Freedom（每 session 一条自由 memory）</td><td>gpt-4o-mini</td><td>52.4</td><td>57.9</td><td>42.4</td><td>60.0</td><td>68 / 127 = <strong>53.54%</strong></td></tr>
+      <tr><td>Freedom（同一 prompt）</td><td>Claude Opus</td><td class="win">66.7</td><td class="mid">55.3</td><td class="win">60.6</td><td class="win">71.4</td><td>80 / 127 = <strong class="win">62.99%</strong></td></tr>
+      <tr><td>Round 2（小说专用 prompt）</td><td>Claude Opus</td><td colspan="5" class="mid">尚未在这四条 <code>trace_qa</code> 上做下游 QA。已完成的是 12 条新小说的 291 session 写入，以及 5 trace × 6 pair 的盲偏好比较；不能凭偏好分数补造 QA 分数。</td></tr>
+    </tbody></table></div>
+    <p class="score-note">单元格均为 <strong>Accuracy%</strong>。Round 2 4o 和两种 Freedom 的差异既来自写入能力，也受 Freedom 单条 memory 约 1,400–1,560 字符、dense 每条只嵌入前约 1,200 字符的截断影响。</p>
+    <div class="grid3" style="margin-top:18px"><article class="card"><h3>先看 raw：写入尚未超过原文</h3><p>原文直接检索是 <strong>65.35%</strong>。当前最强的 Freedom Opus 为 62.99%，仍低 <strong>2.36pp</strong>；因此不能把“写入优于另一写入”误读成“写入已优于直接检索原文”。</p></article><article class="card"><h3>4o：结构比自由发挥更重要</h3><p>Round 2 比 Freedom 高 <strong>3.15pp</strong>，但仍分别比 raw 低 8.66pp / 11.81pp。它在 trace1 / trace5 / trace6 更好；只有 trace3 被 Freedom 反超，说明关系与时间线信息在 child 过多时会挤占 Top-30。</p></article><article class="card"><h3>Opus：内容质量接近 raw</h3><p>Freedom Opus 比 Freedom 4o 高 <strong>9.45pp</strong>，四条 trace 中三条提升；它缩小了写入损失，但 Round 2 Opus 的 QA 仍须补齐，才能知道结构化写法能否进一步跨过 raw 基线。</p></article></div>
+  </section>
+
+  <section><div class="eyebrow">Write → retrieve → answer · concrete evidence</div><h2>写入内容怎样导致答对或答错</h2>
+    <p>下面不是只看总分，而是把同一题的 gold、最终回答和被召回的写入放在一起。三例都来自已跑完的 <code>memory_only</code> 结果；评分采用当前默认 LLM evaluator 的语义正确性。</p>
+    <div class="table-wrap"><table><thead><tr><th>题目与 gold</th><th>Round 2 4o</th><th>Freedom 4o</th><th>Freedom Opus</th><th>写入层面的原因</th></tr></thead><tbody>
+      <tr><td><strong>trace5</strong><br>为什么暗街旧楼前的人把相机当威胁？<br><span class="small">gold：把带相机的外乡人当间谍</span></td><td class="win">✓ 回答“外乡人可能是间谍”</td><td class="loss">✗ 只答“他们怀疑意图、要求留下相机”</td><td class="win">✓ 保留“外来记者 + 相机会引起注意”</td><td>4o Freedom 把场景压成“紧张、怀疑、冲突”的主题，关键的<strong>间谍</strong>词没落到可检索句子；Round 2 事实卡和 Opus 写入都留下了外来身份与相机威胁的因果。</td></tr>
+      <tr><td><strong>trace3</strong><br>制服三人后局面怎样升级、谁让持枪者停手？<br><span class="small">gold：领头者掏枪瞄准；卡琳娜命令到此为止</span></td><td class="win">✓ 命中持枪升级与卡琳娜制止</td><td class="loss">✗ 只剩“黑帮成员逼近”</td><td class="win">✓ 命中持枪升级与卡琳娜介入</td><td>4o Freedom 的被检索 memory 前半段是“酒店房间、遗憾、氛围”等无关摘要，真正的冲突细节埋在长文后面；Round 2 / Opus 都把“持枪—制止”留成了独立、可搜的事件。</td></tr>
+      <tr><td><strong>trace1</strong><br>三件物品一起贴近电子锁，比两件金属多了什么反应？<br><span class="small">gold：提示音更长、LED 快慢交替、新的持续电流声，门仍未开</span></td><td class="loss">✗ 只答“反应不同”</td><td class="loss">✗ Unknown</td><td class="win">✓ 答出 LED 快慢交替与新电流声</td><td>这里反过来说明“原子化不自动赢”：Round 2 虽写到“提示音更长”，但被召回的另一条是泛化的“锁识别组合、反应不同”，Answer 没拼回完整细节；Opus Freedom 在同一段保留了<strong>三物品 + 锁模式变化</strong>的连续上下文。</td></tr>
+    </tbody></table></div>
+    <div class="grid2" style="margin-top:18px"><article class="card"><h3>从正确题看，应该奖励什么</h3><ul><li>实体、对象和因果必须同句出现：<em>外乡人 + 相机 + 间谍</em>。</li><li>选择、尝试、叙事结果必须分开；“用户想做”不能自动变成“故事已发生”。</li><li>可问的精确变化要完整保留：谁、做了什么、结果、未发生什么。</li></ul></article><article class="card"><h3>从错误题看，应该惩罚什么</h3><ul><li>把氛围、象征、心理解读、玩法说明写成记忆事实。</li><li>一条 session 摘要过长，关键句落在 dense 截断区或被无关段落淹没。</li><li>原子事实只有泛化结论，没有与问题对应的细节组合。</li></ul></article></div>
+    <div class="callout blue"><strong>重要边界：</strong>这些 QA 结果只能诊断“写入 + dense 检索 + Answer”的联合作用，不能直接把每一道错题都归咎于 Add。Preference 数据应该标注写入忠实性与可用性；QA 成败只作为校验和难例采样信号。</div>
+  </section>
+
+  <section id="preference-pipeline"><div class="eyebrow">Proposed preference filtering</div><h2>人看 5 条，机器看全部：一个能产出训练数据的分配方案</h2>
+    <p class="lede">目标不是让 Judge 直接替代人，而是把人放在最有信息量的位置：用 5 条完整 trace 校准 rubric 和检查机器偏好；机器则覆盖全部 12 条新小说。最终训练/筛选单位不是随机 session，而是<strong>连续 5–7 个 session 的小说 chunk</strong>，避免把跨段因果拆散。</p>
+    <div class="table-wrap"><table><thead><tr><th>已有 5 trace 盲偏好 pilot（30 次两两比较）</th><th>胜 / 负 / 平</th><th>忠实性</th><th>覆盖</th><th>记忆可用性</th></tr></thead><tbody>
+      <tr><td>Round 2 + 4o-mini</td><td>3 / 9 / 3</td><td>3.53</td><td>3.53</td><td>3.47</td></tr><tr><td>Freedom + 4o-mini</td><td class="loss">0 / 13 / 2</td><td>3.07</td><td>3.07</td><td>2.73</td></tr><tr><td>Round 2 + Opus</td><td class="win">10 / 1 / 4</td><td>4.93</td><td>4.93</td><td>4.87</td></tr><tr><td>Freedom + Opus</td><td class="win">11 / 1 / 3</td><td>4.93</td><td>4.93</td><td>4.93</td></tr>
+    </tbody></table></div>
+    <p class="score-note">这个 pilot 的 Judge 不知道方法名，但能看见原子事实和整段摘要的真实存储形态；它说明 Opus 是主候选，Round 2 Opus 与 Freedom Opus 仍没有稳定的形式胜负，因此后续数据主赛只需比较这两个强者。</p>
+    <div class="flow"><div class="node">12 trace / 291 session<br>候选写入已生成</div><div class="arrow">→</div><div class="node">每 trace 切为 4 个连续 chunk<br>每块 5–7 session</div><div class="arrow">→</div><div class="node">盲 A/B 判定 + 人工校准<br>导出 chosen / rejected / abstain</div></div>
+    <div class="table-wrap"><table><thead><tr><th>数据层</th><th>数量与分配</th><th>谁看</th><th>具体工作</th><th>是否进训练</th></tr></thead><tbody>
+      <tr><td>候选池</td><td>12 trace × 4 chunk = <strong>48 chunk</strong><br>主对：Round 2 Opus vs Freedom Opus</td><td>无</td><td>保持同一原文、同一 chunk 边界；A/B 标签随机交换；4o 两个版本只保留为低质锚点，不作为主候选。</td><td>否</td></tr>
+      <tr><td>机器覆盖</td><td>48 chunk × 正反两次 A/B = <strong>96 次</strong></td><td>机器 Judge</td><td>每次输出忠实性、覆盖、可检索性、角色归属、尝试/结果区分、winner/tie/abstain。只有正反顺序同赢且置信度 ≥0.75 才叫“机器稳定”。</td><td>暂存</td></tr>
+      <tr><td>人工校准</td><td><strong>5 条完整 trace</strong> = 20 chunk<br>3 条校准 + 2 条盲审</td><td>人</td><td>每条先看完整故事脉络，再逐 chunk 选 A/B/tie，并勾选五类错误：编造、角色错归属、尝试当结果、漏关键线索、冗余/不可检索。</td><td>校准 3 条可用；盲审 2 条不参与调规则</td></tr>
+      <tr><td>QA 对照集</td><td>既有 4 条 <code>trace_qa</code> / 127 题</td><td>自动</td><td>把“候选差异大、QA 一对一翻转、或两者都错”的 session/chunk 记为 hard case；不拿 QA 答案直接给 preference 打标签。</td><td>只做验收与难例采样</td></tr>
+    </tbody></table></div>
+    <div class="grid3" style="margin-top:18px"><article class="card"><h3>先定候选与盲化</h3><p>主赛只比较 <strong>Round 2 Opus vs Freedom Opus</strong>：它们是当前两个强者。候选文本中移除模型名、方案名和 bucket 名；A/B 的位置为每个 chunk 固定随机。4o 作为锚点只用于确认 rubric 能识别明显的冗长/编造。</p></article><article class="card"><h3>机器先筛，不直接定论</h3><p>对 48 个 chunk 做双向 Judge。若交换 A/B 后 winner 翻转、置信度低、或出现格式/安全拒绝，就标 <strong>abstain</strong>，进入人工候补，不强行制造 chosen/rejected。</p></article><article class="card"><h3>人审 5 条要分层抽</h3><p>不是简单随机：各取 1 条 Round 2 明胜、Freedom 明胜、接近打平、最长/最密、角色归属高风险。这样 5 条同时覆盖模型分歧和小说分布，而不是重复看“容易”的剧情。</p></article></div>
+    <h3 style="margin-top:26px">标签决策与数据出库规则</h3><div class="table-wrap"><table><thead><tr><th>条件</th><th>最终标签</th><th>权重</th><th>理由</th></tr></thead><tbody>
+      <tr><td>人工 A/B 一致；或人工对机器稳定判断确认</td><td class="win">chosen / rejected</td><td>1.0</td><td>最高可信度，可用于 DPO / reward model / prompt selection。</td></tr>
+      <tr><td>机器双向一致，且不在 2 条人工盲审中系统性偏离</td><td class="win">chosen / rejected</td><td>0.5</td><td>扩覆盖，但不能与人工标签等权。</td></tr>
+      <tr><td>人或机判断 tie；两者都忠实但粒度不同</td><td class="mid">tie / no-preference</td><td>0</td><td>保留作分析集，不硬塞进 pairwise 偏好训练。</td></tr>
+      <tr><td>编造、角色错归属、把选择当结果、长摘要截断造成不可用</td><td class="loss">reject / safety flag</td><td>0</td><td>进入负例和错误 taxonomy；不要与普通“风格不喜欢”混为一类。</td></tr>
+    </tbody></table></div>
+    <div class="callout good"><strong>最终交付物：</strong>每个 chunk 一行 JSONL：<code>trace_id</code>、连续 session ids、source、candidate_A/B、blind_order、human_label、machine_label（双向）、error_tags、qa_delta、split、weight。按 <strong>trace_id</strong> 切 train/validation/test，绝不把同一小说的 session 随机拆到不同 split，避免人物与剧情泄漏。</div>
+    <div class="callout"><strong>验收门槛：</strong>先看 2 条人工盲审与机器的 winner 一致率、错误标签一致率，以及四条 Story QA 上 chosen 是否优于 rejected；三者中任一不通过，就只把这批数据用于诊断，不用于训练。这样“机器看全部”是覆盖工具，不会变成未经校验的自我蒸馏。</div>
+  </section>
+
+  <section id="recommendation"><div class="eyebrow">Recommendation</div><h2>现在应该选什么，下一步改什么</h2>
+    <div class="grid2"><article class="card"><h3>主方案：Round 2</h3><ul><li>最佳写入形式：<strong>flat fact → 本地 deterministic assembly → child string</strong></li><li>最佳 bucket：仍保留六桶，不需要退回四桶。</li><li>默认检索：dense；LoCoMo/小说优先 mem_session，HaluMem 优先 memory_only。</li><li>理由：唯一同时提高 LoCoMo、小说，并让 HaluMem memory_only 保持基线的方案。</li></ul></article><article class="card"><h3>不要直接上线的部分</h3><ul><li>Round 1 不应作为最终写入：过度压缩的损失已经跨三个数据集出现。</li><li>Round 2 不应无限增加 child：trace3 已表现出 Top-30 拥挤。</li><li>HaluMem mem_session 仍低于原六桶，不应宣称所有模式全面胜出。</li><li>小说的答案表述质量需要单独分析，不能继续只改 Add 猜原因。</li></ul></article></div>
+    <div class="callout good"><strong>下一轮最值得做的不是再加新桶，而是本地做质量控制：</strong>校验 kind/status/validity 枚举；校验 fact_key 日期与正文日期一致；按 canonical subject+predicate+event 去掉桶内近义 child；对每个 topic 设置软预算，但强制保留日期、否定、动作结果和原文明确的因果/比较前提。这样有机会保留 Round 2 的 Accuracy，同时追回 trace3 的检索空间。</div>
+  </section>
+  <p class="footer">完整结果：outputs/write_ablation_dense、outputs/write_refinement_dense/round1_coordinated_owner_state、outputs/write_refinement_dense/round2_flat_coverage_chain、outputs/minimal_freeform_*_extended、outputs/novel_write_preference_sample5。初版生成于 2026-07-28；模型比较与 preference pipeline 更新于 2026-07-30。</p>
+</main></body></html>

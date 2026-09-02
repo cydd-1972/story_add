@@ -308,6 +308,14 @@ def main() -> None:
         action="store_true",
         help="Reuse a completed _shared_bucket_add final store for the same scheme/job.",
     )
+    parser.add_argument(
+        "--import-add-run",
+        help=(
+            "Use an Add-only run directory containing <job>/final_store.json; "
+            "run Search/Answer/Eval without calling the writer API. Missing or "
+            "incomplete jobs are fatal."
+        ),
+    )
     parser.add_argument("--force-restart", action="store_true", help="Discard existing runs for selected scheme/job/mode cells.")
     parser.add_argument("--dry-run", action="store_true", help="Generate prompts and print the planned matrix without API calls.")
     args = parser.parse_args()
@@ -317,6 +325,9 @@ def main() -> None:
     selected_schemes = _selected_schemes(args.schemes, include_baseline=args.include_baseline)
     selected_jobs = _selected_jobs(args.jobs)
     selected_modes = _selected_modes(args.modes)
+    import_add_run = _resolve(args.import_add_run) if args.import_add_run else None
+    if import_add_run is not None and len(selected_schemes) != 1:
+        raise SystemExit("--import-add-run requires exactly one --schemes value")
 
     prompt_dirs = generate_prompt_variants(base_prompt_dir, output_root / "_prompt_variants", selected_schemes)
     _write_json(output_root / "scheme_manifest.json", _scheme_manifest(selected_schemes, prompt_dirs))
@@ -333,6 +344,7 @@ def main() -> None:
             "max_units": args.max_units,
             "max_questions": args.max_questions,
             "add_bucket_concurrency": args.add_bucket_concurrency,
+            "import_add_run": str(import_add_run) if import_add_run else None,
         }
         print(json.dumps(planned, ensure_ascii=False, indent=2), flush=True)
         return
@@ -366,6 +378,7 @@ def main() -> None:
                 max_units=None if args.max_units in (None, 0) else args.max_units,
                 max_questions=None if args.max_questions in (None, 0) else args.max_questions,
                 reuse_shared_add=args.reuse_shared_add,
+                import_add_run=import_add_run,
                 force_restart=args.force_restart,
             )
             all_summaries.extend(summaries)
@@ -775,6 +788,49 @@ def _load_completed_shared_add(run_dir: Path, result: BenchmarkResult) -> Memory
     return MemoryStore.from_dict(final["store"])
 
 
+def _load_imported_add_store(
+    import_root: Path,
+    job: LoadedJob,
+    add_model: str,
+    result: BenchmarkResult,
+) -> MemoryStore:
+    job_dir = import_root / job.name
+    store_path = job_dir / "final_store.json"
+    checkpoint_path = job_dir / "checkpoint.json"
+    manifest_path = job_dir / "run_manifest.json"
+    missing = [path for path in (store_path, checkpoint_path, manifest_path) if not path.exists()]
+    if missing:
+        raise RuntimeError(
+            f"{job.name}: incomplete imported Add run; missing "
+            + ", ".join(str(path) for path in missing)
+        )
+    checkpoint = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+    if checkpoint.get("status") != "completed":
+        raise RuntimeError(
+            f"{job.name}: imported checkpoint status={checkpoint.get('status')!r}, expected 'completed'"
+        )
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_model = str(manifest.get("model") or "")
+    if manifest_model and manifest_model != add_model:
+        raise RuntimeError(
+            f"{job.name}: imported writer model={manifest_model!r} differs from --add-model={add_model!r}"
+        )
+    store_payload = json.loads(store_path.read_text(encoding="utf-8"))
+    if not isinstance(store_payload, dict):
+        raise RuntimeError(f"{job.name}: final_store.json must contain a JSON object")
+    store = MemoryStore.from_dict(store_payload)
+    result.add_snapshot = [_final_store_row(job, add_model, "imported_add_only", store)]
+    result.timings.update(
+        {
+            "add_kind": "imported_add_only",
+            "imported_add_run": str(import_root),
+            "imported_final_store": str(store_path),
+            "imported_run_manifest": str(manifest_path),
+        }
+    )
+    return store
+
+
 def _run_scheme_job(
     *,
     scheme_name: str,
@@ -789,6 +845,7 @@ def _run_scheme_job(
     max_units: int | None,
     max_questions: int | None,
     reuse_shared_add: bool,
+    import_add_run: Path | None,
     force_restart: bool,
 ) -> list[dict[str, Any]]:
     os.environ["V6_BUCKET_TYPES"] = ",".join(bucket_types)
@@ -829,7 +886,12 @@ def _run_scheme_job(
         # A shared Add run has no reconstructible per-unit store snapshot. Restart
         # only this incomplete cell rather than appending after stale offsets.
         reset_run_artifacts(run_dir)
-    store = _load_completed_shared_add(run_dir, result) if (reuse_shared_add or is_completed_run(run_dir)) else None
+    if import_add_run is not None:
+        store = _load_imported_add_store(import_add_run, job, add_model, result)
+        runner._flush_outputs(run_dir, result)
+        event = "add_imported"
+    else:
+        store = _load_completed_shared_add(run_dir, result) if (reuse_shared_add or is_completed_run(run_dir)) else None
     if store is None:
         runner._flush_outputs(run_dir, result)
         store = MemoryStore()
@@ -842,7 +904,7 @@ def _run_scheme_job(
         result.timings["memory_children"] = sum(len(memory.data.content) for memory in store.memories)
         runner._flush_outputs(run_dir, result)
         event = "add_done"
-    else:
+    elif import_add_run is None:
         event = "add_reused"
     print(
         json.dumps(

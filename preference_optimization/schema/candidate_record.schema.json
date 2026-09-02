@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "candidate_record.schema.json",
+  "title": "Paired memory-writer candidate record",
+  "type": "object",
+  "required": [
+    "record_id",
+    "trajectory_id",
+    "turn_index",
+    "unit_id",
+    "conversation_ref",
+    "writer_candidates",
+    "preference"
+  ],
+  "properties": {
+    "record_id": {"type": "string"},
+    "trajectory_id": {"type": "string"},
+    "turn_index": {"type": "integer", "minimum": 1},
+    "session_index": {"type": "integer", "minimum": 1},
+    "unit_id": {"type": "string", "minLength": 1},
+    "conversation_ref": {
+      "type": "object",
+      "required": ["file", "record_id"],
+      "properties": {
+        "file": {"type": "string"},
+        "record_id": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "writer_candidates": {
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": {"$ref": "#/$defs/candidate"}
+    },
+    "preference": {"$ref": "#/$defs/preference"}
+  },
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "required": [
+        "writer_id",
+        "model",
+        "raw_response",
+        "facts",
+        "fact_count",
+        "api_error",
+        "parse_error",
+        "parse_mode",
+        "writer_input",
+        "provenance"
+      ],
+      "properties": {
+        "writer_id": {"type": "string"},
+        "model": {"type": "string"},
+        "scheme": {"type": "string"},
+        "raw_response": {"type": "string"},
+        "facts": {"type": "array", "items": {"type": "object"}},
+        "fact_count": {"type": "integer", "minimum": 0},
+        "api_error": {"type": ["string", "null"]},
+        "parse_error": {"type": ["string", "null"]},
+        "parse_mode": {
+          "enum": ["strict", "delimiter_repair", "delimiter_repair_prefix", "failed"]
+        },
+        "elapsed_ms": {"type": ["number", "null"]},
+        "writer_input": {"type": "object"},
+        "provenance": {"type": "object"}
+      }
+    },
+    "preference": {
+      "type": "object",
+      "required": ["status", "chosen", "rejected", "dimensions"],
+      "properties": {
+        "status": {"enum": ["unlabeled", "labeled", "tie", "both_bad", "skip"]},
+        "chosen": {"type": ["string", "null"]},
+        "rejected": {"type": ["string", "null"]},
+        "dimensions": {"type": "object"},
+        "annotator": {"type": ["string", "null"]},
+        "notes": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

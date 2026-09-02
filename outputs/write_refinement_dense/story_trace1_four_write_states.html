@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>story trace1 - 四种写入状态</title>
+  <style>
+    :root { --ink:#15231f; --muted:#63716b; --paper:#f6f2e9; --panel:#fffdf8; --line:#d8d2c4; --teal:#0c7668; --orange:#bf552c; --blue:#255877; --red:#a04435; --dark:#10231e; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(circle at 82% 6%,#d9eee5 0,transparent 25rem),linear-gradient(120deg,#f7f3eb,#eee8dc); color:var(--ink); font-family:"Noto Serif SC","Songti SC",Georgia,serif; line-height:1.65; }
+    main { width:min(1240px,calc(100% - 36px)); margin:0 auto; padding:54px 0 76px; }
+    .kicker { color:var(--teal); font:800 13px/1.2 "Avenir Next","PingFang SC",sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { max-width:960px; margin:10px 0 13px; font-size:clamp(36px,5.5vw,72px); letter-spacing:-.055em; line-height:1.08; }
+    h2 { margin:0 0 14px; font-size:clamp(24px,3vw,38px); line-height:1.18; letter-spacing:-.035em; }
+    h3 { margin:0 0 8px; font-size:20px; line-height:1.28; }
+    p { margin:0 0 12px; }
+    .lede { max-width:860px; color:#46544e; font-size:18px; }
+    .note, .small { color:var(--muted); font-size:14px; }
+    .hero { padding-bottom:30px; border-bottom:1px solid var(--line); }
+    .pill { display:inline-block; margin:12px 8px 0 0; padding:4px 11px; border:1px solid #b8cec5; border-radius:999px; color:#28675c; background:#f1faf6; font:700 12px/1.4 "Avenir Next","PingFang SC",sans-serif; }
+    section { margin-top:42px; }
+    .verdict { padding:22px 25px; border-left:7px solid var(--orange); background:#fff8ed; box-shadow:0 14px 28px rgba(43,45,31,.06); }
+    .score-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:20px; }
+    .score { padding:17px; border:1px solid var(--line); border-top:5px solid var(--blue); background:var(--panel); min-height:142px; }
+    .score:nth-child(2){border-top-color:var(--orange)} .score:nth-child(3){border-top-color:var(--teal)} .score:nth-child(4){border-top-color:#8b6b31}
+    .score b { display:block; font:800 34px/1 "Avenir Next",sans-serif; letter-spacing:-.06em; margin:9px 0; }
+    .score strong { font-family:"Avenir Next","PingFang SC",sans-serif; font-size:14px; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); background:var(--panel); }
+    table { border-collapse:collapse; width:100%; min-width:850px; font-size:14px; }
+    th { padding:11px 13px; text-align:left; background:#e9f1ed; color:#315149; font-family:"Avenir Next","PingFang SC",sans-serif; }
+    td { padding:11px 13px; vertical-align:top; border-top:1px solid #e5dfd3; }
+    tr.highlight td { background:#edf8f4; }
+    .cards { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .card { padding:23px; border:1px solid var(--line); background:rgba(255,253,248,.88); box-shadow:0 12px 26px rgba(32,43,35,.05); }
+    .card ul { margin:10px 0 0; padding-left:20px; }
+    .card li { margin:5px 0; }
+    .write-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+    .write { min-height:302px; padding:19px; background:var(--panel); border:1px solid var(--line); border-top:6px solid var(--blue); }
+    .write.r1 { border-top-color:var(--orange); } .write.r2 { border-top-color:var(--teal); } .write.free { border-top-color:#8b6b31; }
+    .write .num { color:var(--muted); font:700 12px/1 "Avenir Next",sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+    .write .state { color:#43534d; font-size:15px; }
+    .write .risk { margin-top:12px; color:#8b4032; font-size:14px; }
+    .sample-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .sample { padding:18px; background:var(--dark); color:#e8f0ea; border-radius:3px; font-family:"SFMono-Regular",Consolas,monospace; font-size:12px; line-height:1.55; white-space:pre-wrap; word-break:break-word; }
+    .sample b { color:#a8e0d1; font-family:"Avenir Next","PingFang SC",sans-serif; }
+    .sample.orange b { color:#ffc68f; } .sample.blue b { color:#a8d7ec; } .sample.gold b { color:#e9d198; }
+    .case { margin-top:23px; padding:25px; border:1px solid var(--line); background:rgba(255,253,248,.9); }
+    .case-head { display:flex; gap:17px; align-items:baseline; margin-bottom:14px; }
+    .case-no { color:var(--teal); font:800 48px/1 "Avenir Next",sans-serif; letter-spacing:-.08em; }
+    .good { color:#087665; font-weight:800; } .bad { color:#a23c30; font-weight:800; }
+    .flow { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; gap:10px; margin:18px 0; }
+    .node { padding:15px; text-align:center; background:#edf6f1; border:1px solid #c8ddd2; font-size:14px; } .arrow { color:var(--teal); font-size:25px; }
+    footer { margin-top:44px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+    @media (max-width:900px) { .score-grid,.write-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:620px) { main { width:min(100% - 24px,1240px); padding-top:30px; } .cards,.sample-grid,.score-grid,.write-grid { grid-template-columns:1fr; } .flow { grid-template-columns:1fr; } .arrow { transform:rotate(90deg); text-align:center; } .case { padding:17px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="kicker">One trace, four write states</div>
+    <h1>用 trace1 看清：<br>四种写入到底把“状态”写成了什么</h1>
+    <p class="lede">这里不比较模型大小：四种写入都用 <strong>gpt-4o-mini</strong>，下游固定为 <strong>dense Top-30 + memory_only + 默认 Search / Answer / Eval</strong>。选择 trace1，是因为它同时有“未知不该编”“动作尝试 vs 结果”“电子锁状态变化”和“身份认知演变”四种最容易写坏的情形。</p>
+    <span class="pill">75 sessions</span><span class="pill">21 QA</span><span class="pill">同一故事、同一下游</span><span class="pill">分数仅为 Accuracy</span>
+  </header>
+
+  <section>
+    <div class="verdict"><strong>先说结论：</strong>Round 1 / Round 2 都从 11/21 提升到 13/21，但它们赢的方式不同。Round 1 用更少、更干净的条目减少“把不知道的东西答成知道”；Round 2 保留更多具体动作、物件和状态变化，却仍会让大量相近原子条目竞争检索位。原六桶覆盖很广但重复；Freedom 最忠实地保留叙事氛围，却把可答事实埋进长摘要。</div>
+    <div class="score-grid">
+      <article class="score"><strong>原六桶</strong><b>52.4</b><span>11 / 21 正确<br>543 child · 138 parent</span></article>
+      <article class="score"><strong>Round 1</strong><b>61.9</b><span>13 / 21 正确<br>228 child · 53 parent</span></article>
+      <article class="score"><strong>Round 2</strong><b>61.9</b><span>13 / 21 正确<br>453 child · 77 parent</span></article>
+      <article class="score"><strong>Freedom 4o</strong><b>52.4</b><span>11 / 21 正确<br>75 child · 75 parent</span></article>
+    </div>
+    <p class="note" style="margin-top:12px">raw_session 为 52.4%（11/21）。写入耗时分别约为：原六桶 16.1 分钟、Round 1 7.0 分钟、Round 2 15.1 分钟、Freedom 6.9 分钟。child/parent 数是 trace1 最终 store，不能直接等同质量。</p>
+  </section>
+
+  <section>
+    <div class="kicker">What each memory state means</div><h2>同一“状态”，四种方案各自保留了什么</h2>
+    <div class="write-grid">
+      <article class="write"><div class="num">01 · capability_6bucket</div><h3>六条独立解释</h3><p class="state">同一原文由六个 bucket writer 各写一遍。于是“记者证既是护身符又是靶子”会分别进入 profile、evidence、timeline 等多个位置。</p><p class="risk"><strong>状态风险：</strong>覆盖高，但同一状态被多种近义说法重复；检索时这些版本会互相抢 Top-30。</p></article>
+      <article class="write r1"><div class="num">02 · refine_v1_owner_state</div><h3>一个 owner 的压缩结论</h3><p class="state">一个 writer 决定唯一归属，也会把当前状态、尝试和结果写进同一套紧凑条目。它大幅减少重复和 JSON 失败。</p><p class="risk"><strong>状态风险：</strong>“挑重点”时会丢掉精确顺序、数值和局部反应；电子锁题只剩“识别了，但门没开”。</p></article>
+      <article class="write r2"><div class="num">03 · refine_v2_coverage_chain</div><h3>原子事件 + 可更新键</h3><p class="state">每条写成带 <code>fact_key / kind / status / validity</code> 的独立事实；代码按 key 组装 child。它会保留“尝试什么、发生什么、门仍未开”的多个部件。</p><p class="risk"><strong>状态风险：</strong>这里大量 <code>validity=unknown</code>，且同一锁的相近事件很多；事实更全，不代表 Answer 一定能拼对。</p></article>
+      <article class="write free"><div class="num">04 · minimal Freedom</div><h3>一个 session 一段长摘要</h3><p class="state">每个 session 只有一条自由记忆。它保留情节连续性、氛围和人物心理，但不强制拆成可独立检索的状态卡。</p><p class="risk"><strong>状态风险：</strong>关键事实常被“setting / tension / symbolism”包住；单条约 1,400–1,560 字符，dense 只会嵌入开头约 1,200 字符。</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Actual stored text</div><h2>同一个“记者证状态”的真实写入 sample</h2>
+    <p class="lede">问题 20 问的是：记者证从行动前到行动中的意义如何变化。四种方案都捕捉到“护身符 / 靶子”这个核心，但分散程度和可检索粒度不同。以下为实际 child 的节选，非改写示意。</p>
+    <div class="sample-grid" style="margin-top:17px">
+      <div class="sample blue"><b>原六桶 · 3 个相近 child</b>
+[profile] 记者证是帕兹唯一的护身符。
+[profile] 记者证也是帕兹的靶子。
+[evidence] 帕兹提到记者证是他唯一的护身符，也是他的靶子。
+
+同一含义被不同桶重复，覆盖稳，但查询只需要一条时仍可能召回多条。</div>
+      <div class="sample orange"><b>Round 1 · 压成可回答的关系</b>
+卡尔指出，记者证是帕兹进入军火库的理由，但也让骷髅会的人有动机盯住她。
+
+帕兹选择回答卡尔，表示他清楚记者证是他唯一的护身符，也是靶子。
+
+关系集中、短而直接；代价是原文的过程细节变少。</div>
+      <div class="sample"><b>Round 2 · 原子 event</b>
+[fact_key=S36.1.event] [kind=event] :: 帕兹表示他需要改变容貌，伪装成值班守卫进入军火库，但仍会携带记者证，希望能得到卡琳娜的接应。
+
+[fact_key=S38.event] [kind=event] :: 帕兹表示清楚，记者证是他唯一的护身符，也是靶子。
+
+拆得更完整，但“演变”需要 Answer 组合多个 child。</div>
+      <div class="sample gold"><b>Freedom 4o · 摘要中的一小段</b>
+**Symbolism of the Press Card**: The user mentions that the press card is both their “only talisman” and their “target,” indicating a duality in its significance—serving as protection while also making them vulnerable.
+
+语义没错，但被角色互动、氛围、象征解释包围；它不是一张短事实卡。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Three diagnostic questions</div><h2>从答对和答错里看差异</h2>
+
+    <article class="case">
+      <div class="case-head"><div class="case-no">01</div><div><h3>“门后具体是什么？”：不知道时能否真的停在 Unknown</h3><p class="small">gold：无法从当前对话确定。原六桶和 Round 2 都答错；Round 1 和 Freedom 答对。</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>方案</th><th>最终回答</th><th>检索到的写入状态</th><th>判断</th></tr></thead><tbody>
+        <tr><td>原六桶</td><td class="bad">“里面有敏特找过的东西。”</td><td>把敏特的模糊回应存为“门后面有什么”。</td><td>把“她找过东西”误当成“门后的具体内容”。</td></tr>
+        <tr class="highlight"><td>Round 1</td><td class="good">“具体物品或内容未知。”</td><td>保留门、电子锁、震动等可观察事实，但没有虚构门内物品。</td><td>压缩在这里反而有利：没有把模糊句扩写成结论。</td></tr>
+        <tr><td>Round 2</td><td class="bad">描述门、锁、冷白光</td><td>召回了大量“门周边观察”，没有回答“门后内容”。</td><td>覆盖多，但检索把问题中的“门”匹配给门的外观，而非 Unknown。</td></tr>
+        <tr class="highlight"><td>Freedom</td><td class="good">Unknown</td><td>长摘要混有氛围和对话；没有强行落成门内物品事实。</td><td>保守性帮助否定前提题，但不能保证具体事实题也可答。</td></tr>
+      </tbody></table></div>
+    </article>
+
+    <article class="case">
+      <div class="case-head"><div class="case-no">02</div><div><h3>“三件物品让电子锁怎么变？”：原子化保住了细节，为什么仍答错</h3><p class="small">gold 要求完整顺序：两件金属时 LED 持续亮但门不开；加记者证后快慢交替并出现新电流声，门仍未开。四种方案都答错。</p></div></div>
+      <div class="cards"><article class="card"><h3>原六桶：多份片段，缺少对齐</h3><p>它同时写到“使用记者证、护身符和铜扣”“门仍锁着”“LED 没变化”等，但不同 bucket/不同 session 的条目并列。Answer 拿到的是一个真实片段，却不是题目要求的完整比较序列。</p></article><article class="card"><h3>Round 1：把过程压没了</h3><p>检索结果主要是“护身符和铜扣被识别，门仍关着”和“电子锁绿灯规律闪烁”。状态结论没错，但“先后两种组合 + LED 模式 + 新电流声”没有被保留下来。</p></article><article class="card"><h3>Round 2：细节存在，但没有形成可直接回答的单元</h3><p>它实际保存了“提示音更长半拍”“LED 熄灭后恢复慢速待机”“门仍锁着”等多个原子 child。但问法要比较两次试验，Answer 最终只抽取为“锁识别了组合，反应不同”。这里暴露的是 <strong>拆分粒度与答案组装</strong> 的边界，不是事实完全漏写。</p></article><article class="card"><h3>Freedom：叙事感觉盖过精确机制</h3><p>摘要写的是“声音和 LED 有变化、机制复杂、没有按预期响应”，没有把具体的灯光节奏、电流声、组合顺序落成可检索的句子。它保留小说感，但无法支撑精密 QA。</p></article></div>
+    </article>
+
+    <article class="case">
+      <div class="case-head"><div class="case-no">03</div><div><h3>“匿名信为什么把帕兹引来？”：四种写入中，什么状态最容易被正确回答</h3><p class="small">gold：让他替人探暗街的路；外来者死在这里也可能没人追究。原六桶、Round 1、Round 2 正确；Freedom 答 Unknown。</p></div></div>
+      <div class="flow"><div class="node">原文有明确因果<br>“替人探路 → 外来者可被牺牲”</div><div class="arrow">→</div><div class="node">短、自包含的因果句<br>更容易被 dense 命中</div><div class="arrow">→</div><div class="node">原六桶 / R1 / R2<br>都正确回答</div></div>
+      <p><strong>这里的差别：</strong>原六桶靠多个重述兜底；Round 1 用一条紧凑的因果句；Round 2 用独立原子事实。Freedom 的相关内容虽然可能在长摘要中出现，但前半部常被“场景、紧张感、人物互动”占据，关键的“探路 / 死了也无人追究”没有成为稳定检索锚点。</p>
+    </article>
+  </section>
+
+  <section>
+    <div class="kicker">Interpretation</div><h2>这一个 trace 告诉我们的不是“谁绝对最好”</h2>
+    <div class="cards"><article class="card"><h3>Round 1 和 Round 2 同分，但不是同一种能力</h3><p>Round 1 更像<strong>去噪器</strong>：少写、少重复，因而更容易保持 Unknown。Round 2 更像<strong>覆盖器</strong>：保住动作和局部细节，但会让同一场景产生很多相近 child。它们同为 13/21，不应该被看成等价实现。</p></article><article class="card"><h3>trace1 偏“状态机”，却仍有超细粒度题</h3><p>它既问“门后内容未知吗”，又问“锁的两次试验有何精确差异”。前者奖励不编造，后者奖励把试验条件、观测和结果绑在同一可检索单元中。当前四种写法都没有同时解决这两件事。</p></article><article class="card"><h3>最值得保留的 Round 2 改动</h3><p>不是“多写 child”本身，而是 <strong>fact_key + 尝试/结果不混写 + 自包含正文</strong>。下一步应把同一实验的“输入—观测—结果”合成一个小型 event card，同时合并近义观察，避免 453 个 child 在 Top-30 中互相竞争。</p></article><article class="card"><h3>Freedom 的价值和边界</h3><p>它不是完全差：在“具体内容是否未知”的题上，长摘要的保守性反而正确。但若目标是小说 QA，Freedom 需要最少增加一个事实提取/长度控制步骤，否则会持续把机制细节、角色归属和事实顺序淹没在叙事语言中。</p></article></div>
+  </section>
+
+  <section>
+    <div class="kicker">How the labels were made</div><h2>我当时是怎么给“写得好 / 写坏了”打标的</h2>
+    <p class="lede">这里给的是可复核的判定依据，不是模型的逐字内部思维链。每个判断都能回到 gold、被召回的 child 和最终回答核对。重点是把“写入问题”“检索问题”和“Answer 没有组合好”分开，不能只看到错题就说 Add 写坏了。</p>
+    <div class="flow"><div class="node">① 原文 / gold<br>到底允许答什么</div><div class="arrow">→</div><div class="node">② memory<br>事实是否真的被保存</div><div class="arrow">→</div><div class="node">③ retrieval<br>回答时是否召回它</div><div class="arrow">→</div><div class="node">④ answer<br>是否按支持范围作答</div></div>
+    <div class="table-wrap"><table><thead><tr><th>标签</th><th>我检查什么</th><th>什么情况下会贴这个标签</th><th>trace1 例子</th></tr></thead><tbody>
+      <tr><td><strong>保守正确</strong></td><td>gold 是否要求 Unknown；回答有没有多说。</td><td>原文只给模糊线索时，回答停在“不知道”，而不是把线索升级为事实。</td><td>“门后具体是什么？”中，Round 1 / Freedom 回答 Unknown，正确。</td></tr>
+      <tr><td><strong>事实缺失</strong></td><td>gold 所需的实体、条件、动作、结果是否都在 memory 中。</td><td>关键事实根本没写入，或只留下抽象主题，无法还原答案。</td><td>Freedom 对电子锁只写“机制复杂、LED 有变化”，没有保住灯光顺序和电流声。</td></tr>
+      <tr><td><strong>片段存在但未组合</strong></td><td>所需细节是否分散在多条已召回 memory 中。</td><td>事实并非丢失，但 Answer 没把“条件 A、条件 B、差异、结果”组合成一条答案。</td><td>Round 2 写到了长提示音、LED 变化、门仍锁，但最后只答“反应不同”。</td></tr>
+      <tr><td><strong>检索竞争 / 错位</strong></td><td>Top-30 里是否有大量词面相关、但回答不需要的条目。</td><td>问题问“门后内容”，却优先召回门的外观、门缝光线、锁芯声等相邻观察。</td><td>Round 2 在“门后有什么”题中召回大量门周边 child，导致回答描述门而非保持 Unknown。</td></tr>
+      <tr><td><strong>重复污染</strong></td><td>同一命题是否在多个桶/多个近义 child 重复出现。</td><td>重复并非必然错误，但它挤掉稀有、区分答案的线索时，记为风险。</td><td>原六桶把“记者证是护身符/靶子”分别写入 profile 和 evidence。</td></tr>
+      <tr><td><strong>不支持的推断</strong></td><td>回答是否把角色的模糊陈述、尝试或意图升级为世界事实。</td><td>原文没有给出具体内容、成功结果或因果，回答却补出了它。</td><td>“敏特找过东西”不能推出“门后具体放着什么”。</td></tr>
+    </tbody></table></div>
+
+    <h3 style="margin-top:26px">三道题当时的简化判定记录</h3>
+    <div class="cards"><article class="card"><h3>门后内容：为什么 R1 / Freedom 算对</h3><ol><li>gold 是 Unknown，不是在问门的位置、材质或附近动静。</li><li>“里面有我找过的东西”是敏特的模糊回应，不能推出具体物品。</li><li>R1 / Freedom 没把这句话扩展成内容清单，因此是<strong>保守正确</strong>。</li><li>六桶 / R2 的回答改去描述一个门或把模糊回应当内容，属于<strong>检索错位 / 不支持推断</strong>。</li></ol></article><article class="card"><h3>电子锁：为什么 R2 不是“完全没写到”</h3><ol><li>gold 需要两个试验条件和一组精确的差异。</li><li>R2 的已召回 child 有长提示音、LED 变化、门仍锁等成分。</li><li>但这些成分没有以一个“组合 A → 反应；组合 B → 升级反应”的卡片被绑定。</li><li>所以标签是<strong>片段存在但未组合</strong>，不是单纯“事实缺失”。</li></ol></article><article class="card"><h3>匿名信：为什么 Freedom 算写入/检索风险</h3><ol><li>gold 的因果在原文中是明确说出的，不需要额外推理。</li><li>三种结构化方案都保留了“替人探路 + 外来者可被牺牲”的可检索锚点。</li><li>Freedom 的长摘要有剧情氛围，但最终回答 Unknown。</li><li>因此优先标为<strong>事实没有形成稳定检索锚点</strong>，而不是指控它编造。</li></ol></article><article class="card"><h3>分数不等于单一标签</h3><ol><li>Accuracy 只告诉我们这题最终对或错。</li><li>它不能区分事实没写、没召回、召回后没组合、或 evaluator 的语义判断。</li><li>因此 preference / 人审时，应该单独记录上面的错误标签。</li><li>这也是后续筛选数据时不直接把 QA 对错当 preference 标签的原因。</li></ol></article></div>
+  </section>
+
+  <footer>数据来源：<code>outputs/write_refinement_dense/round0_capability_story</code>、<code>round1_coordinated_owner_state</code>、<code>round2_flat_coverage_chain</code> 与 <code>outputs/minimal_freeform_gpt4omini_extended/group2</code>。所有 sample 均来自 trace1 的实际已写入 child 或其已完成 QA 的 selected memories；为便于阅读仅截取了相关句子。</footer>
+</main>
+</body>
+</html>

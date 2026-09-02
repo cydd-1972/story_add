@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opus Round 2 写入：方法、数据与缺陷</title>
+  <style>
+    :root {
+      --paper:#f2ecdf; --paper-2:#e9dfcd; --ink:#1e2422; --muted:#6f7169;
+      --red:#a13b2c; --red-soft:#d8a89d; --green:#235c52; --gold:#b98738;
+      --line:rgba(30,36,34,.18); --card:rgba(255,252,244,.72); --shadow:0 24px 70px rgba(54,42,27,.12);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:"Avenir Next","PingFang SC","Hiragino Sans GB",sans-serif;background:
+      linear-gradient(90deg,rgba(161,59,44,.025) 1px,transparent 1px),
+      linear-gradient(rgba(35,92,82,.025) 1px,transparent 1px),var(--paper);background-size:34px 34px;line-height:1.68}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 10%,rgba(185,135,56,.14),transparent 24%),radial-gradient(circle at 90% 28%,rgba(35,92,82,.09),transparent 28%)}
+    main{position:relative;width:min(1180px,calc(100% - 36px));margin:0 auto;padding:28px 0 80px}
+    .hero,.section{border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+    .hero{min-height:650px;padding:72px;border-radius:8px 8px 34px 8px;position:relative;overflow:hidden}
+    .hero:after{content:"02";position:absolute;right:-22px;bottom:-110px;font:700 330px/1 "Iowan Old Style","Songti SC",serif;color:rgba(161,59,44,.07)}
+    .kicker{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+    h1,h2,h3{font-family:"Iowan Old Style","Songti SC","STSong",serif;line-height:1.08;margin:0}
+    h1{font-size:clamp(58px,9vw,122px);letter-spacing:-.055em;max-width:940px;margin:30px 0 20px}
+    h1 em{font-style:normal;color:var(--red)}
+    .lede{font-size:19px;max-width:760px;color:#4e514c;margin:0 0 34px}
+    .tags,.nav{display:flex;gap:10px;flex-wrap:wrap}.tag,.nav a{border:1px solid var(--line);background:rgba(255,255,255,.4);border-radius:999px;padding:8px 13px;font-size:12px;text-decoration:none;color:var(--ink)}
+    .tag.hot{background:var(--red);border-color:var(--red);color:#fff}.nav{margin-top:54px;position:relative;z-index:2}.nav a:hover{border-color:var(--red);color:var(--red)}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-58px;padding:0 38px;position:relative;z-index:3}
+    .metric{padding:25px 24px;border:1px solid var(--line);background:#fffaf0;box-shadow:0 12px 30px rgba(54,42,27,.1)}
+    .metric strong{display:block;font:700 36px/1 "Iowan Old Style",serif;color:var(--green)}.metric span{font-size:12px;color:var(--muted)}
+    .section{margin-top:24px;padding:52px;border-radius:8px 28px 8px 28px}
+    .section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px;border-bottom:1px solid var(--line);padding-bottom:24px}
+    .section-head h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.035em}.section-head p{max-width:470px;color:var(--muted);margin:0;text-align:right}
+    .num{font:700 13px/1 "Avenir Next",sans-serif;letter-spacing:.15em;color:var(--red);display:block;margin-bottom:9px}
+    .flow{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch;gap:8px}.flow-card{border:1px solid var(--line);padding:22px;background:rgba(255,255,255,.36);min-height:220px}.flow-card b{font-size:13px;color:var(--red);letter-spacing:.08em}.flow-card h3{font-size:25px;margin:10px 0}.flow-card ul{padding-left:19px;margin:10px 0;color:#555a55;font-size:14px}.arrow{display:grid;place-items:center;color:var(--red);font-size:28px}
+    .callout{margin-top:18px;padding:18px 22px;border-left:4px solid var(--red);background:rgba(161,59,44,.07)}
+    .tree{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px}.node{border:1px solid var(--line);background:#fffaf1;padding:24px;position:relative}.node.parent:after{content:"";position:absolute;right:-29px;top:50%;width:28px;border-top:2px solid var(--red)}
+    .node-label{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--red)}.node h3{font-size:28px;margin:8px 0 15px}.node code{font-size:12px}.children{display:grid;gap:12px}.child{border-left:3px solid var(--green);background:rgba(35,92,82,.07);padding:16px}.child b{font-size:13px}.child p{margin:6px 0 0;color:#515651;font-size:14px}
+    pre{margin:0;background:#202724;color:#f4ead8;padding:22px;border-radius:4px;overflow:auto;font:12px/1.65 "SFMono-Regular",Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+    code{font-family:"SFMono-Regular",Consolas,monospace;color:var(--red)}pre code{color:inherit}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}.mini-title{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 10px}
+    .bucket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bucket{padding:20px;border:1px solid var(--line);background:rgba(255,255,255,.34)}.bucket strong{font-family:"Iowan Old Style",serif;font-size:25px}.bucket .count{float:right;color:var(--red);font-weight:800}.bucket p{font-size:13px;color:var(--muted);margin:8px 0 12px}.bar{height:4px;background:var(--paper-2)}.bar i{display:block;height:100%;background:var(--green)}
+    .sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.sample{border:1px solid var(--line);background:#fffaf1;padding:22px;overflow:hidden}.sample .dataset{font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--red)}.sample h3{font-size:24px;margin:8px 0}.sample .path{font-size:11px;color:var(--muted);word-break:break-all;margin-bottom:16px}.memory{border-top:1px solid var(--line);padding:14px 0}.memory:last-child{padding-bottom:0}.memory b{font-size:12px;color:var(--green);display:block}.memory p{margin:5px 0;font-size:14px}.memory small{color:var(--muted)}
+    .table-wrap{overflow:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:760px;background:rgba(255,255,255,.28)}th,td{text-align:left;border-bottom:1px solid var(--line);padding:15px 17px;font-size:13px}th{font-size:11px;letter-spacing:.09em;text-transform:uppercase;background:rgba(30,36,34,.06)}td.score{font-size:17px;font-weight:800;color:var(--green)}tr.total{background:rgba(35,92,82,.08)}
+    .defects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.defect{border:1px solid var(--line);padding:22px;background:rgba(255,255,255,.32)}.severity{font-size:10px;font-weight:900;letter-spacing:.12em;color:white;background:var(--red);padding:4px 7px}.defect h3{font-size:24px;margin:13px 0 8px}.defect p{font-size:14px;color:#555a55;margin:0}.evidence{display:block;margin-top:13px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--green)}
+    .files{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.file{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.35);padding:18px}.file:hover{border-color:var(--red);transform:translateY(-1px)}.file b{display:block;color:var(--red);font-family:"SFMono-Regular",monospace;font-size:12px;word-break:break-word}.file span{display:block;font-size:13px;color:var(--muted);margin-top:5px}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:34px}
+    @media(max-width:880px){.hero{padding:42px 28px;min-height:auto}.metrics{grid-template-columns:1fr 1fr;margin-top:18px;padding:0}.section{padding:32px 22px}.section-head{display:block}.section-head p{text-align:left;margin-top:12px}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.tree,.split{grid-template-columns:1fr}.node.parent:after{display:none}.bucket-grid,.sample-grid{grid-template-columns:1fr 1fr}.defects,.files{grid-template-columns:1fr}}
+    @media(max-width:560px){main{width:min(100% - 18px,1180px);padding-top:9px}.hero{border-radius:6px 6px 22px 6px}h1{font-size:52px}.metrics,.bucket-grid,.sample-grid{grid-template-columns:1fr}.metric strong{font-size:31px}.section{margin-top:12px}.section-head h2{font-size:40px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="kicker">Writer artifact handoff · 2026-08-06</div>
+    <h1>OPUS<br><em>ROUND 2</em></h1>
+    <p class="lede">这不是一份只报分数的实验总结，而是一份可以直接检查写入轨迹的交付包：模型看到了什么、输出了什么、代码又如何把 flat facts 变成 parent–child memory，以及这套设计为什么有效、又在哪里会坏。</p>
+    <div class="tags"><span class="tag hot">Claude Opus 4.7 Writer</span><span class="tag">Dense retrieval</span><span class="tag">Memory only</span><span class="tag">6 exclusive buckets</span><span class="tag">8 jobs / 689 QA</span></div>
+    <nav class="nav"><a href="#workflow">写入流程</a><a href="#nodes">Node 关系</a><a href="#schema">数据格式</a><a href="#samples">真实样例</a><a href="#scores">下游分数</a><a href="#defects">已知缺陷</a><a href="#files">文件入口</a></nav>
+  </header>
+
+  <div class="metrics">
+    <div class="metric"><strong>418</strong><span>完整 session 写入调用</span></div>
+    <div class="metric"><strong>5,414</strong><span>Opus 输出的 flat facts</span></div>
+    <div class="metric"><strong>5,383</strong><span>运行时最终 memory children</span></div>
+    <div class="metric"><strong>0</strong><span>解析失败 / 写入错误 session</span></div>
+  </div>
+
+  <section class="section" id="workflow">
+    <div class="section-head"><div><span class="num">01 / WORKFLOW</span><h2>Round 2 到底怎么写</h2></div><p>一次 session 只调用一次协调 Writer。模型负责抽事实和命名；代码负责结构化操作、ID 与落库。</p></div>
+    <div class="flow">
+      <article class="flow-card"><b>INPUT</b><h3>上下文拼装</h3><ul><li>当前 session 原文与 message IDs</li><li>历史原文窗口，用来消解代词</li><li>按六个 bucket 检索到的旧记忆</li><li>固定的 Round 2 writer prompt</li></ul></article>
+      <div class="arrow">→</div>
+      <article class="flow-card"><b>ONE MODEL CALL</b><h3>Opus 输出 flat facts</h3><ul><li>逐句覆盖 question-worthy facts</li><li>每个事实只归一个 owner bucket</li><li>生成 bucket_key 与 fact_key</li><li>保留 status / validity / source_ids</li></ul></article>
+      <div class="arrow">→</div>
+      <article class="flow-card"><b>LOCAL CODE</b><h3>组装并执行操作</h3><ul><li>按 kind 校正 bucket</li><li>同 bucket_key 聚成 parent</li><li>同 fact_key 定位 child</li><li>决定 ADD / UPDATE 并生成 UUID</li></ul></article>
+    </div>
+    <div class="callout"><strong>关键澄清：</strong>Opus 不输出 parent ID、child ID，也不直接输出最终 ADD/UPDATE。它只输出 <code>{"facts":[...]}</code>。所谓“一个调用落入不同桶”，就是同一个 facts 数组里的每一条事实各自带 <code>bucket_type</code>；本地代码随后分组。</div>
+  </section>
+
+  <section class="section" id="nodes">
+    <div class="section-head"><div><span class="num">02 / MEMORY GRAPH</span><h2>Parent 没有正文，Child 才是记忆</h2></div><p>Parent 是一个组织与更新边界；真正 embedding、dense retrieval 和送给 Answer 模型的是 child text。</p></div>
+    <div class="tree">
+      <article class="node parent"><span class="node-label">PARENT NODE</span><h3>timeline :: 敏特之死</h3><p><code>id</code>：运行时生成<br><code>bucket_type</code>：timeline<br><code>bucket_key</code>：敏特之死<br><code>text</code>：不存在</p><p>同一个 parent 下面收纳一个事件线程的多个可独立检索事实。</p></article>
+      <div class="children">
+        <article class="child"><b>CHILD · 敏特之死.event</b><p>敏特在战壕中受致命伤，帕兹用手压着她的伤口试图止血，但她最终死亡。</p><small>kind=event · historical · source D1:1</small></article>
+        <article class="child"><b>CHILD · 敏特之死.last_words</b><p>敏特临终前对帕兹说：“帕兹……你就……为自己活下去吧……”</p><small>kind=event · historical · source D1:1</small></article>
+      </div>
+    </div>
+    <div class="callout"><strong>更新身份：</strong>Parent 的稳定身份是 <code>bucket_type + bucket_key</code>；Child 的稳定身份是 parent 下的 <code>fact_key</code>。如果 Add-time 检索没找回旧 parent，或模型换了 key，即使语义相同也可能新建节点。</div>
+  </section>
+
+  <section class="section" id="schema">
+    <div class="section-head"><div><span class="num">03 / SCHEMA</span><h2>模型格式与落库格式</h2></div><p>这个差别决定了未来 SFT 应该训练什么：最自然的 target 是 flat facts，而不是随机 UUID 或数据库动作。</p></div>
+    <div class="split">
+      <div><p class="mini-title">Opus 的真实输出</p><pre><code>{
+  "facts": [{
+    "bucket_type": "timeline",
+    "bucket_key": "敏特之死",
+    "fact_key": "敏特之死.last_words",
+    "kind": "event",
+    "status": "observed",
+    "validity": "historical",
+    "text": "敏特临终前对帕兹说……",
+    "source_ids": ["D1:1"]
+  }]
+}</code></pre></div>
+      <div><p class="mini-title">代码组装后的 operation</p><pre><code>{
+  "id": "parent_uuid_or_null",
+  "data": {
+    "bucket_type": "timeline",
+    "bucket_key": "敏特之死",
+    "action": "ADD_or_UPDATE",
+    "content": [{
+      "id": "child_uuid_or_null",
+      "text": "[fact_key=...] [kind=...] ...",
+      "source_ids": ["D1:1"]
+    }]
+  }
+}</code></pre></div>
+    </div>
+    <h3 style="font-size:30px;margin:34px 0 17px">六个 exclusive owner bucket</h3>
+    <div class="bucket-grid">
+      <article class="bucket"><span class="count">2,490</span><strong>timeline</strong><p>日期、事件、计划、尝试、结果、current state 与 transition。</p><div class="bar"><i style="width:46.3%"></i></div></article>
+      <article class="bucket"><span class="count">1,998</span><strong>evidence</strong><p>剩余的具体观察、引语、规则、物体细节与因果前提。</p><div class="bar"><i style="width:37.2%"></i></div></article>
+      <article class="bucket"><span class="count">488</span><strong>preference</strong><p>明确喜欢、不喜欢、兴趣、态度和反复习惯。</p><div class="bar"><i style="width:9.1%"></i></div></article>
+      <article class="bucket"><span class="count">284</span><strong>profile</strong><p>身份、姓名、职业、教育、背景、长期能力和住所。</p><div class="bar"><i style="width:5.3%"></i></div></article>
+      <article class="bucket"><span class="count">99</span><strong>relationship</strong><p>家人、朋友、伴侣、职业或群体关系边。</p><div class="bar"><i style="width:1.8%"></i></div></article>
+      <article class="bucket"><span class="count">16</span><strong>list</strong><p>明确且持续的多成员集合，不是场景物品或答题选项。</p><div class="bar"><i style="width:.3%"></i></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="samples">
+    <div class="section-head"><div><span class="num">04 / REAL DATA</span><h2>三种数据，三种写入形态</h2></div><p>以下不是重新编写的示意句，而是交付目录中 Opus Round 2 的真实 child 内容。</p></div>
+    <div class="sample-grid">
+      <article class="sample"><span class="dataset">LOCOMO · CONV 1</span><h3>同一影响拆成两个 child</h3><div class="path">evidence :: caroline.lgbtq_support_group_impact</div><div class="memory"><b>observation.acceptance_and_courage</b><p>The LGBTQ support group made Caroline feel accepted and gave her courage to embrace herself.</p><small>source D1:7</small></div><div class="memory"><b>observation.inspiring_transgender_stories</b><p>Caroline found the transgender stories at the LGBTQ support group inspiring and felt happy and thankful for the support.</p><small>source D1:5</small></div></article>
+      <article class="sample"><span class="dataset">HALUMEM · USER 0</span><h3>保留 old → new 与原因</h3><div class="path">timeline :: martin_mark_health_status</div><div class="memory"><b>mental_health.2031-10-05.improvement</b><p>On Oct 05, 2031, Martin Mark's mental health status changed from Abnormal to Normal because regular engagement in health and wellness activities allowed him to better manage stress.</p><small>kind=transition · sources D41:1 / D41:15 / D41:21</small></div><div class="memory"><b>physical_health.2031-10-05.improvement</b><p>His physical health changed from Normal to Improved because the same activities improved fitness and mental clarity.</p><small>kind=transition · sources D41:1 / D41:13</small></div></article>
+      <article class="sample"><span class="dataset">INTERACTIVE NOVEL · TRACE 1</span><h3>事件与临终请求并存</h3><div class="path">timeline :: 敏特之死</div><div class="memory"><b>敏特之死.event</b><p>敏特在战壕中受致命伤，帕兹试图止血，但她最终死亡。</p><small>source D1:1</small></div><div class="memory"><b>敏特之死.last_words</b><p>敏特临终前请求帕兹为自己活下去。</p><small>source D1:1</small></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="scores">
+    <div class="section-head"><div><span class="num">05 / DOWNSTREAM QA</span><h2>同一套 Opus 记忆，两种 Answer</h2></div><p>固定 dense、memory_only、Top-K 30。分数同时受到写入、检索和 Answer 能力影响，不能视作纯 Writer 指标。</p></div>
+    <div class="table-wrap"><table><thead><tr><th>数据 / job</th><th>题数</th><th>GPT-4o-mini Answer</th><th>Opus Answer</th></tr></thead><tbody>
+      <tr><td>LoCoMo · conv1</td><td>138</td><td class="score">72.46%</td><td class="score">78.99%</td></tr>
+      <tr><td>LoCoMo · conv2</td><td>72</td><td class="score">70.83%</td><td class="score">81.94%</td></tr>
+      <tr class="total"><td><strong>LoCoMo 合计</strong></td><td>210</td><td class="score">71.90%</td><td class="score">80.00%</td></tr>
+      <tr><td>HaluMem · user0</td><td>164</td><td class="score">81.71%</td><td class="score">89.02%</td></tr>
+      <tr><td>HaluMem · user1</td><td>188</td><td class="score">80.32%</td><td class="score">84.57%</td></tr>
+      <tr class="total"><td><strong>HaluMem 合计</strong></td><td>352</td><td class="score">80.97%</td><td class="score">86.65%</td></tr>
+      <tr><td>小说 · trace1 / 3 / 5 / 6</td><td>127</td><td class="score">61.42%</td><td class="score">81.10%</td></tr>
+      <tr class="total"><td><strong>全部加权</strong></td><td>689</td><td class="score">74.60%</td><td class="score">83.60%</td></tr>
+    </tbody></table></div>
+    <div class="callout"><strong>如何读：</strong>Opus Answer 比 4o-mini Answer 高 9.00 点，说明相同记忆并不决定最终答案；小说增幅尤其大。判断某条写入是否“好”，应同时看 evidence 是否被检索到，以及给定正确 evidence 后 Answer 是否仍答错。</div>
+  </section>
+
+  <section class="section" id="defects">
+    <div class="section-head"><div><span class="num">06 / FAILURE MODES</span><h2>这套写入有什么缺陷</h2></div><p>Opus 在 418 次调用中全部成功解析，不代表 memory graph 没有结构性问题。</p></div>
+    <div class="defects">
+      <article class="defect"><span class="severity">HIGH</span><h3>Parent 过碎</h3><p>运行时生成 2,441 个 parent、5,383 个 child，平均每个 parent 只有 2.21 个 child；LoCoMo 更只有 1.41。模型经常把属性写进 bucket_key，导致大量近似单子节点 parent。</p><span class="evidence">后果：canonical topic 不稳定，旧事实更难被找回并 UPDATE。</span></article>
+      <article class="defect"><span class="severity">HIGH</span><h3>UPDATE 依赖“先检索到”</h3><p>代码只有在 Add 阶段检索到相同 bucket_key 的 parent 后，才能复用 parent ID；fact_key 相同才能复用 child ID。漏检、改名或同义 key 都会新建。</p><span class="evidence">后果：语义重复并不会自动合并，长期运行会继续膨胀。</span></article>
+      <article class="defect"><span class="severity">MEDIUM</span><h3>覆盖导向容易写太多</h3><p>Prompt 明确要求 lossless、逐句覆盖且“不设小 fact budget”。小说中 238 个 session 写出 2,614 facts；最终 dense 只取 Top-K 30，越多并不必然越好。</p><span class="evidence">后果：重要证据可能被大量细节挤出 Top-K。</span></article>
+      <article class="defect"><span class="severity">MEDIUM</span><h3>Key 仍是自由文本</h3><p>bucket_key 和 fact_key 都由模型命名。代码能修正 bucket 类型，却无法可靠判断两个不同 key 是否同义，也不能防止一个主体在不同粒度上被拆成多个 owner。</p><span class="evidence">后果：跨 session 去重依赖模型自己保持命名一致。</span></article>
+      <article class="defect"><span class="severity">MEDIUM</span><h3>事实状态仍会误判</h3><p>observed / asserted / reported、current / historical / pending 的判断由模型完成。计划可能被误写为完成，人物说法可能被当作客观事实，最新状态也可能覆盖历史语义。</p><span class="evidence">后果：HaluMem 的否定前提和当前状态题对这种误差特别敏感。</span></article>
+      <article class="defect"><span class="severity">ANALYSIS</span><h3>QA 不是纯写入测量</h3><p>写入相同的情况下，把 Answer 从 4o-mini 换成 Opus，总分从 74.60% 变成 83.60%。因此只看最终分数会把 Writer、dense retrieval、Top-K 与 Answer 的误差混在一起。</p><span class="evidence">建议：分别报告 Add 成功率、gold evidence recall、given-evidence Answer accuracy。</span></article>
+    </div>
+  </section>
+
+  <section class="section" id="files">
+    <div class="section-head"><div><span class="num">07 / BUNDLE MAP</span><h2>从哪里开始看</h2></div><p>整个目录约 69MB，不包含 API key。HTML、JSONL、prompt 和 QA 产物可一起交付。</p></div>
+    <div class="files">
+      <a class="file" href="README.md"><b>README.md</b><span>字段字典、目录解释与口径提醒。</span></a>
+      <a class="file" href="manifest.json"><b>manifest.json</b><span>8 个 job 的 session、fact、parent/child、错误与 QA 汇总。</span></a>
+      <a class="file" href="prompts/round2_writer_prompt.txt"><b>prompts/round2_writer_prompt.txt</b><span>实际运行的完整 Round 2 writer prompt。</span></a>
+      <a class="file" href="data/writer_records/locomo_conv1.jsonl"><b>data/writer_records/*.jsonl</b><span>每个 session 的完整 prompt、Opus 原始输出与 parsed facts。</span></a>
+      <a class="file" href="data/canonical_memory_view/locomo_conv1.jsonl"><b>data/canonical_memory_view/*.jsonl</b><span>按稳定复合 key 重建的易读最终记忆视图。</span></a>
+      <a class="file" href="data/add_stats/locomo_conv1.jsonl"><b>data/add_stats/*.jsonl</b><span>逐 session 写入计数、累计节点数、错误与耗时。</span></a>
+      <a class="file" href="data/qa/gpt4o_mini_answer/locomo_conv1/qa_results.jsonl"><b>data/qa/gpt4o_mini_answer/</b><span>4o-mini 回答的逐题预测、gold、分数和 evidence IDs。</span></a>
+      <a class="file" href="data/qa/opus_answer/locomo_conv1/qa_results.jsonl"><b>data/qa/opus_answer/</b><span>Opus 回答的逐题结果，可与 4o-mini 配对比较。</span></a>
+    </div>
+    <div class="callout"><strong>用于 SFT 时：</strong>建议把 <code>writer_records.prompt</code> 作为输入候选，把清洗后的 <code>facts</code> 作为 target；不要训练随机 parent/child UUID。先去重、校正状态与 key，再用下游 QA/evidence 选择 Opus 对而 Qwen 错的高价值轨迹。</div>
+  </section>
+  <footer>Opus Round 2 handoff · source experiment: outputs/opus_writer_2x2/final_round2 · generated 2026-08-06</footer>
+</main>
+</body>
+</html>
